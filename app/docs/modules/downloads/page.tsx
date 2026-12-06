@@ -56,6 +56,29 @@ export default function Page() {
         </section>
       ))}
 
+      <h2 id="full-modules">Full modules</h2>
+      <p>
+        <strong>Treasury of Scripture Knowledge, Enhanced</strong> (v1.2): the commentary series
+        Lamp ships with, as a standalone <code>.lamp</code> file. It is a raw-DEFLATE-compressed
+        SQLite database, so it can be inflated and read with ordinary tools; the release notes give
+        a one-line command for it, with its source and what the conversion changes.
+      </p>
+      <DownloadList
+        files={[
+          {
+            label: 'TSKe.lamp',
+            href: 'https://github.com/mattsbennett/lamp-bible-web/releases/download/tske-1.2/TSKe.lamp',
+            size: '24 MB',
+          },
+        ]}
+      />
+      <p className="text-muted">
+        The Treasury of Scripture Knowledge, Enhanced, v1.2. Copyright 2010, Timothy S. Morton
+        (www.BibleAnalyzer.com). All Rights Reserved. See the{' '}
+        <a href="https://www.bibleanalyzer.com/tske-copy.htm">TSKe terms</a> and the{' '}
+        <a href="https://github.com/mattsbennett/lamp-bible-web/releases/tag/tske-1.2">release notes</a>.
+      </p>
+
       <h2>JSON Schemas</h2>
       <p>
         The schemas every module source document validates against. They share common definitions

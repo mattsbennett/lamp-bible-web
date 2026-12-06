@@ -474,10 +474,18 @@ export default function ContentLicences() {
             <a href="https://www.bibleanalyzer.com/tske-copy.htm" {...externalProps}>complete TSKe terms</a>.
           </p>
           <p>
-            Lamp Bible distributes TSKe free of charge in open, documented database containers. A
-            standalone <code>.lamp</code> module and the in-app bundled database both use the same
-            raw-DEFLATE-compressed SQLite structure; neither is proprietary or encrypted. The
-            distributed database is therefore itself the open-format copy. See{' '}
+            Lamp Bible distributes TSKe free of charge in open, documented database containers. The
+            in-app bundled database and the standalone{' '}
+            <a href="https://github.com/mattsbennett/lamp-bible-web/releases/download/tske-1.2/TSKe.lamp">
+              TSKe.lamp
+            </a>{' '}
+            download (24 MB, from its{' '}
+            <a href="https://github.com/mattsbennett/lamp-bible-web/releases/tag/tske-1.2" {...externalProps}>
+              release page
+            </a>
+            , which gives its source, what the conversion changes and a one-line command to inflate
+            it to plain SQLite) both use the same raw-DEFLATE-compressed SQLite structure; neither
+            is proprietary or encrypted. See{' '}
             <Link href="/docs/modules/building">Building a .lamp file</Link> for the complete
             container and table definitions.
           </p>
