@@ -92,7 +92,7 @@ export default function DownloadPage() {
                   <Requirement label="Processor">{macRelease.architectures}</Requirement>
                   {macDownloadSize && <Requirement label="Download">{macDownloadSize}</Requirement>}
                   <Requirement label="Distribution">
-                    Signed with a Developer ID and notarized by Apple
+                    Signed with a Developer ID and notarised by Apple
                   </Requirement>
                 </dl>
               </div>

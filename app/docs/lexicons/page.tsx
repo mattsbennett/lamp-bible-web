@@ -155,11 +155,9 @@ export default function Page() {
 
       <Callout tone="warn" title="Licensing">
         <p>
-          The bundled lexicons are public domain, apart from TBESG, which STEPBible publishes under
-          CC BY 4.0. Other well-known dictionaries are under copyright, and the module format does
-          not grant copying rights. Create a module only when you made the
-          content, it is public domain where you use it, or its licence permits the conversion.
-          Share it only if you also have redistribution rights.
+          The bundled lexicons are public domain, except TBESG (CC BY 4.0). Only convert or share
+          additional lexicons you have the rights to use. See{' '}
+          <Link href="/content-licences#user-created-modules">Content licences</Link>.
         </p>
       </Callout>
     </DocPage>

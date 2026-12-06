@@ -98,10 +98,11 @@ export default function AppPrivacy() {
             Your chosen provider&apos;s privacy policy and retention practices apply.
           </p>
           <p>
-            Sync includes notes and writing with their media, a writing’s other documents and review
-            marks, highlights, reading progress, settings, slide decks, the Mac’s writing workspaces
-            and agent conversations, and imported modules, including imported Bibles. Lamp Bible compresses these files but
-            does not encrypt them; protection depends on your storage provider.
+            Sync includes notes and writing with their media, companion workspace documents and review
+            marks, highlights, reading progress, settings, slide decks, Mac writing workspaces
+            and agent conversations, and imported modules (including imported Bibles). Lamp Bible
+            compresses these files without encrypting them; protection depends on your storage
+            provider.
           </p>
           <p>
             You can stop future syncing by choosing Local Only.
@@ -182,85 +183,85 @@ export default function AppPrivacy() {
           </p>
           <p>
             To show how much of your plan you have used, Lamp asks the Claude Code, Codex or OpenCode
-            tool, which asks its own provider. This happens when Settings or an empty chat opens and
-            the last answer is more than five minutes old, or when you choose Refresh; never on a
-            timer. For Antigravity, Lamp reads the tool’s settings file on your Mac to check that it
-            will ask before acting, and sends nothing to check its sign-in.
+            CLI, which queries its provider. This happens when Settings or an empty chat opens and
+            the last check is more than five minutes old, or when you choose Refresh; it does not
+            poll in the background. For Antigravity, Lamp reads the tool’s local settings file on
+            your Mac to verify that it asks before acting, and makes no network request to check its
+            sign-in.
           </p>
           <p>
-            Settings → AI &amp; Agents shows whether a newer version of each provider’s tool is out.
-            Lamp asks the public source that tool installs from: the npm registry, GitHub’s release
-            list for Codex, or Homebrew’s formula list. This happens when those settings appear and
-            the last answer is more than six hours old, or when you ask; the request carries no
-            cookies and names only “LampBible” as its client. Updating runs the tool’s own update
-            command.
+            Settings → AI &amp; Agents checks whether a newer version of each provider’s CLI is
+            available by querying its public package source: the npm registry, GitHub’s release list
+            for Codex, or Homebrew’s formula list. This runs when those settings open and the last
+            check is more than six hours old, or when you ask. Requests carry no cookies and send
+            only “LampBible” as the user agent. Updating runs the tool’s own update command.
           </p>
           <p>
             Reader Chat messages include the current chapter, translation, selected verse and selected
             text. Writing agents receive the active file and selected text. Both use the modules
-            allowed by <strong>Module Access</strong>. Personal notes, highlights and other writings
+            allowed by <strong>Module Access</strong>. Personal notes, highlights and other documents
             are shared only if enabled in Settings → AI &amp; Agents. When enabled, Reader Chat also
             sends notes and highlights for the current chapter, and agents can read your other Reader
             Chat and writing chats. A writing agent always has access to its document and workspace
-            files, and is told which of its changes you have not yet reviewed, regardless of that
+            files, and sees which of its changes you have not yet reviewed, regardless of that
             setting.
           </p>
           <p>
-            A writing agent’s documents and review marks sync with the library. Its sources, chats,
-            revision history and your skills sync between your Macs only while{' '}
-            <strong>Sync writing workspaces from this Mac</strong> is on, which is off for a new
-            library. Reader Chat conversations stay on the Mac. Starting a writing from Reader Chat copies the conversation into the
-            writing’s workspace, where it syncs.
+            A writing workspace’s companion documents and review marks sync with your library. Sources,
+            chats, revision history and custom skills sync between Macs only while{' '}
+            <strong>Sync writing workspaces from this Mac</strong> is on (off by default for a new
+            library). Reader Chat conversations stay on the Mac. Starting a document from Reader Chat
+            copies the conversation into that document’s workspace, where it syncs.
           </p>
           <p>
-            If you connect another AI app, content it reads through Lamp’s tools, including your chats
-            when personal content is allowed, goes to its provider under that app’s and provider’s
-            terms. The same module and personal-content settings apply.
-            Editing writings, adding plans and starting writings each require separate permission,
-            all off by default.
+            If you connect another AI app, content it reads through Lamp’s tools—including your chats
+            when personal content is allowed—goes to its provider under that app’s and provider’s
+            terms. The same module and personal-content settings apply. Editing documents, adding
+            plans and creating documents each require separate permissions, all off by default.
           </p>
 
           <h2 id="chats-from-iphone-and-ipad">Chats from iPhone and iPad</h2>
           <p>
             With <strong>Allow chats from paired devices</strong> on in the Mac’s Settings → AI &amp;
-            Agents, an iPhone or iPad paired with it can read and continue the Mac’s chats and ask its
-            writing assistant about a piece. The chats still run on the Mac, which sends messages to
-            your AI provider as above.
+            Agents, a paired iPhone or iPad can read and continue the Mac’s chats and ask its writing
+            assistant about a document. Chats still run on the Mac, which sends messages to your AI
+            provider as described above.
           </p>
           <p>
-            The phone finds the Mac through Bonjour or nearby peer-to-peer discovery, with
-            local-network permission, or connects to the address the Mac shows for a Tailscale
-            network you set up, in which case Tailscale’s own terms apply to the traffic it carries.
-            The Mac reads its tailnet addresses from its own network settings and does not contact
-            Tailscale. A scanned pairing code carries those addresses, or you type one; the phone keeps
-            the addresses it uses on that device only, with which pairing each answered to, and
-            never the Mac’s secret. Pairing uses a code
-            shown on the Mac, scanned or typed, and each connection is encrypted with its own keys
-            between the two devices. The phone sends its device name, your message, the passage and
-            translation in view, the provider, model and effort you choose and, for a writing, the
-            writing and any words you selected; it receives chat titles and messages, and each
-            provider’s models and whether it is signed in on the Mac. While the setting is on, the
-            Mac advertises “Lamp Bible on” followed by its computer name on the local network, and
-            listens for connections on port 47381, or another port the system gives if that one is taken.
-            Nothing is sent to Lamp Bible.
+            Your iPhone or iPad finds the Mac via Bonjour or peer-to-peer local discovery (using
+            local-network permission), or connects to the Tailscale address shown on the Mac. If you
+            use Tailscale, Tailscale’s terms apply to the traffic it carries. The Mac reads its
+            tailnet addresses from its own network interfaces and does not contact Tailscale. Pairing
+            uses a one-time code shown on the Mac (scanned or typed), which can also carry those
+            addresses; each connection is encrypted with keys unique to the pairing. The phone stores
+            known addresses and their pairing IDs locally, and never stores the Mac’s secret key.
+          </p>
+          <p>
+            The phone sends its device name, your message, the current passage and translation, your
+            chosen provider, model and effort level, and (for writing) the active document and
+            selected text. It receives chat titles, messages, available models and each provider’s
+            sign-in status. While the setting is on, the Mac advertises “Lamp Bible on” followed by
+            its computer name on the local network and listens on port 47381 (or another system port
+            if that one is in use). Nothing is sent to Lamp Bible.
           </p>
 
           <h3 id="chat-notifications">Chat notifications</h3>
           <p>
-            With <strong>Notify when a chat finishes a turn</strong> on, a finished reply is shown as
-            a notification on the device, with its opening words unless{' '}
-            <strong>Show the start of the reply</strong> is off. On the Mac the notification is made
-            on the Mac itself.
+            With <strong>Notify when a chat finishes a turn</strong> on, a finished reply triggers a
+            notification on the device, including its opening words unless{' '}
+            <strong>Show the start of the reply</strong> is off. On the Mac, notifications are
+            delivered locally.
           </p>
           <p>
-            For each turn a paired iPhone or iPad asks for, a Mac signed in to iCloud saves a small
-            record in your own iCloud private database, so that the phone can be told the turn has
-            ended even with Lamp closed. The record names the pairing and the chat, and holds the chat’s title, how
-            the turn ended and, only while the Mac’s <strong>Show the start of the reply</strong> is
-            on, the reply’s opening words. While a turn waits for your answer, a record of the same kind
-            names the provider that is waiting, never the command or what it asked. Each chat’s record replaces its last, and the Mac deletes
-            records more than a day old. They are stored by Apple under its iCloud terms, and your
-            other devices signed in to the same account may show them. Lamp Bible cannot read them.
+            For each turn started from a paired iPhone or iPad, a Mac signed in to iCloud writes a
+            small record to your iCloud private database so the phone can be notified even when Lamp
+            is closed. The record includes the pairing ID, chat ID, chat title, how the turn ended
+            and—only while the Mac’s <strong>Show the start of the reply</strong> setting is on—the
+            reply’s opening words. When a turn pauses for approval, the record names only the waiting
+            provider, without the command or prompt details. Each new record for a chat replaces the
+            previous one, and the Mac deletes records older than a day. They are stored by Apple
+            under iCloud’s terms, may appear on other devices signed in to the same Apple account,
+            and cannot be read by Lamp Bible.
           </p>
 
           <h2 id="children">Children</h2>

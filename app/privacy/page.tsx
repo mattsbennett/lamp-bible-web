@@ -16,8 +16,8 @@ export default function PrivacyIndex() {
         <header className="border-b border-line pb-8">
           <h1 className="font-serif text-3xl tracking-tight sm:text-4xl">Privacy</h1>
           <p className="mt-3 max-w-2xl text-lg leading-relaxed text-muted">
-            The installed apps and lampbible.com have different data practices and separate
-            declarations.
+            The installed apps and lampbible.com handle data differently, so each has its own
+            privacy declaration.
           </p>
         </header>
 

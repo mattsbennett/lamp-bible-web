@@ -6,7 +6,7 @@ import { DocPage, Callout } from '@/components/docs/DocPage'
 export const metadata: Metadata = {
   title: 'Notes',
   description:
-    'Verse, verse-range and chapter notes, written in markdown in a panel beside the passage, searchable, synced and exportable.',
+    'Verse, verse-range and chapter notes, written in Markdown in a panel beside the passage, searchable, synced and exportable.',
 }
 
 export default function Page() {
@@ -37,7 +37,7 @@ export default function Page() {
 
       <h2>Formatting and links</h2>
       <p>
-        Notes use markdown, displayed with headings, lists, quotes, code, links and inline pictures.
+        Notes use Markdown, displayed with headings, lists, quotes, code, links and inline pictures.
         Pictures sync with their notes. Installed notes modules use the same formatting.
       </p>
       <p>
@@ -60,7 +60,7 @@ export default function Page() {
 
       <h2>Import, export and sync</h2>
       <p>
-        Export a notes module as markdown or import markdown into any notes module. Exports
+        Export a notes module as Markdown or import Markdown into any notes module. Exports
         contain text only, without pictures. See <Link href="/docs/import-export">Import &amp; export</Link>{' '}
         for the format.
       </p>
@@ -115,19 +115,19 @@ export default function Page() {
         <h3>The editor</h3>
         <p>
           A formatting bar above the keyboard covers bold, italic, bulleted and numbered lists and
-          quotes, and markdown typed directly — <code>#</code> for a heading, <code>**</code> for
-          bold — is formatted as you type. The photo button in the formatting bar puts a picture in
-          the note at the cursor.
+          quotes, and Markdown typed directly—<code>#</code> for a heading, <code>**</code> for
+          bold—is formatted as you type. The photo button in the formatting bar inserts an image at
+          the cursor.
         </p>
         <p>
-          Footnotes already in a note — from an earlier version, a Mac or an import — are listed
-          beneath it, and each can be edited or deleted on its own.
+          Footnotes already in a note—from an earlier version, a Mac or an import—are listed
+          beneath it, and each can be edited or deleted individually.
         </p>
 
         <h3>Exporting and conflicts</h3>
         <p>
-          Export a notes module as markdown from its menu in the module manager. If the same note
-          changed on two devices, the Notes panel shows a banner offering to resolve it: keep either
+          Export a notes module as Markdown from its menu in Module Manager. If the same note
+          changed on two devices, the Notes panel shows a banner to resolve it: keep either
           version, or keep both in one note.
         </p>
       </Platform>
@@ -141,7 +141,7 @@ export default function Page() {
           <strong>Add a Note</strong>. A note begun from selected words starts with them quoted.
         </p>
         <p>
-          A note has an optional title and formatted text stored as markdown. Under{' '}
+          A note has an optional title and formatted text stored as Markdown. Under{' '}
           <strong>Covers</strong>, choose <strong>This verse only</strong> or a range such as
           Verses 29–31 within the chapter. Use <strong>Attach Image</strong> to add a picture,
           which syncs with the note. Press <strong>⌘S</strong> to save; saving an empty note deletes
@@ -149,11 +149,11 @@ export default function Page() {
           module as a purple book.
         </p>
         <p>
-          The <strong>Read</strong> | <strong>Edit</strong> switch at the foot of the tab chooses
-          between reading the chapter’s notes as they read, each with a pencil to edit it, and
-          editing them, where the chapter’s other notes show their titles and first lines. Lamp
-          remembers the choice. In Edit, <strong>Highlights in</strong> the chapter lists its
-          highlights with their themes, and <strong>All Highlights</strong> opens them in Search.
+          The <strong>Read</strong> | <strong>Edit</strong> switch at the bottom of the tab toggles
+          between viewing formatted notes (each with an edit button) and editing them (with titles
+          and previews for the chapter’s other notes). Lamp remembers your choice. In Edit mode,{' '}
+          <strong>Highlights in</strong> lists the chapter’s highlights with their themes, and{' '}
+          <strong>All Highlights</strong> opens them in Search.
         </p>
         <p>
           The <strong>Study Data</strong> menu at the foot of the Notes tab exports a book’s notes

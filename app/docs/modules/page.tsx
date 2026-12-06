@@ -18,8 +18,9 @@ export default function Page() {
     >
       <h2>What is a module?</h2>
       <p>
-        A module contains a translation, commentary, reading plan or other content. Your notes,
-        writing and highlights are modules too. All use the same file format and module manager.
+        Every translation, lexicon, commentary, book, reading plan, quiz, notes collection, writing
+        collection and highlight set in Lamp Bible is stored as a module using the same open file
+        format and module manager.
       </p>
 
       <h2>The nine types</h2>
@@ -114,10 +115,10 @@ export default function Page() {
           identifier, file and hash under <strong>Developer Details</strong>.
         </p>
         <p>
-          With sync on, a module your library lists but the server does not have is marked{' '}
-          <strong>Not in Your Library</strong>, with an option to delete it. One the app could not
-          check is marked <strong>Could Not Be Checked</strong> or{' '}
-          <strong>Not Checked Just Now</strong>. Nothing is deleted without you.
+          With sync enabled, a module missing from the server is marked{' '}
+          <strong>Not in Your Library</strong> with an option to delete it, while one that could not
+          be verified is marked <strong>Could Not Be Checked</strong> or{' '}
+          <strong>Not Checked Just Now</strong>. Nothing is deleted without your confirmation.
         </p>
 
         <h3>Importing</h3>
@@ -135,22 +136,21 @@ export default function Page() {
             see <Link href="/docs/modules/import-bible">Importing a Bible</Link>.
           </li>
           <li>
-            <strong>Notes as markdown</strong> — verse-linked study notes, from a single file or a
+            <strong>Notes as Markdown</strong> — verse-linked study notes, from a single file or a
             folder.
           </li>
           <li>
-            <strong>Writing as markdown</strong> — either a folder of files, one piece each, or a
+            <strong>Writing as Markdown</strong> — either a folder of files, one piece each, or a
             single file with several.
           </li>
         </ul>
         <p>
           The <Link href="/docs/books">Books</Link> library imports <code>.lamp</code> files and
           compiles book JSON on the device. Other module types require <code>.lamp</code> files;
-          see <Link href="/docs/modules/building">Building a .lamp file</Link> to compile JSON.
-          You can also open modules from Files, Mail or a share sheet. A banner confirms the import.
-          A book or commentary can carry its pictures inside the <code>.lamp</code>; each is put in
-          place, never over a file already there, and the banner counts them — “314 media files
-          added.” — with a sentence for any that were already here or kept as they were.
+          see <Link href="/docs/modules/building">Building a .lamp file</Link> to compile JSON. You
+          can also open modules from Files, Mail or a share sheet. If a book or commentary embeds
+          media inside the <code>.lamp</code> file, Lamp extracts it without overwriting existing
+          files and shows how many files were added.
         </p>
 
         <h3>Creating</h3>
@@ -163,8 +163,8 @@ export default function Page() {
 
         <h3>Exporting</h3>
         <p>
-          Notes and writing modules export as markdown from their menu in the manager, for editing
-          elsewhere. A single piece of writing also shares through the system share sheet as a{' '}
+          Notes and writing modules export as Markdown from their menu in the manager, for editing
+          elsewhere. A single document also shares through the system share sheet as a{' '}
           <code>.lamp</code> file that carries its media. See{' '}
           <Link href="/docs/import-export">Import &amp; export</Link>.
         </p>
@@ -187,45 +187,50 @@ export default function Page() {
       <Platform only="mac">
         <h2>On the Mac</h2>
         <p>
-          Open <strong>Modules</strong> in the sidebar to see installed content. My Writing, My Notes
-          and My Highlights appear first, followed by other module types; the chips under the title
-          show one kind at a time. Every module’s menu has <strong>Get Info</strong>, which opens its
-          details with a <strong>Technical Details</strong> section, and modules you added also have{' '}
-          <strong>Export Module…</strong> and <strong>Remove Module…</strong>. With sync on, a module
-          missing from the server is marked <strong>Not in Your Library</strong>, and{' '}
-          <strong>Delete…</strong> is offered only when Lamp knows it is gone. Export formats include <code>.lamp</code> and, for books,
-          writing and notes, markdown. A book or commentary exported as <code>.lamp</code> offers{' '}
-          <strong>Include media files</strong>, with how many and how large, such as “314 files,
-          57 MB”, to put its pictures and recordings inside the file; any it names that are not in
-          this library, or that an import would refuse, are listed and left out. Bundled modules
-          are labelled <strong>Built In</strong>.{' '}
-          <strong>Import or Create Content</strong> (⇧⌘M) offers:
+          Open <strong>Modules</strong> in the sidebar to manage installed content. Personal modules
+          (My Writing, My Notes and My Highlights) appear first, followed by library modules, with
+          filter chips by type and <strong>Built In</strong> labels on bundled modules. Each
+          module’s menu offers <strong>Get Info</strong> (including{' '}
+          <strong>Technical Details</strong>), and installed modules add{' '}
+          <strong>Export Module…</strong> and <strong>Remove Module…</strong>. With sync on,
+          modules missing from the server are flagged <strong>Not in Your Library</strong> and only
+          offer <strong>Delete…</strong> once confirmed missing.
+        </p>
+        <p>
+          Modules export as <code>.lamp</code> files (plus Markdown for books, writing and notes).
+          Exporting a book or commentary as <code>.lamp</code> offers{' '}
+          <strong>Include media files</strong> (showing total file count and size) to bundle images
+          and audio inside the package, listing any missing or unsupported files excluded from the
+          export.
+        </p>
+        <p>
+          Choose <strong>Import or Create Content</strong> (⇧⌘M) to add content:
         </p>
         <ul>
           <li>
-            <strong>Install Module</strong> — one or more <code>.lamp</code> files. Media files a
-            book or commentary carries are put in place, never over a file already there, and the
-            confirmation counts them: “314 media files added.”
+            <strong>Install Module</strong> — install one or more <code>.lamp</code> files. Embedded
+            book or commentary media is extracted without overwriting existing files, and a banner
+            confirms how many files were added.
           </li>
           <li>
-            <strong>Import a Bible</strong> — a USFM, OSIS, Zefania or XML Bible, or a SWORD module,
-            you own. See <Link href="/docs/modules/import-bible">Importing a Bible</Link>.
+            <strong>Import a Bible</strong> — import a USFM, OSIS, Zefania, plain XML or SWORD
+            Bible you own. See <Link href="/docs/modules/import-bible">Importing a Bible</Link>.
           </li>
           <li>
-            <strong>Create Module</strong> — drop module JSON in, and the app identifies its type,
-            validates it against the schema and lists any problems. <strong>Build .lamp</strong>{' '}
-            compiles it, checks the result’s integrity and shows its SHA-256, ready to show in
-            Finder or install. Every module type can be built, books included. See{' '}
+            <strong>Create Module</strong> — drop module JSON to auto-detect its type, validate it
+            against the schema and inspect any issues. <strong>Build .lamp</strong> compiles any
+            module type (including books), checks integrity and shows its SHA-256 hash, ready to
+            reveal in Finder or install. See{' '}
             <Link href="/docs/modules/authoring">Authoring modules</Link>.
           </li>
           <li>
-            <strong>Import Personal Content</strong> — notes or writing from markdown, or notes and
-            highlights from JSON or <code>.lamp</code>.
+            <strong>Import Personal Content</strong> — import notes or writing from Markdown, or
+            notes and highlights from JSON or <code>.lamp</code>.
           </li>
         </ul>
         <p>
-          Double-clicking a <code>.lamp</code> or <code>.lampdeck</code> file in Finder opens it in
-          Lamp Bible too.
+          You can also double-click any <code>.lamp</code> or <code>.lampdeck</code> file in Finder
+          to open it in Lamp Bible.
         </p>
       </Platform>
 

@@ -94,7 +94,7 @@ export default function MacDownloadPage() {
               ))}
             </ol>
             <p className="mt-10 rounded-xl border border-line bg-sunken px-5 py-4 text-sm leading-relaxed text-muted">
-              {site.name} is signed with a Developer ID and notarized by Apple, so macOS opens it
+              {site.name} is signed with a Developer ID and notarised by Apple, so macOS opens it
               without warnings. If macOS ever says the app is damaged or from an unidentified
               developer, delete it and download it again from this page.
             </p>

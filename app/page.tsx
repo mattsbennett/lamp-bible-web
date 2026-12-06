@@ -82,7 +82,7 @@ type Feature = {
 const features: Feature[] = [
   {
     title: 'Read and study',
-    body: 'Read eleven public-domain and openly licensed texts in English, Spanish, French, Hebrew and Greek, including the Septuagint. In the KJV, BSB, Hebrew and Greek texts, and Greek Septuagint, tap tagged words for lexicon entries. Original headings, poetry, paragraphs and red letters are preserved.',
+    body: 'Read eleven public-domain and openly licensed texts in English, Spanish, French, Hebrew and Greek, including the Septuagint. Tap tagged words in the KJV, BSB, Hebrew, Greek or Septuagint to open lexicon entries. Original headings, poetry, paragraphs and red letters are preserved.',
     href: '/docs/reader',
     icon: ReaderIcon,
     art: <ReaderArt />,
@@ -91,7 +91,7 @@ const features: Feature[] = [
   },
   {
     title: 'Study tools beside the text',
-    body: 'Commentary, cross-references, your notes or your own writing in a panel beside the passage, scrolling with the verse you are on.',
+    body: 'Keep commentary, cross-references, notes or drafts in a panel beside the passage, scrolling with the verse you are reading.',
     href: '/docs/reader',
     icon: PanelIcon,
     art: <StudyArt />,
@@ -115,7 +115,7 @@ const features: Feature[] = [
   },
   {
     title: 'Verse and chapter notes',
-    body: 'Write on a verse, a range or a whole chapter, in formatted text that sits beside the passage and exports as plain markdown.',
+    body: 'Add formatted notes to a verse, a range or a whole chapter. Notes sit beside the passage and export as plain Markdown.',
     href: '/docs/notes',
     icon: NoteIcon,
     art: <NotesArt />,
@@ -124,7 +124,7 @@ const features: Feature[] = [
   // Sync sits before Search so that Search leads straight into the analysis card after the grid.
   {
     title: 'Optional sync',
-    body: 'Keep your library on one device or sync through iCloud Drive or your own WebDAV server. No Lamp Bible account required.',
+    body: 'Keep your library on one device, or sync through iCloud Drive or your own WebDAV server.',
     href: '/docs/sync',
     icon: SyncIcon,
     art: <SyncArt />,
@@ -146,7 +146,7 @@ const features: Feature[] = [
 const analysisParts: Array<{ title: string; body: string; icon: IconComponent }> = [
   {
     title: 'Translated as',
-    body: 'Compare English renderings by frequency in a chart or list.',
+    body: 'Compare English translations by frequency in a chart or list.',
     icon: RenderingIcon,
   },
   {
@@ -156,17 +156,17 @@ const analysisParts: Array<{ title: string; body: string; icon: IconComponent }>
   },
   {
     title: 'By book',
-    body: 'Compare occurrences by book, with statistically unusual frequencies marked.',
+    body: 'Compare occurrences by book, highlighting where the word appears unusually often or rarely.',
     icon: ShareIcon,
   },
   {
     title: 'Found with',
-    body: 'Find words that occur in the same verses, ranked by statistical confidence. Tap a word to study it.',
+    body: 'Find words that appear in the same verses, ranked by statistical confidence. Tap any word to study it.',
     icon: CompanionIcon,
   },
   {
     title: 'Every verse',
-    body: 'Tap a translation or a book to list just those verses, each with the word marked.',
+    body: 'Tap a translation or book to filter the matching verses, with the word highlighted.',
     icon: VersesIcon,
   },
   {
@@ -284,8 +284,8 @@ function Features() {
         {/* Halfway down a long page, the way in again, rather than only at the foot. */}
         <div className="mt-12 flex flex-col items-start gap-5 rounded-2xl border border-line bg-sunken px-6 py-6 sm:flex-row sm:items-center sm:justify-between sm:px-8">
           <div>
-            <p className="font-serif text-xl tracking-tight">Free, with no account required.</p>
-            <p className="mt-1 text-sm text-muted">On iPhone and iPad today{hasMacDownload ? ', and on the Mac in beta' : ''}.</p>
+            <p className="font-serif text-xl tracking-tight">Your library, ready offline.</p>
+            <p className="mt-1 text-sm text-muted">Free on iPhone and iPad{hasMacDownload ? ', with a Mac beta available' : ''}.</p>
           </div>
           <AppStoreBadge />
         </div>
@@ -336,8 +336,8 @@ function AnalysisCard() {
           </div>
           <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted">
             On the Mac, analysis opens beside your search or passage. Compare tagged translations,
-            view charts by book, section or chapter, and explore the Septuagint in its own tab.
-            Add any figure to a slide.
+            view charts by book, section or chapter, explore the Septuagint in its own tab, and add
+            any chart to a slide.
           </p>
           <div className="mt-6">
             <MacAnalysisArt />
@@ -413,27 +413,27 @@ function FeatureCard({ feature }: { feature: Feature }) {
 const phoneWriting: Array<{ title: string; body: string; icon: IconComponent }> = [
   {
     title: 'Automatic footnote numbering',
-    body: 'Numbered in order of first mention, with any label you like. Tap a marker to reach its note.',
+    body: 'Footnotes number in order of first mention using any label you like. Tap a marker to jump to its note.',
     icon: FootnoteIcon,
   },
   {
     title: 'Tables and scripture',
-    body: 'Quote a passage, link a reference, and lay a comparison out in a table.',
+    body: 'Quote passages, link scripture references and organise comparisons in tables.',
     icon: TableIcon,
   },
   {
     title: 'Pictures and recordings',
-    body: 'Add photos, or record audio straight into the piece.',
+    body: 'Insert photos or record audio directly into a document.',
     icon: MicIcon,
   },
   {
     title: 'Present mode',
-    body: 'Full screen, at a size you can read from a lectern.',
+    body: 'Full-screen text sized for reading from a lectern.',
     icon: FullScreenIcon,
   },
   {
     title: 'Presentation remote',
-    body: 'View decks made on the Mac or control a Mac presentation with speaker notes, a timer and a screen blackout button.',
+    body: 'View slide decks made on the Mac, or control a Mac presentation with speaker notes, a timer and screen blackout.',
     icon: RemoteIcon,
   },
 ]
@@ -441,22 +441,22 @@ const phoneWriting: Array<{ title: string; body: string; icon: IconComponent }> 
 const agentParts: Array<{ title: string; body: string; icon: IconComponent }> = [
   {
     title: 'Chat',
-    body: 'Ask an agent to draft, shorten or review your writing, with the model and effort you choose, or open the provider’s own tool in Terminal. Edits are saved in Revisions.',
+    body: 'Ask an agent to draft, shorten or review your writing using the model and effort level you choose, or open the provider’s CLI in Terminal. Every edit is saved in Revisions.',
     icon: ChatIcon,
   },
   {
     title: 'Review its changes',
-    body: 'Every passage the agent changed stays marked until you have read it. Clear the mark or restore the original wording, on the Mac, iPhone or iPad.',
+    body: 'Passages edited by the agent stay highlighted until you review them. Clear the mark or restore your original wording on Mac, iPhone or iPad.',
     icon: CheckIcon,
   },
   {
     title: 'Context',
-    body: 'Sources, an earlier talk, research notes — read-only copies for the agent to work from.',
+    body: 'Attach read-only copies of sources, earlier talks or research notes for the agent to draw from.',
     icon: FolderIcon,
   },
   {
     title: 'Skills',
-    body: 'Three built-in skills create slides, review claims against scripture and examine the Hebrew or Greek behind a claim. Write your own, and choose where each one is used.',
+    body: 'Three built-in skills create slides, check claims against scripture and examine the underlying Hebrew or Greek. You can also write your own and choose where each applies.',
     icon: SkillIcon,
   },
 ]
@@ -465,7 +465,7 @@ function Writing() {
   const macWriting: Feature[] = [
     {
       title: 'The Mac editor',
-      body: 'Edit visually or in Markdown, use find and replace, and organise drafts by series, tags and key scriptures. Edit footnotes beside their markers, open companion files in tabs and restore earlier versions from Revision History.',
+      body: 'Switch between visual and Markdown editing, use find and replace, and organise drafts by series, tags and key scriptures. Edit footnotes beside their markers, open companion files in tabs and restore earlier versions from Revision History.',
       href: '/docs/writing#on-the-mac',
       icon: HistoryIcon,
       art: <MacEditorArt />,
@@ -473,7 +473,7 @@ function Writing() {
     },
     {
       title: 'Slide Studio',
-      body: 'Create slides with scripture, quotations, word-analysis charts, timelines and maps of the places a passage names, in seven themes. Bring a slide in a part at a time, use your manuscript as speaker notes, present full screen, export a PDF and control the presentation from your iPhone.',
+      body: 'Build slides with scripture, quotations, word-analysis charts, timelines and maps in seven themes. Reveal slides one part at a time, use your manuscript as speaker notes, present full screen, export PDFs and control playback from your iPhone.',
       href: '/docs/presenting',
       icon: SlidesIcon,
       art: <SlideArt />,
@@ -535,7 +535,7 @@ const aiProviders: Array<{ name: string; signIn: string; icon: IconComponent; co
 ]
 
 const aiPromises = [
-  'Your own plan, with no limits of ours',
+  'Uses your own plan, with no extra limits',
   'Credentials stay with the provider’s tool',
   'Off until you turn it on',
 ]
@@ -544,22 +544,22 @@ const aiPromises = [
 const chatParts: Array<{ title: string; body: string; icon: IconComponent }> = [
   {
     title: 'On iPhone and iPad',
-    body: 'Pair one with your Mac and the reader’s Chat panel follows its chats, or starts one about the verse you’re on. A piece of writing can ask its assistant too.',
+    body: 'Pair with your Mac to view and continue its chats in the reader, start a chat about the current verse, or ask the writing assistant about a draft.',
     icon: PairedIcon,
   },
   {
     title: 'Choose who answers',
-    body: 'Pick the provider, model and effort for each chat, on the Mac or from the phone.',
+    body: 'Pick the provider, model and effort level for each chat from your Mac, iPhone or iPad.',
     icon: SlidersIcon,
   },
   {
-    title: 'Told when it’s done',
-    body: 'A notification when a reply you aren’t watching finishes. With Lamp closed on the phone, your Mac tells it through your iCloud.',
+    title: 'Finished-reply notifications',
+    body: 'Get notified when a reply finishes in the background. When Lamp Bible is closed on your phone, your Mac sends the alert through iCloud.',
     icon: BellIcon,
   },
   {
     title: 'Over your own network',
-    body: 'The phone talks only to your Mac, over your Wi-Fi, or Tailscale when you’re away, encrypted end to end.',
+    body: 'Your phone connects directly to your Mac over local Wi-Fi—or Tailscale when you’re away—with end-to-end encryption.',
     icon: NetworkIcon,
   },
 ]
@@ -571,7 +571,7 @@ function AIFeatures() {
         <SectionHeading
           eyebrow="AI features"
           title="Bring your own AI"
-          body="Lamp Bible doesn’t sell AI. On the Mac, use the plan you already pay for, signed in with the provider’s own tool. Apple Intelligence works on the device, and your iPhone or iPad can chat through your Mac."
+          body="Lamp Bible doesn’t sell AI. On the Mac, connect the plan you already pay for using the provider’s CLI tool. Apple Intelligence runs on-device, and your iPhone or iPad can chat through your Mac."
         />
 
         <ul className="mt-12 grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-5">
@@ -606,7 +606,7 @@ function AIFeatures() {
         </div>
         <p className="mt-4 text-xs leading-relaxed text-faint">
           On the Mac, Connect… in Settings → AI &amp; Agents runs the sign-in for you. Your messages
-          go to the provider you choose, never to Lamp Bible.
+          go directly to your chosen provider.
         </p>
 
         <div className="mt-14 overflow-hidden rounded-3xl border border-line bg-raised">
@@ -618,8 +618,9 @@ function AIFeatures() {
               </div>
               <h3 className="mt-5 font-serif text-2xl tracking-tight sm:text-3xl">Reader Chat</h3>
               <p className="mt-3 text-sm leading-relaxed text-muted sm:text-base">
-                Discuss a chapter or selected words, with your modules to draw on. Chats run on your
-                Mac with the AI you sign in to there, and turn into a draft when you’re ready to write.
+                Discuss a chapter or selected text using your installed modules as reference. Chats
+                run on your Mac with your chosen AI provider, and you can turn any conversation into
+                a draft.
               </p>
               <ul className="mt-8 grid gap-x-8 gap-y-6 sm:grid-cols-2">
                 {chatParts.map((part) => (
@@ -653,8 +654,8 @@ function AIFeatures() {
               <Badge>iPhone, iPad &amp; Mac</Badge>
             </div>
             <p className="mt-2 text-sm leading-relaxed text-muted">
-              Describe the plan you want and Apple Intelligence fills in a new plan on the device.
-              Preview the schedule before you follow it.{' '}
+              Describe the plan you want and Apple Intelligence drafts the schedule on-device for you
+              to preview.{' '}
               <Link href="/docs/reading-plans" className="font-medium text-accent hover:underline">
                 Learn more →
               </Link>
@@ -673,13 +674,12 @@ function AIFeatures() {
                 Write with an AI agent
               </h3>
               <p className="mt-3 text-sm leading-relaxed text-muted sm:text-base">
-                Open a workspace beside any piece of writing and work on it with the AI you already
-                use. It works on the same text you do, and looks things up in your library through
-                read-only tools.
+                Open a workspace beside any document and work on it with your chosen AI tool. The
+                agent edits the same draft you see and queries your library through read-only tools.
               </p>
               <p className="mt-5 text-xs leading-relaxed text-faint">
-                The workspace syncs with your library, so it follows the writing to your other
-                Macs, and its files and review marks reach your iPhone and iPad.
+                Workspaces sync with your library, carrying companion files and review marks across
+                your Macs, iPhone and iPad.
               </p>
               <Link
                 href="/docs/ai"
@@ -815,30 +815,31 @@ function Modules() {
         <div>
           <SectionHeading
             eyebrow="The module system"
-            title="Every piece of content is a module"
-            body="Lamp stores library content and your work as modules. You can install, create and export .lamp files using the documented format."
+            title="One open format for everything"
+            body="Translations, commentaries, notes and writing all use the same documented .lamp module format."
           />
 
           <div className="mt-8 space-y-5 text-sm leading-relaxed text-muted">
             <p>
-              Export your notes as a module or edit them as markdown. You can also export
-              highlights with their colour names, and back up both to your own server.
+              Export your notes as a module or edit them as plain Markdown. Export highlights with
+              their theme names, and back up your library to your own server.
             </p>
             <p>
               Build a <code className="rounded border border-line bg-canvas px-1.5 py-0.5 text-[0.85em]">.lamp</code>{' '}
-              file from the published JSON schemas and the app will install it, index it for search
-              and show it in the reader beside everything else.
+              file from the published JSON schemas and Lamp Bible will install it, index it for
+              search and display it beside everything else.
             </p>
             <p>
               You can also{' '}
               <Link href="/docs/modules/import-bible" className="text-accent hover:underline">
-                Import a Bible
+                import a Bible
               </Link>{' '}
-              from USFM, OSIS, Zefania or SWORD files, including locked SWORD modules with your unlock key. Imported texts support search and, where tagged, word lookups. Long-form{' '}
+              from USFM, OSIS, Zefania or SWORD files, including locked SWORD modules with your
+              unlock key. Imported texts support search and, where tagged, word lookups. Long-form{' '}
               <Link href="/docs/books" className="text-accent hover:underline">
                 books
               </Link>{' '}
-              install the same way, with their contents, footnotes and live scripture references.
+              install the same way, with contents, footnotes and live scripture references.
             </p>
           </div>
 
@@ -900,7 +901,7 @@ function Privacy() {
         <SectionHeading
           eyebrow="Your data"
           title="Read offline, without tracking"
-          body="Reading needs no account or internet connection. The app has no analytics or tracking. Sync and AI are optional, and the Mac app asks before checking for updates automatically."
+          body="Reading works offline with no account, analytics or tracking. Sync and AI are optional, and the Mac app asks before checking for updates automatically."
         />
 
         <div className="mt-12 grid gap-8 sm:grid-cols-3">
@@ -913,7 +914,7 @@ function Privacy() {
             — or your own WebDAV server such as Nextcloud or Synology.
           </Point>
           <Point title="Export your work">
-            Notes and writing round-trip through plain markdown. Modules export as{' '}
+            Notes and writing export cleanly to plain Markdown. Modules export as{' '}
             <code className="rounded border border-line bg-sunken px-1.5 py-0.5 text-[0.85em]">
               .lamp
             </code>{' '}
@@ -931,7 +932,7 @@ function Download() {
       <div className="mx-auto max-w-3xl px-5 py-24 text-center sm:px-8">
         <h2 className="font-serif text-3xl tracking-tight sm:text-4xl">Start reading</h2>
         <p className="mt-4 text-lg leading-relaxed text-muted">
-          Free, with a library included. iPhone and iPad{isMacBeta ? ', and Mac in beta.' : ' and Mac.'}
+          Includes the offline library for iPhone and iPad{isMacBeta ? ', plus the Mac beta.' : ' and Mac.'}
         </p>
 
         <div className="mt-9 flex flex-wrap justify-center gap-4">

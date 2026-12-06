@@ -259,9 +259,9 @@ export default function Page() {
 
       <Callout title="You can still add them">
         <p>
-          The <Link href="/docs/modules">module system</Link> is open, so you can convert content
-          when its licence permits you to make that copy. Installing a module privately and sharing
-          it with others are separate acts; sharing requires redistribution rights too.
+          The <Link href="/docs/modules">module system</Link> is open, so you can import or convert
+          content you have the rights to use. See{' '}
+          <Link href="/content-licences#user-created-modules">Content licences</Link>.
         </p>
       </Callout>
     </DocPage>

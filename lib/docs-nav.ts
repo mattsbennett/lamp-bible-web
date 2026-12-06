@@ -76,7 +76,7 @@ export const docsNav: DocSection[] = [
       {
         title: 'Notes',
         href: '/docs/notes',
-        summary: 'Verse and chapter notes in markdown, written beside the text you are reading.',
+        summary: 'Verse and chapter notes in Markdown, written beside the text you are reading.',
       },
       {
         title: 'Writing',
@@ -127,7 +127,7 @@ export const docsNav: DocSection[] = [
       {
         title: 'Import & export',
         href: '/docs/import-export',
-        summary: 'Import and export notes and writing as markdown.',
+        summary: 'Import and export notes and writing as Markdown.',
       },
       {
         title: 'Sync & backup',
@@ -146,9 +146,9 @@ export const docsNav: DocSection[] = [
         only: 'mac',
       },
       {
-        title: 'What ships in the app',
+        title: 'Bundled content',
         href: '/docs/included-content',
-        summary: 'The translations, lexicons, cross-references and plans bundled with a fresh install.',
+        summary: 'The translations, lexicons, cross-references and plans included with a fresh install.',
       },
       {
         title: 'FAQ',

@@ -6,7 +6,7 @@ import { DocPage, Callout, Table } from '@/components/docs/DocPage'
 export const metadata: Metadata = {
   title: 'Writing',
   description:
-    'Long-form writing in Lamp Bible: a visual and markdown editor with scripture quotes, footnotes, tables, images and recorded audio, plus present mode, sharing and markdown export.',
+    'Long-form writing in Lamp Bible: a visual and Markdown editor with scripture quotes, footnotes, tables, images and recorded audio, plus present mode, sharing and Markdown export.',
 }
 
 export default function Page() {
@@ -18,40 +18,39 @@ export default function Page() {
     >
       <h2>Writing versus notes</h2>
       <p>
-        <Link href="/docs/notes">Notes</Link> attach to verses or chapters. Writing is for standalone
-        documents with linked scripture references.
+        <Link href="/docs/notes">Notes</Link> attach to specific verses or chapters. Writing is for
+        standalone documents with linked scripture references.
       </p>
 
       <h2>Metadata</h2>
-      <p>Use these fields to organise and find your writing:</p>
+      <p>Organise and filter your documents with these fields:</p>
       <ul>
         <li>
-          <strong>Title and subtitle</strong>, and an author name.
+          <strong>Title, subtitle and author</strong>.
         </li>
         <li>
-          <strong>Date</strong> — the date you assign it, not just when the file was written.
+          <strong>Date</strong> — any date you assign, independent of file creation time.
         </li>
         <li>
-          <strong>Category</strong> — one to a piece. Choose Devotional, Exhortation, Reflection,
-          Study or Prayer, or one you have used before, or name your own — on iPhone and iPad with{' '}
-          <strong>Custom…</strong> at the end of the list.
+          <strong>Category</strong> — one per document: Devotional, Exhortation, Reflection, Study,
+          Prayer, any category you’ve used before, or a custom label (choose{' '}
+          <strong>Custom…</strong> on iPhone and iPad).
         </li>
         <li>
-          <strong>Tags</strong>, which become filters in the library and in{' '}
-          <Link href="/docs/search">search</Link>.
+          <strong>Tags</strong> — filterable in the Writing library and{' '}
+          <Link href="/docs/search">Search</Link>.
         </li>
         <li>
-          <strong>Series</strong> and <strong>key scriptures</strong> — the passages the piece is
-          built on, stored as real verse references and shown at the top. These come from a markdown
-          or file import, or from the Mac, which edits them.
+          <strong>Series</strong> and <strong>key scriptures</strong> — clickable verse references
+          shown at the top of the document, set on Mac or via Markdown import.
         </li>
       </ul>
 
       <h2>Footnotes</h2>
       <p>
-        Footnotes are numbered in order of first reference. Markdown labels such as{' '}
-        <code>[^1]</code>, <code>[^lewis]</code> and <code>[^2a]</code> are preserved; only the
-        displayed numbers change. Repeated markers link to the same note.
+        Footnotes number automatically in order of first reference while keeping your original
+        Markdown labels (such as <code>[^1]</code>, <code>[^lewis]</code> or <code>[^2a]</code>).
+        Repeated markers link to the same note.
       </p>
 
       <Platform only="ios">
@@ -59,22 +58,22 @@ export default function Page() {
 
         <h3>The library</h3>
         <p>
-          Open <strong>Write</strong> on the home screen. Search a collection by title, subtitle
-          or tag, and sort by date, title or last change. The menu offers filters for tag, category
-          and date, <strong>Slide Decks</strong>, export and <strong>Import Writing</strong>, which
-          takes markdown files or whole folders, shown for{' '}
-          <Link href="/docs/import-export#writing-import">review</Link> before anything changes, or{' '}
-          <code>.lamp</code> files. Pull down the list to sync.
+          Open <strong>Write</strong> on the home screen to browse your documents. Search by title,
+          subtitle or tag, sort by date, title or last modified, and open the menu for tag, category
+          and date filters, <strong>Slide Decks</strong>, export and{' '}
+          <strong>Import Writing</strong> (accepting <code>.lamp</code> files or Markdown
+          files/folders with a <Link href="/docs/import-export#writing-import">preview step</Link>).
+          Pull down to sync.
         </p>
         <p>
-          A collection is a <Link href="/docs/modules">module</Link>. You start with My Writing;
-          create more in the module manager and switch collections from the library’s title menu.
+          Each collection is a <Link href="/docs/modules">module</Link>. You start with My Writing;
+          create additional collections in Module Manager and switch between them from the library’s
+          title menu.
         </p>
 
         <h3>The editor</h3>
         <p>
-          A piece has five modes, chosen from the button at the bottom of the screen, which
-          shows the mode you are in:
+          Switch between five modes using the mode button at the bottom of the screen:
         </p>
         <Table>
           <thead>
@@ -86,7 +85,7 @@ export default function Page() {
           <tbody>
             <tr>
               <td>Read</td>
-              <td>Reading it back, with its own text size; web and email addresses are links</td>
+              <td>Reading formatted text with its own text size and clickable web/email links</td>
             </tr>
             <tr>
               <td>Visual Edit</td>
@@ -94,66 +93,54 @@ export default function Page() {
             </tr>
             <tr>
               <td>Markdown Edit</td>
-              <td>Typing the markdown directly</td>
+              <td>Editing raw Markdown directly</td>
             </tr>
             <tr>
               <td>Present</td>
-              <td>Delivering it — see below</td>
+              <td>Delivering a talk full screen (see below)</td>
             </tr>
             <tr>
               <td>Edit Metadata</td>
-              <td>Title, author, date, category and tags</td>
+              <td>Editing title, author, date, category and tags</td>
             </tr>
           </tbody>
         </Table>
         <p>
-          The editor stores your original markdown and preserves it when you switch editing modes. Edits save a few seconds after you stop typing,
-          and an icon in the toolbar shows when they have synced. The app never saves over a newer
-          copy: if the piece changed on another device or by the assistant while you were editing,
-          your edits are kept as a separate piece, “<em>title</em> (your edits)”.
+          Your original Markdown is preserved when switching modes. Changes auto-save a few seconds
+          after you stop typing, with a toolbar icon showing sync status. Lamp never overwrites a
+          newer copy: if a document changes on another device or via an assistant while you edit,
+          your edits are saved separately as “<em>title</em> (your edits)”.
         </p>
 
         <h3>Other files</h3>
         <p>
-          A piece written on the Mac can keep other files beside it, such as an outline, notes or
-          sources. They sync to iPhone and iPad, where the <strong>Files</strong> button in the
-          bottom bar opens them in any mode. A Markdown file opens in the piece’s own editor, so it
-          reads exactly as the piece does, with its links, footnotes and pictures; tap{' '}
-          <strong>Edit</strong> to change it, or <strong>More</strong> →{' '}
-          <strong>Edit Markdown Source</strong> to edit it as written. A file you open and leave is never rewritten, and if it
-          changes on another device while you edit, you can keep yours as a copy. A plain-text file
-          opens in its own reader. <strong>Add File</strong> creates one; deleting one deletes it on
-          your other devices too.
+          Companion files added to a document on Mac (such as outlines, notes or sources) sync to
+          iPhone and iPad and open from the <strong>Files</strong> button in the bottom bar.
+          Markdown files open in the same reader/editor with links, footnotes and images (tap{' '}
+          <strong>Edit</strong> for visual editing or <strong>More</strong> →{' '}
+          <strong>Edit Markdown Source</strong> for raw text); plain-text files open in a simple
+          reader. Files you only read are never rewritten, and conflicting edits offer to save a
+          copy. Use <strong>Add File</strong> to create a companion file; deleting one syncs across
+          all devices.
         </p>
 
         <h3>Asking the assistant</h3>
         <p>
-          With AI features on and an iPhone or iPad{' '}
-          <Link href="/docs/ai#paired-devices">paired with your Mac</Link>, the speech-bubble button
-          in a piece’s bottom bar opens <strong>Ask the Assistant</strong>. The assistant works on the
-          piece in Lamp Bible on your Mac, with any words you selected. Your latest edits are sent
-          first — the chat says <em>Sending your latest edits to your Mac…</em>, or{' '}
-          <em>Finishing sync with your Mac…</em> while a sync is still under way — and what it
-          changes arrives with your library’s next sync. The row over the field names who answers;
-          tap it to choose the provider, model and effort.
+          With AI features enabled and your device{' '}
+          <Link href="/docs/ai#paired-devices">paired with a Mac</Link>, tap the speech-bubble
+          button in the bottom bar to open <strong>Ask the Assistant</strong>. Lamp syncs your
+          latest edits to your Mac, sends your question and selected text to the writing assistant
+          (tap the header row to choose provider, model and effort), and brings edits back on the
+          next sync.
         </p>
         <p>
-          A link the assistant makes to one of the piece’s files shows as that file’s tab name, or ¶
-          for a line in it, and opens nothing here; a link to any other file on the Mac shows as
-          plain text. If the provider needs setting up on the Mac, the chat says so and quotes what
-          your Mac said.
-        </p>
-        <p>
-          With <strong>Mark the assistant’s changes for review</strong> on in Settings → AI
-          Features, the passages it changed stay marked until you have read them. Tap ✓ beside a
-          paragraph to clear its marks. The bottom bar counts what is left, with{' '}
-          <strong>Mark Selection as Reviewed</strong>, <strong>Mark All as Reviewed</strong>,{' '}
-          <strong>Next Change</strong>, <strong>Previous Change</strong> and{' '}
-          <strong>Restore Original Wording</strong>, which shows the original before putting it
-          back. Marks are drawn while you edit, in Visual Edit and in a piece’s other files;
-          reading shows the piece as it reads. If some changes can’t be shown, the count says so;
-          they are still counted, and Mark All as Reviewed clears them too. See{' '}
-          <Link href="/docs/ai#review">Reviewing the assistant’s changes</Link>.
+          With <strong>Mark the assistant’s changes for review</strong> enabled in Settings → AI
+          Features, assistant edits stay highlighted in Visual Edit and companion files (Read mode
+          hides review marks). Tap ✓ beside a paragraph to clear its marks, or use the bottom review
+          bar for <strong>Next Change</strong>, <strong>Previous Change</strong>,{' '}
+          <strong>Mark Selection as Reviewed</strong>, <strong>Mark All as Reviewed</strong> and{' '}
+          <strong>Restore Original Wording</strong>. See{' '}
+          <Link href="/docs/ai#review">Reviewing the assistant’s changes</Link> for full details.
         </p>
 
         <h3>What the visual editor offers</h3>
@@ -167,13 +154,13 @@ export default function Page() {
           <tbody>
             <tr>
               <td>Paragraphs and headings</td>
-              <td>Three heading levels, for structuring a talk</td>
+              <td>Three heading levels for structuring a document</td>
             </tr>
             <tr>
               <td>Bold, italic, underline and strikethrough</td>
               <td>
-                Underline and strikethrough are in the <strong>Text Style</strong> menu, or ⌘U and
-                ⇧⌘X with a keyboard; inline code by markdown shortcut
+                Underline and strikethrough are in the <strong>Text Style</strong> menu (or ⌘U /
+                ⇧⌘X with a hardware keyboard); inline code uses Markdown syntax
               </td>
             </tr>
             <tr>
@@ -182,195 +169,176 @@ export default function Page() {
             </tr>
             <tr>
               <td>Scripture quote</td>
-              <td>A passage from a chosen translation, with its citation</td>
+              <td>A passage from any installed translation, with citation</td>
             </tr>
             <tr>
               <td>Regular quote</td>
-              <td>An ordinary blockquote for other sources</td>
+              <td>A standard blockquote for non-scripture sources</td>
             </tr>
             <tr>
               <td>Divider</td>
-              <td>A break between sections</td>
+              <td>A horizontal section break</td>
             </tr>
             <tr>
               <td>Table</td>
-              <td>Up to ten rows and six columns, with an optional header row</td>
+              <td>Up to 10 rows and 6 columns, with an optional header row</td>
             </tr>
             <tr>
               <td>Link</td>
-              <td>A web address, a scripture reference, or a Strong’s number</td>
+              <td>A web address, scripture reference or Strong’s number</td>
             </tr>
             <tr>
               <td>Footnote</td>
-              <td>Inserted at the cursor — see below</td>
+              <td>Inserted at the cursor (see below)</td>
             </tr>
             <tr>
               <td>Image</td>
-              <td>From your photo library, the camera, or Files</td>
+              <td>From Photos, the camera or Files</td>
             </tr>
             <tr>
               <td>Audio</td>
-              <td>Recorded in the app, or imported from Files</td>
+              <td>Recorded in the app or imported from Files</td>
             </tr>
           </tbody>
         </Table>
         <p>
-          The formatting bar groups text styles, headings, indentation, bold and italic, lists,
-          quotes and links. Use <strong>+</strong> to insert footnotes, dividers, tables, images or audio.
+          The formatting bar groups text styles, headings, indentation, bold, italic, lists, quotes
+          and links. Tap <strong>+</strong> to insert footnotes, dividers, tables, images or audio.
         </p>
 
         <h3>Inserting scripture</h3>
         <p>
-          Choose <strong>Scripture Quote</strong>, then select a translation, book, chapter and
-          verse range. Choose whether to include verse numbers and preview the quotation before
-          inserting it with its citation. To cite a passage without quoting it, insert a scripture{' '}
-          <strong>Link</strong>. In Read and Present modes, the link opens a passage preview.
+          Choose <strong>Scripture Quote</strong>, pick a translation, book, chapter and verse
+          range, choose whether to include verse numbers, and preview before inserting. To cite a
+          passage without quoting it, insert a scripture <strong>Link</strong>, which opens a
+          passage preview in Read and Present modes.
         </p>
 
         <h3>Footnotes</h3>
         <p>
-          <strong>Footnote…</strong> adds a marker at the cursor and its note in one step, so a single
-          Undo removes both. While editing, tap a marker to jump to its note, and tap the note’s
-          number to return. Notes can run to several lines and carry bold, italic and links.
+          <strong>Footnote…</strong> inserts a marker and its note together (a single Undo removes
+          both). While editing, tap a marker to jump to its note and tap the note number to return.
+          Notes support multiple lines, bold, italic and links.
         </p>
 
         <h3>Images and audio</h3>
         <p>
-          Images retain their full resolution; tap one to view it full screen. Choose{' '}
-          <strong>Record Audio</strong> to record with a timer and live waveform. Recordings use AAC;
-          imports support M4A, MP3, WAV and AAC. Tap an audio block to play or pause.
+          Images stay at full resolution and open full screen on tap. Choose{' '}
+          <strong>Record Audio</strong> to record AAC audio with a timer and live waveform, or
+          import M4A, MP3, WAV and AAC files. Tap any audio block to play or pause.
         </p>
 
         <h3>Present mode</h3>
         <p>
-          Present mode enlarges the text by a multiplier you choose, adds line spacing and hides
-          footnotes and links. Reading and presenting text sizes are independent of the Bible reader’s.
+          Present mode scales text by your chosen multiplier, increases line spacing and hides
+          footnotes and links. Reading and presenting text sizes are independent of the Bible
+          reader.
         </p>
         <Callout title="Slides">
           <p>
-            After a Mac-created deck syncs, its writing shows a <strong>Slides</strong> button on
-            iPhone and iPad. Tap it to view the deck. See{' '}
+            When a Mac-created slide deck syncs, its linked document shows a <strong>Slides</strong>{' '}
+            button on iPhone and iPad. See{' '}
             <Link href="/docs/presenting">Slides &amp; presenting</Link>.
           </p>
         </Callout>
 
         <h3>Sharing</h3>
         <p>
-          <strong>Share Writing File</strong> sends a piece through the system share sheet as
-          a <code>.lamp</code> file. There are two forms, chosen automatically:
-        </p>
-        <ul>
-          <li>
-            <strong>Plain</strong> — a single JSON document, for a piece with no media.
-          </li>
-          <li>
-            <strong>Bundled</strong> — a ZIP package carrying the document and its images and audio
-            together.
-          </li>
-        </ul>
-        <p>
-          <strong>Share as Markdown</strong> sends text only. Open a shared <code>.lamp</code> file
-          to preview it in Lamp and choose a destination collection. If the file contains a collection,
-          all entries are imported.
+          <strong>Share Writing File</strong> exports a single document via the share sheet as a{' '}
+          <code>.lamp</code> file—automatically packaged as plain JSON if text-only, or a ZIP
+          bundle when it includes images or audio. <strong>Share as Markdown</strong> exports text
+          only. Opening a shared <code>.lamp</code> file previews it and lets you choose a target
+          collection.
         </p>
 
-        <Callout title="Also plain markdown">
+        <Callout title="Markdown collection export">
           <p>
-            Collections export to markdown, one file per piece or a single combined file, with
-            media in an accompanying folder. See{' '}
-            <Link href="/docs/import-export">Import &amp; export</Link>.
+            Export entire collections to Markdown (one file per document with a media folder, or one
+            combined file). See <Link href="/docs/import-export">Import &amp; export</Link>.
           </p>
         </Callout>
 
-        <h3>Reading them beside the text</h3>
+        <h3>Reading beside the text</h3>
         <p>
-          The reader’s tool panel lists your writing collections by name, My Writing first, so a
-          piece you wrote — or one someone shared with you — can sit alongside the passage it
-          discusses.
+          The reader’s tool panel lists your writing collections by name (My Writing first) so any
+          document can sit beside the passage it discusses.
         </p>
       </Platform>
 
       <Platform only="mac">
         <h2>On the Mac</h2>
         <p>
-          On the Mac, <strong>Edit</strong> (⇧⌘E) opens a writing in place in the main window, and
-          the sidebar folds away while you work; <strong>Done</strong> at the end of the toolbar, or
-          ⇧⌘E again, returns to the list. The list stays beside the editor until the Assistant opens,
-          then folds behind <strong>List</strong>. A new writing (⇧⌘N) opens the same way, or in a
-          window of its own when no library window is in front. A writing is edited in one place at
-          a time: opening it again brings its editor forward. Beyond what the iPhone and iPad
-          editor does, the Mac editor adds:
+          Press <strong>Edit</strong> (⇧⌘E) to edit a document in place while the sidebar collapses;
+          click <strong>Done</strong> (or press ⇧⌘E again) to return to the list. The document list
+          stays beside the editor until you open the Assistant, when it collapses behind{' '}
+          <strong>List</strong>. Press ⇧⌘N for a new document. Each document edits in one place at
+          a time, bringing its open editor forward if opened again.
         </p>
+        <p>Beyond the iPhone and iPad features, the Mac editor adds:</p>
         <ul>
           <li>
-            <strong>Visual and Markdown</strong> editing, switchable at any time, with a word count
-            and silent and read-aloud reading times in the status bar. The count is a menu:{' '}
-            <strong>All words</strong>, or <strong>Without headings and footnotes</strong>, and the
-            reading times count the same words. A selection shows how many words it holds.
+            <strong>Visual and Markdown modes</strong> — switch freely at any time. The status bar
+            shows live word count (click to toggle <strong>All words</strong> vs{' '}
+            <strong>Without headings and footnotes</strong>, or view selection count) plus silent
+            and read-aloud time estimates.
           </li>
           <li>
-            <strong>Find and replace</strong> — ⌘F, ⌥⌘F — in either mode. <strong>Aa</strong> and{' '}
-            <strong>ab</strong> in the find field turn on Match Case and Whole Words, and are filled
-            in while they are on.
+            <strong>Find and replace</strong> — ⌘F / ⌥⌘F in either mode, with{' '}
+            <strong>Aa</strong> (Match Case) and <strong>ab</strong> (Whole Words) toggles.
           </li>
           <li>
-            <strong>Details</strong>: title, subtitle, author, date, tags, category, series and
-            order, key scriptures, a summary, and footnotes kept in a field of their own.
+            <strong>Details</strong> — edit title, subtitle, author, date, tags, category, series
+            and order, key scriptures, summary and footnotes.
           </li>
           <li>
-            Underline (⌘U) and strikethrough (⇧⌘X) in the format bar, beside bold and italic.
+            <strong>Formatting &amp; Insert</strong> — underline (⌘U) and strikethrough (⇧⌘X) in the
+            format bar, plus an <strong>Insert</strong> menu for <strong>Scripture Link</strong>{' '}
+            (using the verse selected in the reader), inline popover <strong>Footnotes</strong>{' '}
+            (with <strong>Remove</strong> deleting marker and note together),{' '}
+            <strong>Image or Audio File…</strong> and <strong>Record Audio…</strong>.
           </li>
           <li>
-            The <strong>Insert</strong> menu in the format bar: <strong>Scripture Link</strong>, for
-            the verse selected in the reader; <strong>Footnote</strong>, each edited in a small
-            panel beside its marker, with <strong>Remove</strong> taking the marker and note
-            together; and <strong>Image or Audio File…</strong> and <strong>Record Audio…</strong>.
+            <strong>Revision History</strong> — step back through changes or restore earlier
+            versions.
           </li>
           <li>
-            <strong>Revision History</strong>, to undo a change or restore an earlier version.
+            <strong>Companion files</strong> — add outlines or research notes via{' '}
+            <strong>Workspace → New Markdown File…</strong> or <strong>+</strong> in the tab bar
+            beside <strong>Main Prose</strong>. Close any tab with ⌘W (when multiple tabs are open)
+            and reopen from <strong>Workspace → This Writing’s Files</strong>. The Workspace menu
+            also offers <strong>Open Other File…</strong>,{' '}
+            <strong>Reveal Workspace in Finder</strong> and <strong>Move to Trash…</strong> (which
+            deletes custom files across all synced devices). If an open file changes externally, a
+            banner lets you choose <strong>Use the File’s Version</strong> or{' '}
+            <strong>Keep Mine</strong>.
           </li>
           <li>
-            Create companion files, such as outlines or research notes, with{' '}
-            <strong>Workspace → New Markdown File…</strong> or <strong>+</strong> in the tab bar.
-            They open beside <strong>Main Prose</strong>, which is always first. The tab bar appears
-            when you add a file, and a dot marks unsaved changes. Any tab closes, Main Prose
-            included, with <strong>Close Tab</strong> (⌘W while more than one shows); the Workspace
-            menu lists <strong>This Writing’s Files</strong> to open it again, along with{' '}
-            <strong>Open Other File…</strong>, <strong>Reveal Workspace in Finder</strong>, and{' '}
-            <strong>Move to Trash…</strong> for a file you made, which removes it on all your
-            devices. If a file changes or is removed outside Lamp while you have unsaved edits, a
-            bar over it offers <strong>Use the File’s Version</strong> or <strong>Keep Mine</strong>.
-          </li>
-          <li>
-            The <strong>Assistant</strong>, an AI agent beside the draft once AI features are on, with
-            the passages it changed
-            marked until you have read them — see <Link href="/docs/ai">AI features</Link> and{' '}
-            <Link href="/docs/ai#review">Reviewing the assistant’s changes</Link>.
+            <strong>Assistant</strong> — work alongside an AI agent with{' '}
+            <Link href="/docs/ai#review">review marks</Link> on edited passages (see{' '}
+            <Link href="/docs/ai">AI features</Link>).
           </li>
         </ul>
+
+        <h3>Browsing, previewing and exporting</h3>
         <p>
-          Writing saves automatically after you stop typing; File → Save (⌘S) saves immediately. The
-          Writing list has a search field, category chips with counts, a filter menu to show one
-          collection or series, and <strong>Sort and Group</strong>; each row shows an excerpt, the date and the reading time.
-          The preview shows a writing in the editor’s own page, read-only, so it reads exactly as it
-          does while you write it, with footnotes where they stand and web and email addresses as
-          links. A line above the title gives the category, author, date and reading time, and a
-          menu of the writing’s files: choose <strong>Main Prose</strong>, the outline, the notes or
-          another file to read it in place. Press ⌘F to search what the preview shows. Controls
-          above the preview navigate between documents, open the editor, share markdown and change
-          text appearance. <strong>Hide Writing List</strong> expands the preview;{' '}
-          <strong>Present</strong> displays it full screen.
+          Documents auto-save after you pause typing (⌘S saves immediately). The Writing list offers
+          search, category chips with counts, collection/series filtering and{' '}
+          <strong>Sort and Group</strong>, showing an excerpt, date and reading time per row.
         </p>
         <p>
-          If a newer version arrives from another device while a writing is open, it is shown at once
-          unless you have typed since. If you have, your edits are kept as a separate writing, “
-          <em>title</em> (your edits)”, and <strong>Open Your Edits</strong> in the status bar opens
-          it.
+          The read-only preview renders formatted prose with footnotes, clickable web/email links, a
+          metadata bar and a file menu to read <strong>Main Prose</strong> or any companion file in
+          place (press ⌘F to search). Toolbar controls step between documents, open the editor,
+          share Markdown, adjust text appearance, toggle <strong>Hide Writing List</strong> or enter{' '}
+          <strong>Present</strong> mode full screen.
         </p>
         <p>
-          Export one document as a <code>.lamp</code> file from its menu, or a collection as
-          markdown from Modules. Deleting a document also deletes its linked decks; Lamp lists them
-          before confirming deletion.
+          If a newer version syncs from another device while a document is open, Lamp updates it
+          immediately unless you have unsaved edits—in which case your edits are preserved in a
+          separate copy (“<em>title</em> (your edits)”) accessible via{' '}
+          <strong>Open Your Edits</strong> in the status bar. Export individual documents as{' '}
+          <code>.lamp</code> from their menu, or collections as Markdown from Modules. Deleting a
+          document also deletes its linked slide decks (listed before confirmation).
         </p>
       </Platform>
     </DocPage>

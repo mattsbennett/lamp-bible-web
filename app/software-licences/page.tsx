@@ -61,8 +61,8 @@ export default function SoftwareLicences() {
         <div className="doc mt-10">
           <p>
             The full licence texts and copyright notices listed below accompany each app inside its
-            Third Party Licences resources. These terms apply to the named components, not to Lamp
-            Bible&apos;s own code or its bundled Bible content.
+            Third Party Licences resources. These licences apply only to the listed third-party
+            components.
           </p>
 
           <h2>iPhone and iPad</h2>
@@ -131,9 +131,9 @@ export default function SoftwareLicences() {
           <h2>Mac</h2>
           <p>
             The Mac app uses the same writing editor as the iPhone and iPad app, so the editor
-            components above apply to it too. It also includes these Swift packages, in the app
-            and its <code>lamp-mcp</code> helper, and three.js with the add-ons Lamp ships, with which
-            the helper draws a deck agent’s animations. Their complete licence texts, and any NOTICE files, open from Help →
+            components above apply to it too. It also includes these Swift packages (in the app and
+            its <code>lamp-mcp</code> helper), plus three.js and its add-ons for rendering
+            slide-deck animations. Their complete licence texts and any NOTICE files open from Help →
             Third-Party Notices.
           </p>
           <Table>
@@ -204,9 +204,9 @@ export default function SoftwareLicences() {
             . For each place named in the Bible, Lamp Bible keeps only its name, other names,
             likeliest location, the confidence in that location, its kind and the first verse that
             names it. A location OpenBible.info took from OpenStreetMap or Google is not used; the
-            place takes its next identification, or is left out. The land, water and relief are made
+            place takes its next identification, or is omitted. The land, water and relief are made
             with Natural Earth, cut to the region from 25°W to 180°E and 10°N to 75°N, with
-            reservoirs and canals left out. Every map credits both on its face.
+            reservoirs and canals omitted. Every map displays credits for both sources.
           </p>
         </div>
       </main>

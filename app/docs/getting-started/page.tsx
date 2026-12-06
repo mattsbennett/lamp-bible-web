@@ -78,7 +78,7 @@ export default function Page() {
             <td>Decks</td>
             <td>
               Slide decks made on the Mac, to view or present, and the presentation remote. See{' '}
-              <Link href="/docs/presenting">Presenting</Link>.
+              <Link href="/docs/presenting">Slides &amp; presenting</Link>.
             </td>
           </tr>
         </tbody>
@@ -127,9 +127,9 @@ export default function Page() {
 
       <Callout tone="warn" title="Back up local-only data">
         <p>
-          With sync set to Local Only, nothing leaves the device — including to a backup. If the
+          With sync set to Local Only, nothing leaves the device—including to a backup. If the
           device is lost, so is your work. Use{' '}
-          <Link href="/docs/import-export">markdown export</Link> periodically if you stay local.
+          <Link href="/docs/import-export">Markdown export</Link> periodically if you stay local.
         </p>
       </Callout>
 

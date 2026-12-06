@@ -126,26 +126,17 @@ export default function Page() {
         <h3>Where readings open</h3>
         <p>
           Tapping a reading opens it in the reader’s{' '}
-          <Link href="/docs/reader#plan-mode">plan mode</Link>, scoped to exactly the assigned
-          verses. Each plan also has a <strong>Start Reading</strong> button that goes through the
-          day’s readings in order from the first one you have not read, and becomes{' '}
-          <strong>Continue Reading</strong> and then <strong>Read Again</strong>.
+          <Link href="/docs/reader#plan-mode">plan mode</Link>, scoped to the assigned verses, with
+          previous/next reading controls, quiz prompts and a title-bar sheet to switch plans or exit
+          plan mode. Each plan also has a <strong>Start Reading</strong> button (becoming{' '}
+          <strong>Continue Reading</strong> and <strong>Read Again</strong>) that steps through the
+          day’s unread readings in order.
         </p>
         <p>
-          Each reading ends with <strong>Previous Reading</strong> and <strong>Next Reading</strong>,
-          and pulling past the end also moves on. Tap the reader’s title for the plan’s sheet: the
-          day’s readings with their verse counts, estimated time and kind, and{' '}
-          <strong>Choose Passage</strong> and <strong>Exit Plan Mode</strong>. When a reading has quiz
-          questions, a <strong>Quiz Available</strong> card appears after its last verse, and the
-          sheet has a <strong>Quiz</strong> chip for it. After the day’s last reading,{' '}
-          <strong>End of the day’s readings</strong> offers <strong>Done</strong> or a button to keep
-          reading on from there.
-        </p>
-        <p>
-          If you would rather read in Accordance, e-Sword LT, Logos, Olive Tree or YouVersion, choose
-          that app under <strong>Open Readings In</strong> in Settings, and each reading gets a
-          button named for it. Opening a reading there marks it read. Turn off{' '}
-          <strong>In-app Bible</strong> to make the external app the default.
+          To read in Accordance, e-Sword LT, Logos, Olive Tree or YouVersion instead, select that
+          app under <strong>Open Readings In</strong> in Settings. Each reading gains a button to
+          open there (marking it read automatically), and turning off <strong>In-app Bible</strong>{' '}
+          makes the external app the default.
         </p>
 
         <h3>Group reading</h3>
@@ -181,8 +172,8 @@ export default function Page() {
 
         <Callout title="If the widget looks empty">
           <p>
-            If the widget says no plan is selected, open Lamp and add a plan under Plans.
-            The widget updates on its next refresh.
+            If the widget says no plan is selected, open Lamp Bible and follow a plan under{' '}
+            <strong>Daily Reading</strong>. The widget updates on its next refresh.
           </p>
         </Callout>
       </Platform>

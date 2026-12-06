@@ -68,14 +68,14 @@ export default function Page() {
 
       <h2>Can I get my notes out?</h2>
       <p>
-        Yes. Notes and writing export as markdown. Writing exports can also include images and
-        audio; modules export as <code>.lamp</code> files. See{' '}
+        Yes. Notes and writing export as Markdown (with attached images and audio for writing), and
+        modules export as <code>.lamp</code> files. See{' '}
         <Link href="/docs/import-export">Import &amp; export</Link>.
       </p>
 
       <h2>What happens if I stop using the app?</h2>
       <p>
-        Export your notes and writing as markdown before leaving. The files open in any text editor.
+        Export your notes and writing as Markdown before leaving. The files open in any text editor.
       </p>
 
       <h2>Which devices does it run on?</h2>
@@ -90,10 +90,10 @@ export default function Page() {
 
       <h2>Can I use AI chat on iPhone or iPad?</h2>
       <p>
-        Yes, through your Mac. Pair the iPhone or iPad with Lamp Bible on the Mac, and the reader’s
-        Chat panel can read, continue and start the Mac’s chats, choose who answers and ask a
-        writing’s assistant, at home or over Tailscale. The chats run on
-        the Mac, with the provider you sign in to there. See{' '}
+        Yes, through your Mac. Pair your iPhone or iPad with Lamp Bible on the Mac so the reader’s
+        Chat panel can view, continue and start Mac chats, choose provider and model, and ask a
+        document’s writing assistant—at home or over Tailscale. Chats run on the Mac using the
+        providers you sign in to there. See{' '}
         <Link href="/docs/ai#paired-devices">Chats from iPhone and iPad</Link>.
       </p>
 

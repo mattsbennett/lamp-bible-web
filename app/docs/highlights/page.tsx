@@ -156,10 +156,11 @@ export default function Page() {
           across translations.
         </p>
         <p>
-          In Edit, the study column’s Notes tab lists the chapter’s highlights, with the words marked
-          and their themes; click one to go to it, or <strong>All Highlights</strong> to see every
-          highlight in Search. Its <strong>Study Data</strong> menu exports a translation’s highlights
-          as JSON or a <code>.lamp</code> module, and imports them back.
+          When the study column’s Notes tab is in <strong>Edit</strong> mode, it lists the chapter’s
+          highlights with their marked text and themes; click any item to jump to it, or click{' '}
+          <strong>All Highlights</strong> to open them in Search. Its <strong>Study Data</strong>{' '}
+          menu exports and imports a translation’s highlights as JSON or a <code>.lamp</code>{' '}
+          module.
         </p>
       </Platform>
 

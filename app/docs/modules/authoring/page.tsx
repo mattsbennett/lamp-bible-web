@@ -222,31 +222,30 @@ export default function Page() {
 
       <h3>Links into a commentary or book</h3>
       <p>
-        A <code>link</code> annotation in a book, a 2.3 commentary or a translation’s footnote, or
-        a <code>scripture</code> annotation in a book or 2.3 commentary, can carry{' '}
-        <code>data.target</code>: a place in an installed module, named by its declared ID, never
-        a row.
+        A <code>link</code> annotation (in a book, 2.3 commentary or translation footnote) or a{' '}
+        <code>scripture</code> annotation (in a book or 2.3 commentary) can specify{' '}
+        <code>data.target</code> to link to an installed module using its declared ID:
       </p>
       <ul>
         <li>
           A commentary passage: <code>{'{ sv, ev?, suffix?, unit?, anchor? }'}</code>.{' '}
-          <code>unit</code> names a section or pericope by its <code>id</code>; without it the
-          target is the note on that passage.
+          <code>unit</code> names a section or pericope by its <code>id</code>; without it, the
+          link targets the note on that passage.
         </li>
         <li>
           A commentary volume’s front matter: <code>{'{ book, section, anchor? }'}</code>, where{' '}
           <code>book</code> is the Bible book number.
         </li>
         <li>
-          A book’s section: <code>{'{ kind: "book", module, section, anchor? }'}</code>.
+          A book section: <code>{'{ kind: "book", module, section, anchor? }'}</code>.
         </li>
       </ul>
       <p>
-        <code>kind</code> (<code>commentary</code> or <code>book</code>) and <code>module</code>{' '}
-        name another module; left out, the target is in the module the link is in. A translation
-        holds no place a link can name, so a footnote’s link always gives both.{' '}
-        <code>anchor</code> names a block’s <code>id</code>. Where the module is not installed, the
-        words are drawn plain.
+        Include <code>kind</code> (<code>commentary</code> or <code>book</code>) and{' '}
+        <code>module</code> when linking to another module; omitting them targets the current
+        module. Because translations cannot be link targets, footnote links must always specify
+        both. Optional <code>anchor</code> jumps to a block’s <code>id</code>. If the target module
+        is not installed, the text renders as plain text.
       </p>
       <pre>
         <code>{`{
@@ -393,108 +392,102 @@ export default function Page() {
       </p>
       <ul>
         <li>
-          <code>blocks</code>: a body given as the book schema’s blocks (paragraphs, lists,
-          tables, figures, images, audio and headings) on a verse note, a section or a pericope.
-          A unit gives <code>blocks</code> or its plain body, not both.
+          <code>blocks</code> — structured content blocks (paragraphs, lists, tables, figures,
+          images, audio and headings, shared with the book schema) on a verse note, section or
+          pericope. Provide either <code>blocks</code> or a plain body, not both.
         </li>
         <li>
-          <code>media</code>: a top-level list of the pictures and sounds the blocks name, as in a
-          book. Each <code>id</code> and <code>filename</code> is one plain name of ASCII
-          letters, digits, <code>.</code>, <code>_</code> and <code>-</code>, in no folder.
+          <code>media</code> — top-level list of images and audio referenced by blocks (as in
+          books). Each <code>id</code> and <code>filename</code> must be a flat name of ASCII
+          letters, digits, <code>.</code>, <code>_</code> or <code>-</code> with no folder path.
         </li>
         <li>
-          <code>frontMatter.sections</code>:{' '}
-          <code>{'[{ id, title, blocks, sections }]'}</code>, nesting to any depth, each{' '}
-          <code>id</code> once in the volume.
+          <code>frontMatter.sections</code> —{' '}
+          <code>{'[{ id, title, blocks, sections }]'}</code>, nestable to any depth, with each{' '}
+          <code>id</code> unique in the volume.
         </li>
         <li>
-          <code>id</code> on a section or pericope, by which a link’s <code>unit</code> names it,
-          and <code>title</code> on a verse note, for a printed range that is not one run of
-          verses.
+          <code>id</code> on a section or pericope (for link <code>unit</code> targets), and{' '}
+          <code>title</code> on a verse note (for discontinuous verse ranges).
         </li>
         <li>
-          Links: a <code>link</code> or <code>scripture</code> annotation may carry a{' '}
-          <code>data.target</code>, as described above.
+          Links via <code>data.target</code> on <code>link</code> or <code>scripture</code>{' '}
+          annotations (see above).
         </li>
       </ul>
       <p>
-        A 2.3 volume is validated whole against <code>commentary_schema.json</code> and refused if
-        any part fails. <code>lamp-module inspect</code> names each failing place by its JSON
-        pointer. Outside a source-ordered volume, each section and pericope gives its own{' '}
-        <code>sv</code>. Version 2.3 refuses what earlier versions allowed:
+        Version 2.3 volumes are validated strictly against <code>commentary_schema.json</code> (
+        <code>lamp-module inspect</code> reports failing JSON pointers). Unless source-ordered,
+        every section and pericope must declare its own <code>sv</code>. Legacy fields rejected in
+        2.3:
       </p>
       <ul>
         <li>
-          <code>footnoteIds</code>. Define each note once, in the top-level{' '}
-          <code>footnotes</code>, and cite it from the text that shows it, by a{' '}
-          <code>footnote_refs</code> marker or a footnote span’s <code>data.footnoteId</code>. A
-          note nothing cites is refused.
+          <code>footnoteIds</code> — define each footnote once in top-level <code>footnotes</code>{' '}
+          and cite it inline via <code>footnote_refs</code> or <code>data.footnoteId</code>.
+          Uncited footnotes are rejected.
         </li>
         <li>
-          <code>index</code> entries, a split heading’s <code>remainder</code> and{' '}
-          <code>textEnd</code>, and a top-level <code>sourceVolumes</code>.
+          <code>index</code> entries, split-heading <code>remainder</code>/<code>textEnd</code>,
+          and top-level <code>sourceVolumes</code>.
         </li>
         <li>
-          The 2.2 front-matter fields: <code>text</code>, <code>content</code>,{' '}
-          <code>dedication</code>, the prefaces, <code>introduction</code> and{' '}
-          <code>bibliography</code>.
+          Legacy 2.2 front-matter fields (<code>text</code>, <code>content</code>,{' '}
+          <code>dedication</code>, prefaces, <code>introduction</code> and{' '}
+          <code>bibliography</code>).
         </li>
       </ul>
       <p>
-        A <code>schemaVersion</code> Lamp does not know is an error, not read as the nearest one.
-        Versions 2.2 and earlier are read as before: footnotes on the pericope or the verse, or
-        2.2’s top-level footnotes listed by <code>footnoteIds</code>, and front matter as its
-        named fields. The sample commentary is 2.2; <code>commentary_rich_example.json</code>{' '}
-        shows each 2.3 form.
+        Unknown <code>schemaVersion</code> values are rejected. Versions 2.2 and earlier remain
+        supported as before (the sample commentary uses 2.2; see{' '}
+        <code>commentary_rich_example.json</code> for 2.3).
       </p>
       <p>
-        A commentary converted from print can be source-ordered: a pericope gives{' '}
-        <code>content</code> instead of <code>verses</code>, an ordered array of typed entries,
-        such as headings, translations, commentary and paragraphs, each recording its source
-        location. A 2.3 volume says so with <code>{'"extraction": { "sourceTracked": true }'}</code>.
-        Preserve source order; the app does not regroup entries by role or verse.
+        Print-derived commentaries can be source-ordered: a pericope uses <code>content</code>{' '}
+        instead of <code>verses</code> (an ordered array of typed entries recording source
+        locations), flagged with <code>{'"extraction": { "sourceTracked": true }'}</code>. Lamp
+        preserves the source order without regrouping entries.
       </p>
       <p>
-        Volumes display <code>meta.title</code>, falling back to <code>meta.name</code>; one is
-        required. <code>meta.description</code> stores the volume description, except in a
-        series, which refuses it on a 2.3 volume. In 2.2, <code>sourceVolumes</code> is checked
-        at build time and not stored in the compiled module.
+        Volumes display <code>meta.title</code> (falling back to <code>meta.name</code>; at least
+        one is required). Standalone volumes use <code>meta.description</code>, which is disallowed
+        on 2.3 series volumes. In 2.2, <code>sourceVolumes</code> is checked at build time and
+        omitted from the compiled module.
       </p>
 
       <h3>Lexicon schema 3.0</h3>
       <p>
-        Version 3.0 (<code>{'"schemaVersion": "3.0"'}</code>) carries a lexicon’s senses as its
-        source prints them: numbered points, lettered points under them, and so on.
+        Version 3.0 (<code>{'"schemaVersion": "3.0"'}</code>) preserves nested lexicon outlines
+        (numbered senses, lettered sub-senses and so on):
       </p>
       <ul>
         <li>
-          A sense may hold <code>senses</code>, those printed under it in print order, up to eight
-          levels deep, and a <code>label</code>, the mark printed for it (<code>1.</code>,{' '}
-          <code>a.</code>, <code>Qal</code>), not repeated in its text. A summary or popover reads
-          the top-level senses, so the first carries the head gloss and part of speech.
+          Senses can nest child <code>senses</code> up to eight levels deep in print order, with a{' '}
+          <code>label</code> (e.g. <code>1.</code>, <code>a.</code>, <code>Qal</code>) stored
+          separately from the body text. Summaries and popovers read top-level senses, so place the
+          primary gloss and part of speech on the first one.
         </li>
         <li>
-          Every object is closed: a field the schema does not name is refused. A sense’s{' '}
-          <code>id</code> is a required string, unique in its entry across the whole tree.
+          Objects are strict: unknown fields are rejected. Every sense requires an <code>id</code>{' '}
+          string unique within its entry.
         </li>
         <li>
-          <code>meta.keyType</code> and <code>meta.language</code> are required, and a key is
-          printable ASCII without spaces.
+          <code>meta.keyType</code> and <code>meta.language</code> are required, and entry keys
+          must be printable ASCII without spaces.
         </li>
         <li>
-          An annotation’s <code>text</code> is required and must equal the words its offsets
-          cover. <code>emphasis</code> is bold or italic; underline is not accepted.
+          Every annotation requires a <code>text</code> field matching its offset slice.{' '}
+          <code>emphasis</code> accepts bold or italic only (no underline).
         </li>
         <li>
-          Refused: a key that reads as a Strong’s number in a dictionary whose{' '}
-          <code>keyType</code> is <code>headword</code>, since a Strong’s lookup never opens it,
-          and two keys that differ only in case.
+          Strong’s-style keys inside a <code>headword</code> dictionary and keys differing only by
+          case are rejected.
         </li>
       </ul>
       <p>
-        Any later version, 3.1 included, is refused. Versions 2.1 and earlier are read as before:
-        the two key faults are warnings there, and nested senses and labels are read but not
-        checked. <code>lexicon_example.json</code> shows each 3.0 form.
+        Unknown newer versions (including 3.1) are rejected. Versions 2.1 and earlier remain
+        supported (treating the two key faults as warnings and skipping strict nested-sense checks).
+        See <code>lexicon_example.json</code> for a complete 3.0 example.
       </p>
 
       <h3>A book’s genre</h3>
@@ -698,8 +691,8 @@ export default function Page() {
 
       <Callout tone="warn" title="Offsets are tied to exact wording">
         <p>
-          A highlight module is only meaningful against the translation it names, and against the
-          same edition of it. This is why highlight sets are per translation rather than global.
+          Highlight offsets only match the specific translation and edition they were recorded
+          against, which is why highlight sets are stored per translation.
         </p>
       </Callout>
 
@@ -732,12 +725,9 @@ export default function Page() {
 
       <Callout tone="warn" title="Rights">
         <p>
-          Module creation and redistribution require permission to use the source content.
-          Create a module only from content you made, content that is public domain where you use
-          it, or content whose licence expressly permits the copying and conversion. Share a module
-          only when you also have redistribution rights, and preserve every required credit,
-          licence notice, source offer and share-alike term. Bundled-content examples are listed
-          under <Link href="/content-licences">Content licences</Link>.
+          Only build or share modules from content you have the rights to copy and redistribute,
+          preserving all required credits and licence notices. See{' '}
+          <Link href="/content-licences">Content licences</Link>.
         </p>
       </Callout>
     </DocPage>

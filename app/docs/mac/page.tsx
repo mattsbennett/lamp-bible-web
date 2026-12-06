@@ -17,12 +17,13 @@ export default function Page() {
       intro="Install the Mac app and learn its navigation, reader and study tools."
     >
       <p>
-        Lamp Bible for Mac is {isMacBeta ? 'in beta, as' : ''} a{' '}
+        Lamp Bible for Mac{isMacBeta ? ' (currently in beta)' : ''} is available as a{' '}
         <Link href={downloadPaths.mac}>direct download</Link> for {macRelease.minimumOS}. It reads
         the same bundled library, installs the same <code>.lamp</code> modules, and{' '}
         <Link href="/docs/sync">syncs</Link> with your other devices. Each topic in these docs
-        covers both apps, with an <strong>On the Mac</strong> section for what is different here;
-        choose <strong>Mac</strong> under <strong>Show instructions for</strong> to filter the instructions.
+        covers both apps, with an <strong>On the Mac</strong> section for Mac-specific details;
+        choose <strong>Mac</strong> under <strong>Show instructions for</strong> to filter the
+        instructions.
       </p>
 
       {isMacBeta && (
@@ -141,8 +142,8 @@ export default function Page() {
               Build <Link href="/docs/presenting">slides</Link>
             </td>
             <td>
-              Presentations in the sidebar, or File → New Presentation Deck, or Build Presentation
-              Deck from a writing
+              Presentations in the sidebar, File → New Presentation Deck, or Build Presentation Deck
+              from a document
             </td>
           </tr>
           <tr>

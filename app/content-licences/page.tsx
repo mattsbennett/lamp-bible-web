@@ -209,8 +209,8 @@ export default function ContentLicences() {
           </p>
           <p>
             Lamp Bible converted the SWORD representation to Lamp translation JSON and then to its
-            bundled SQLite database. This changes the container and annotation representation, not
-            the intended biblical wording. The input was CrossWire&apos;s v3.1 module archive, SHA-256{' '}
+            bundled SQLite database, preserving the biblical wording while changing the container and
+            annotation format. The input was CrossWire&apos;s v3.1 module archive, SHA-256{' '}
             <code className="break-all whitespace-normal">873815aa4b4123025616d1f41eae75f412111275f4c3884e36f92d4f46dcba1d</code>
             , and Lamp Bible keeps the archive and its conversion script as a provenance record. Full
             contributor provenance and the original OSIS source are linked from the{' '}
@@ -280,10 +280,10 @@ export default function ContentLicences() {
               STEPBible.github.io/STEPBible-Data
             </a>
             : the Translators Amalgamated Greek NT and Hebrew OT, and the Translators Brief lexicons
-            of Extended Strong&apos;s for Greek and Hebrew. STEPBible has not tagged this text: Lamp
-            Bible&apos;s own program assigned the numbers, dictionary forms and morphology codes to
-            Brenton&apos;s words, by machine and unchecked by hand, so its errors are Lamp
-            Bible&apos;s, not STEPBible&apos;s.
+            of Extended Strong&apos;s for Greek and Hebrew. STEPBible did not tag this text: Lamp
+            Bible&apos;s own script assigned the numbers, dictionary forms and morphology codes to
+            Brenton&apos;s words automatically without manual verification, so any tagging errors are
+            ours.
           </p>
           <Changes>
             <p>
@@ -543,10 +543,11 @@ export default function ContentLicences() {
 
           <h2 id="user-created-modules">User-created modules</h2>
           <p>
-            The module format is a container, not permission to copy a work. Import content only if
-            you created it, it is public domain where you use it, or its licence expressly permits
-            the copying and conversion you intend. Export or share a module only when you also have
-            redistribution rights. See <Link href="/docs/modules/authoring">Authoring modules</Link>.
+            Converting a work into a <code>.lamp</code> file does not grant copyright permission.
+            Import content only if you created it, it is in the public domain where you use it, or
+            its licence permits copying and conversion. Export or share a module only when you also
+            have redistribution rights. See{' '}
+            <Link href="/docs/modules/authoring">Authoring modules</Link>.
           </p>
 
           <h2 id="corrections">Corrections</h2>

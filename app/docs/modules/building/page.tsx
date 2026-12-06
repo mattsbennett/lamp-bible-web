@@ -46,14 +46,12 @@ export default function Page() {
         belonging to another ID. Name a module with ID <code>MYBIBLE</code> as <code>MYBIBLE.lamp</code>.
       </p>
 
-      <Callout title="Writing has two extra shapes">
-        <p>
-          A piece of writing shared from the app may also be a plain JSON document, or a ZIP bundle
-          holding the document plus its images and audio. All three use the <code>.lamp</code>{' '}
-          extension and the app detects which it is on open. For anything you build yourself, the
-          SQLite form below is the one to target.
-        </p>
-      </Callout>
+      <p>
+        For shared writing files, Lamp also accepts plain JSON or ZIP bundles under the{' '}
+        <code>.lamp</code> extension (see{' '}
+        <Link href="/docs/modules/authoring">Authoring modules</Link>), but anything you build
+        yourself should use the SQLite format below.
+      </p>
 
       <h2>The reference implementation</h2>
       <p>
@@ -120,21 +118,11 @@ conn.close()`}</code>
         set ID, and every other place still holds the module ID.
       </p>
 
-      <Callout tone="warn" title="Derive character offsets, never count them">
-        <p>
-          Incorrect annotation or highlight offsets can pass database integrity checks while tagging
-          the wrong words. Calculate offsets from the text, in Unicode code points, which is what
-          Python’s <code>str</code> indices count:
-        </p>
-        <pre>
-          <code>{`start = text.find('God')
-end = start + len('God')`}</code>
-        </pre>
-        <p>
-          The sample generator does exactly this, and its verifier asserts that every annotation’s
-          recorded text still matches the slice its offsets cover.
-        </p>
-      </Callout>
+      <p>
+        Always compute annotation and highlight offsets programmatically in Unicode code points
+        (such as Python’s <code>str</code> indices) rather than counting by hand—see{' '}
+        <Link href="/docs/modules/authoring">Authoring modules</Link>.
+      </p>
 
       <h3>3. Compress it</h3>
       <pre>
@@ -316,13 +304,13 @@ CREATE TABLE dictionary_entries (
         a search finds words in the notes too.
       </p>
       <p>
-        A 2.3 volume also fills <code>blocks_json</code> with a unit’s blocks as written and{' '}
-        <code>declared_id</code> with the <code>id</code> a link names it by, and keeps an
-        annotated-text copy of the blocks in <code>commentary_json</code> (a section’s{' '}
-        <code>introduction_json</code>) for readers that draw no blocks. Its media list goes in{' '}
-        <code>commentary_books.media_json</code>, and its front matter in{' '}
-        <code>commentary_front_matter</code>, one row per section, nested through{' '}
-        <code>parent_id</code>, with its own search index. A 2.2 volume leaves these empty.
+        A 2.3 volume also fills <code>blocks_json</code> with a unit’s blocks and{' '}
+        <code>declared_id</code> with its link target <code>id</code>, while keeping an
+        annotated-text fallback in <code>commentary_json</code> (or <code>introduction_json</code>{' '}
+        for sections) for older readers. Its media list goes in{' '}
+        <code>commentary_books.media_json</code>, and its front matter goes in{' '}
+        <code>commentary_front_matter</code> (one row per section, nested via <code>parent_id</code>
+        , with its own FTS index). Version 2.2 volumes leave these empty.
       </p>
       <pre>
         <code>{`CREATE TABLE commentary_books (
@@ -425,11 +413,11 @@ CREATE VIRTUAL TABLE book_sections_fts USING fts5(
 );`}</code>
       </pre>
       <p>
-        On import, Lamp checks the table whole and refuses the file if any row fails: each path
-        must be one of the module’s own media entries, and the limits are 512 MiB a file, 4 GiB in
-        all and 20,000 files. It then places each file where sync would put it, never over a file
-        already there, and stores the module without the table. On any other kind of module the
-        table is dropped and its files skipped.
+        On import, Lamp validates the entire table and rejects the file if any row fails: each path
+        must match one of the module’s declared media entries, within limits of 512 MiB per file,
+        4 GiB total and 20,000 files. Valid files are copied into the sync media folder without
+        overwriting existing files, and the module is stored without the table. On other module
+        types, the table is ignored.
       </p>
       <p>
         To build one, run <code>lamp-module embed-media &lt;module.lamp&gt; &lt;media folder&gt;
@@ -451,9 +439,9 @@ CREATE VIRTUAL TABLE book_sections_fts USING fts5(
         modules without media. Notes use Markdown image syntax: <code>![caption](media/&lt;id&gt;)</code>.
       </p>
       <p>
-        A notes or writing <code>.lamp</code> does not contain its image or audio files.
-        User-added media syncs separately (see <Link href="/docs/sync">Sync &amp; backup</Link>).
-        Nothing places a published notes module’s files, so its images remain references only.
+        Notes and writing <code>.lamp</code> files store media references only; user-added media
+        syncs separately (see <Link href="/docs/sync">Sync &amp; backup</Link>), and published
+        notes modules cannot embed media files.
       </p>
       <pre>
         <code>{`CREATE TABLE module_meta (

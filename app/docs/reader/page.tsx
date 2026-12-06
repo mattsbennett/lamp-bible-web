@@ -19,61 +19,58 @@ export default function Page() {
     >
       <h2>The text</h2>
       <p>
-        The reader preserves the formatting supplied by each translation module.
-        Depending on the translation, a chapter can include section headings, paragraph breaks,
-        poetry and stanza layout (each line on its own line, a wrapped line hanging a step in),
-        superscriptions, italic supplied words, the divine name set
-        apart, red-letter marking for the words of Christ, and per-word Strong’s numbers with
-        morphology codes. In a Strong’s-tagged translation each tagged word leads to its lexicon
-        entry; which lexicon comes first depends on your order — see{' '}
-        <Link href="/docs/lexicons">Lexicons</Link>.
+        The reader preserves the formatting supplied by each translation module: section headings,
+        paragraph breaks, poetry stanzas with hanging indents, superscriptions, italicised supplied
+        words, small-caps divine names, red-letter words of Christ, and word-level Strong’s numbers
+        with morphology codes. Tap or click any tagged word to open its lexicon entry (see{' '}
+        <Link href="/docs/lexicons">Lexicons</Link> to set your preferred order).
       </p>
       <p>
-        Where a translation gives its headings’ kinds, each kind is set its own way: a division
-        larger, centred and in small capitals, a psalm’s title in italic, an acrostic letter or a
-        speaker in small capitals, and an editors’ note small. Other headings are set as section
-        headings.
+        When a translation specifies heading types, each is styled distinctly: major divisions in
+        larger centred small capitals, psalm titles in italic, acrostic letters and speakers in
+        small capitals, and editorial notes in small type. Unclassified headings render as standard
+        section headings.
       </p>
       <p>
-        A translation’s footnotes and cross-references are marked among its words: a footnote by a
-        small number in the link colour, a cross-reference by its printed label, or a dagger (†),
-        in italic. Click or tap a marker to read its note.
+        Translator footnotes appear as small linked numbers in the text, and cross-references appear
+        as italic labels or a dagger (†). Tap or click any marker to open its note.
       </p>
-      <Figure whole caption="Psalm 23 in the BSB, with its title in italic and each line of the psalm on its own line. Tapping the footnote after “shepherd” opens it; its passage previews when tapped.">
+      <Figure whole caption="Psalm 23 in the BSB, with its italic title and poetic line breaks. Tapping the footnote after “shepherd” opens the note and previews its linked passage.">
         <ReaderNotesArt />
       </Figure>
 
       <h2>Translations</h2>
       <p>
-        Translations are grouped by language, with Hebrew and Greek under <strong>Biblical Languages</strong>{' '}
-        at the end. Complete Bibles appear before partial texts, such as Brenton’s English Septuagint.
-        Strong’s-tagged translations are marked.
+        Translations are grouped by language, with Hebrew and Greek under{' '}
+        <strong>Biblical Languages</strong> at the bottom. Complete Bibles appear before partial
+        texts such as Brenton’s Septuagint, and Strong’s-tagged translations are marked.
       </p>
       <p>
-        The picker lists only books included in the translation. Switching translations keeps
-        your place if possible; otherwise, it opens the first book in the same testament. If a link,
-        search result or plan reading refers to a missing book, Lamp offers another translation,
-        preferring one in the same language.
+        The book picker lists only books included in the active translation. Switching translations
+        keeps your current passage where possible, or falls back to the first book in the same
+        testament. If a link, search result or plan reading points to a book missing from your
+        active translation, Lamp offers another installed translation (preferring one in the same
+        language).
       </p>
       <p>
-        Book names follow the translation’s language, such as <em>Génesis</em> in Reina-Valera
-        and <em>Genèse</em> in Segond. You can enter references using these names or English names,
-        with or without accents. Notes, cross-references, commentary and analysis use English names.
+        Book names match the translation’s language (such as <em>Génesis</em> in Reina-Valera and{' '}
+        <em>Genèse</em> in Segond). You can type references using either those names or English
+        names, with or without accents. Notes, cross-references, commentary and word analysis use
+        English book names.
       </p>
       <p>
-        Beside a translation numbered differently from English Bibles, commentary shows the English
-        chapters the reader’s chapter covers: beside the Septuagint’s Psalm 50, the commentary on
-        Psalm 51.
+        When reading a translation with different verse numbering, commentary automatically maps to
+        the matching English chapters—for example, showing Psalm 51 commentary alongside the
+        Septuagint’s Psalm 50.
       </p>
 
       <h2>Cross-references</h2>
       <p>
-        The bundled cross-references are two commentary series: the Treasury of Scripture
-        Knowledge, Enhanced, and the OpenBible.info cross-reference set. Choose either as the
-        commentary beside the text to see the references for each verse of the chapter, each one a
-        link you can preview or follow. References inside lexicon entries and your own notes are
-        links too. A translation that prints its own cross-references marks them in the text, as
-        above.
+        Two cross-reference sets ship as commentary series: the Treasury of Scripture Knowledge,
+        Enhanced and the OpenBible.info cross-reference set. Select either in the commentary panel
+        to browse clickable references for every verse in the chapter. References inside lexicon
+        entries and your own notes are also clickable, and translations with inline cross-references
+        mark them directly in the text.
       </p>
 
       <Platform only="ios">
@@ -81,10 +78,10 @@ export default function Page() {
 
         <h3>Word lookups</h3>
         <p>
-          Tap a tagged word to open its lexicon entry. A word you have highlighted opens its
-          highlight panel instead, where <strong>More</strong> → <strong>Look Up</strong> still
-          opens the entry. Turn on <strong>Show Word Hints</strong>{' '}in Settings → Translations
-          &amp; Lexicons to underline every tagged word, to show which words have lexicon entries.
+          Tap a tagged word to open its lexicon entry. If the word is highlighted, tapping opens its
+          highlight panel instead; choose <strong>More</strong> → <strong>Look Up</strong> to reach
+          the lexicon. Enable <strong>Show Word Hints</strong> in Settings → Translations &amp;
+          Lexicons to underline every tagged word in the chapter.
         </p>
 
         <Figure caption="Tapping “Word” in John 1:1 opens its Strong’s entry, with buttons to search its verses and analyse it.">
@@ -93,29 +90,27 @@ export default function Page() {
 
         <h3>Verse actions</h3>
         <p>
-          Tap a verse number for <strong>Highlight</strong> and <strong>Add Note</strong>, which
-          opens its note in the <Link href="/docs/notes">Notes panel</Link>. Select any span of
-          text for <strong>Highlight</strong> and <strong>Search</strong>, beside the usual Copy,
-          Look Up and Share. Highlight opens a panel beside the words; tap a highlight to open it
-          again and change or remove it. Highlights are character-precise rather than whole-verse,
-          and they are stored per translation — see <Link href="/docs/highlights">Highlights</Link>.
+          Tap a verse number to <strong>Highlight</strong> the whole verse or{' '}
+          <strong>Add Note</strong> in the <Link href="/docs/notes">Notes panel</Link>. Select any
+          text span for <strong>Highlight</strong> and <strong>Search</strong> alongside standard
+          Copy, Look Up and Share actions. Tap an existing highlight to edit or remove it.
+          Highlights are character-precise and stored per translation (see{' '}
+          <Link href="/docs/highlights">Highlights</Link>).
         </p>
         <p>
-          Tap a footnote or cross-reference marker for a sheet titled with the verse. Under{' '}
-          <strong>FOOTNOTE</strong>, the note keeps its styles, its passages preview in the note’s
-          own translation, and its links to a commentary or book open them; a link to a module you
-          haven’t installed stays plain words. Under <strong>CROSS-REFERENCES</strong>, each passage
-          is a row that opens its preview; an entry with none says “No passages are given.” Markers
-          are left out of highlights, selections, Copy and Search.
+          Tap a footnote or cross-reference marker to open a sheet for that verse. Footnotes keep
+          their formatting, preview cited passages in the same translation, and link to installed
+          commentaries or books (links to uninstalled modules stay plain text). Cross-reference
+          sheets list each linked passage for quick preview. Markers are automatically excluded from
+          highlights, text selections, Copy and Search.
         </p>
 
         <h3>The tool panel</h3>
         <p>
-          Choose <strong>Show Tools</strong> to open a panel below the passage. On iPad, choose{' '}
-          <strong>Split Right</strong> from the panel menu, or change its position in Settings,
-          to place it beside the passage under a shared header. Drag the divider to resize it;
-          drag well past its minimum size and release to close it. Choose the content from the
-          panel’s title menu:
+          Choose <strong>Show Tools</strong> to open a study panel below the passage. On iPad,
+          choose <strong>Split Right</strong> from the panel menu (or change the layout in Settings)
+          to place it beside the passage under a shared header. Drag the divider to resize, or drag
+          past its minimum size to close it. Switch modes from the panel’s title menu:
         </p>
 
         <Table>
@@ -129,36 +124,31 @@ export default function Page() {
             <tr>
               <td>Notes</td>
               <td>
-                Your notes for this chapter, edited in place: a chapter note first, then each verse
-                or verse-range note, after a list of the chapter’s highlights. See{' '}
-                <Link href="/docs/notes">Notes</Link>.
+                Your chapter highlights, chapter note and verse notes for the current chapter,
+                editable in place. See <Link href="/docs/notes">Notes</Link>.
               </td>
             </tr>
             <tr>
               <td>Commentary</td>
               <td>
-                Exposition for the current chapter from a chosen commentary series, including the
-                two bundled cross-reference sets. A note without a title is labelled by its verses,
-                such as v. 3 or vv. 3–5. Where the volume has front matter, a line at the top of
-                the first note — such as “Introduction to Genesis”, or <strong>Front Matter</strong>{' '}
-                where there are several sections — opens it in a sheet, one section at a time, with{' '}
-                <strong>Previous</strong> and <strong>Next</strong>. <strong>Default Commentary</strong>{' '}
-                in Settings → Translations &amp; Lexicons sets the series opened when none is open on
-                this device.
+                Exposition for the current chapter from your chosen commentary series (including the
+                bundled cross-reference sets). Untitled notes are labelled by verse (e.g. v. 3 or
+                vv. 3–5). If a volume includes front matter, a link above the first note opens it
+                section by section with <strong>Previous</strong> and <strong>Next</strong>. Set
+                your <strong>Default Commentary</strong> in Settings → Translations &amp; Lexicons.
               </td>
             </tr>
             <tr>
               <td>Your writing</td>
               <td>
-                A writing collection, listed by its name — My Writing or another — for reading a
-                piece beside the passage it discusses.
+                Any writing collection (such as My Writing) so you can read a draft beside the
+                passage it discusses.
               </td>
             </tr>
             <tr>
               <td>Chat</td>
               <td>
-                While AI features are on, the reader chats of a Mac you have paired, to read,
-                continue and start, choosing who answers — see{' '}
+                With AI features enabled, view, continue and start chats on a paired Mac. See{' '}
                 <Link href="/docs/ai#paired-devices">Chats from iPhone and iPad</Link>.
               </td>
             </tr>
@@ -166,137 +156,116 @@ export default function Page() {
         </Table>
 
         <p>
-          Notes and commentary scroll with the passage. Choose <strong>Unlink Scroll</strong> to
-          read them independently. Scripture references in commentary open a preview that steps
-          through every passage the chapter’s commentary cites, with a button to open the passage.
-          Commentary notes can hold tables, figures, pictures and recordings; a commentary’s
-          pictures are downloaded when it is installed and when it syncs.
+          Notes and commentary scroll automatically with the passage; choose{' '}
+          <strong>Unlink Scroll</strong> to scroll independently. Scripture references inside
+          commentary open a preview that pages through every passage cited in the chapter.
+          Commentary entries can include tables, figures, images and audio (images download when the
+          commentary installs or syncs).
         </p>
         <p>
-          A link to a commentary note opens it in a sheet over the panel, where a link inside opens
-          another page and <strong>Back</strong> returns. <strong>Open in Reader</strong>, the
-          arrow, moves the reader to the note’s passage and lands the panel on the note. If the
-          note is filed under a chapter the reader isn’t showing, the panel shows the note’s own
-          page, with a bar at the top naming it; tap the bar to return to the reader’s chapters. A
-          link to a place in a book opens the book, or says <strong>Book Not Installed</strong> or{' '}
-          <strong>Section Not Found</strong>; a link to front matter that isn’t there says{' '}
-          <strong>Section Not Found</strong> or <strong>Commentary Not Installed</strong>.
-          Commentary links in your writing, and <code>lampbible://</code> links from other apps,
-          open the note the same way.
+          Links to other commentary notes open in a sheet with <strong>Back</strong> navigation and
+          an <strong>Open in Reader</strong> button to jump to that passage. If a linked note
+          belongs to a different chapter, the panel shows a top bar to return to your current
+          chapter. Links to books open the target book directly, or show a notice if the module or
+          section is missing. Commentary links in your writing and <code>lampbible://</code> links
+          from other apps open the same way.
         </p>
 
         <Callout title="When a series has no volume for a book">
           <p>
-            If the selected series has no volume for
-            the current book, the panel shows a message. Pick a different series from the panel’s
-            title menu.
+            If the selected commentary series does not cover the current book, the panel lets you
+            know so you can switch series from the title menu.
           </p>
         </Callout>
 
         <h3>Read aloud</h3>
         <p>
-          In plan mode, the speaker button beside the reader’s menu reads the passage using system
-          voices. It
-          announces the reading and each chapter, then reads the verses without headings or verse
-          numbers. Pause, skip between verses or scrub through the reading.{' '}
-          <strong>Follow Along</strong> highlights the current verse and keeps it visible.
+          In plan mode, tap the speaker button beside the reader menu to listen using system voices.
+          Read aloud announces the reading and each chapter, then reads the verse text without
+          headings or verse numbers. You can pause, skip verses, scrub through the reading, and
+          enable <strong>Follow Along</strong> to highlight and track the current verse.
         </p>
         <p>
-          Non-English translations use a voice for their language and omit the English reading
-          name. Chapters use the translation’s book names. Where only English names are available,
-          including the Hebrew and Greek texts, only the chapter number is announced.
+          Non-English translations automatically use a matching language voice and announce local
+          book names (or chapter numbers alone for Hebrew, Greek and languages without localised
+          names). Playback continues with the screen locked using Lock Screen controls, and follows
+          your reading-speed setting.
         </p>
         <p>
-          Playback continues with the screen locked and pauses other audio. Lock Screen controls
-          let you manage playback. The voice uses your reading-rate setting, matching plan time estimates.
-        </p>
-        <p>
-          Choose a voice in Settings → Read Aloud. <strong>Automatic</strong> selects the best
-          installed voice for the translation’s language. If only a basic voice is available, or
-          none, Lamp explains how to download one. For individual Greek words in lexicons and
-          analysis, <strong>Greek Words</strong> offers <strong>Classroom (Erasmian)</strong> or{' '}
-          <strong>Modern Greek</strong>; the latter requires an installed Greek voice. Hebrew words
-          use Strong’s pronunciation respelling. Single-word playback briefly lowers other audio.
+          Pick a voice in Settings → Read Aloud (<strong>Automatic</strong> chooses the best
+          installed voice, with guidance if you want to download an enhanced voice). For single
+          Greek words in lexicons and analysis, <strong>Greek Words</strong> switches between{' '}
+          <strong>Classroom (Erasmian)</strong> and <strong>Modern Greek</strong> (requires an
+          installed Greek voice). Hebrew words use Strong’s pronunciation respelling.
         </p>
 
         <h3>Getting around</h3>
         <ul>
           <li>
-            <strong>Tap the title</strong> — the translation and chapter at the top of the reader —
-            to choose a book and chapter. The books are grouped by testament and by kind — Law,
-            History and so on — and a book’s chapters are a grid of numbers, with a{' '}
-            <strong>Contents</strong> list of each chapter’s first section heading where the
-            translation has headings. Touch and hold a chapter to choose one of its verses. The translation
-            menu at the top switches translation.
+            <strong>Tap the title</strong> at the top of the reader to pick a book and chapter.
+            Books are grouped by testament and category, chapters appear as a grid (plus a{' '}
+            <strong>Contents</strong> tab listing section headings where available), and holding a
+            chapter lets you jump to a specific verse. Switch translations from the menu at the top.
           </li>
           <li>
-            <strong>Pull past the top or bottom</strong> of a chapter to go to the previous or next
-            chapter, or the previous or next reading in a plan.
+            <strong>Pull past the top or bottom</strong> of a chapter to step to the previous or
+            next chapter (or plan reading).
           </li>
           <li>
-            The menu in the bottom toolbar switches between a <strong>search</strong> field,{' '}
-            <strong>History</strong>, chapter and book stepping, and — on a day with plan readings
-            — <strong>Readings (Today)</strong>, which starts plan mode.
+            The bottom toolbar menu switches between a <strong>search</strong> field,{' '}
+            <strong>History</strong> (your last 50 chapters, with back and forward buttons),
+            chapter/book stepping, and <strong>Readings (Today)</strong> on days with plan readings.
           </li>
           <li>
-            <strong>History</strong> keeps the last 50 chapters you visited, with back and forward
-            buttons, so following a chain of cross-references is reversible.
-          </li>
-          <li>
-            <strong>Hide Toolbars</strong> gives a full-screen page of text. The toolbars also tuck
-            away as you scroll down, leaving a small title; tap it, scroll back up a few lines, or
-            reach the top of the chapter to bring them back.
+            <strong>Hide Toolbars</strong> gives you a full-screen page. Toolbars also tuck away
+            as you scroll down; tap the compact title, scroll up slightly, or return to the top to
+            bring them back.
           </li>
         </ul>
 
         <h3>Plan mode</h3>
         <p>
-          Plan mode reads the day’s readings in order. The bottom toolbar steps aside, and the title
-          shows a checklist mark and your place, such as “· 2 of 3”. Tap the title for the plan’s
-          sheet:
+          Plan mode steps through your daily readings in order, hiding the bottom toolbar and
+          showing your progress in the title (e.g. “· 2 of 3”). Tap the title to open the plan
+          sheet, which shows today’s summary, a menu to switch between multiple followed plans, each
+          reading’s verse count, estimated time, group reader split, <strong>Quiz</strong> chip,{' '}
+          <strong>Choose Passage</strong> and <strong>Exit Plan Mode</strong>. Choosing any other
+          passage leaves plan mode.
         </p>
-        <ul>
-          <li>
-            The day’s card, with how many readings and minutes there are and how many you have read.
-            If you follow more than one plan with readings that day, the plan’s name is a menu of them.
-          </li>
-          <li>
-            Each reading, which opens in place to show its length, estimated time and kind, the
-            readers’ split if a plan is shared, a <strong>Quiz</strong> chip on the one you are
-            reading, and <strong>Read</strong> on the others.
-          </li>
-          <li>
-            <strong>Choose Passage</strong> and <strong>Exit Plan Mode</strong> at the foot.
-            Choosing another passage, here or in the book picker, leaves plan mode.
-          </li>
-        </ul>
         <p>
           Each reading ends with <strong>Previous Reading</strong> and <strong>Next Reading</strong>{' '}
-          buttons naming them. The last ends with <strong>End of the day’s readings</strong>:{' '}
-          <strong>Done</strong> leaves plan mode, and <strong>Keep Reading</strong> goes on from
-          where the reading stopped.
+          buttons (plus a <strong>Quiz Available</strong> card when questions exist). After the last
+          reading, <strong>End of the day’s readings</strong> lets you tap <strong>Done</strong> or{' '}
+          <strong>Keep Reading</strong> from where you stopped.
         </p>
 
         <h3>Handing off to another Bible app</h3>
         <p>
-          To open plan readings in another app, choose it under <strong>Open Readings In</strong>{' '}
-          in Settings. Lamp supports Accordance, e-Sword LT, Logos, Olive Tree and YouVersion.
-          Only installed apps can be selected; others are listed below. Each plan reading then
-          has a button to open it there. See <Link href="/docs/reading-plans">Reading plans</Link>.
+          To open plan readings in another app, pick it under <strong>Open Readings In</strong> in
+          Settings (supports Accordance, e-Sword LT, Logos, Olive Tree and YouVersion when
+          installed). Each plan reading then gains a button to open there. See{' '}
+          <Link href="/docs/reading-plans">Reading plans</Link>.
         </p>
 
         <h3>Appearance</h3>
-        <p>
-          <strong>View Options</strong> in the reader’s menu sets the typeface — serif, the
-          default, or sans — the text size, and the <strong>Line Spacing</strong>, in points (9 by
-          default). The tool panel has its own typeface, size and line spacing (serif and 7 by
-          default), set from the panel’s menu, or under <strong>Tool Panel</strong> in View Options
-          when it is beside the passage. Every sheet a reference or word opens — verse previews,
-          dictionary entries, commentary footnotes — follows the panel’s settings. Your writing’s
-          size is set separately. In View Options, <strong>Cross-Reference Markers</strong>, on by
-          default and set for this device only, shows or hides cross-reference markers; footnote
-          markers always show. Light and dark rendering follows the system appearance.
-        </p>
+        <ul>
+          <li>
+            <strong>Reader text</strong> — open <strong>View Options</strong> in the reader menu to
+            set typeface (serif or sans), text size and <strong>Line Spacing</strong> (default: 9
+            pt).
+          </li>
+          <li>
+            <strong>Tool panel &amp; sheets</strong> — the tool panel has its own typeface, size and
+            line spacing (default: serif, 7 pt), configured from the panel menu (or under{' '}
+            <strong>Tool Panel</strong> in View Options when split beside the text). Verse previews,
+            lexicon entries and footnote sheets follow these settings; writing uses its own size.
+          </li>
+          <li>
+            <strong>Markers &amp; theme</strong> — toggle <strong>Cross-Reference Markers</strong>{' '}
+            in View Options (per-device, on by default; footnote markers always show). Light and
+            dark appearance follows iOS.
+          </li>
+        </ul>
       </Platform>
 
       <Platform only="mac">
@@ -304,53 +273,48 @@ export default function Page() {
 
         <h3>Finding a passage</h3>
         <p>
-          The toolbar shows the current passage. The inner arrows move between chapters; the outer
-          arrows move between books. Click the passage or press <strong>⌘L</strong> to navigate.
-          Type a reference such as <code>John 3:16</code> and press Return, or choose a translation,
-          book and chapter. Hold or force-click a chapter, or press Space, to choose a verse.
+          The toolbar shows your current passage, with inner arrows to step through chapters and
+          outer arrows to step through books. Click the passage or press <strong>⌘L</strong> to jump
+          anywhere: type a reference like <code>John 3:16</code> and press Return, or pick a
+          translation, book and chapter (hold, force-click or press Space on a chapter to pick a
+          verse).
         </p>
         <p>
-          Text that is not a reference offers a search; a Strong’s number offers its{' '}
-          <Link href="/docs/search#analysis">analysis</Link>. Use Tab to move between the field,
-          books and chapters, and arrow keys within each. <strong>Go to Anything…</strong> (⌘K) also finds library content and commands — see <Link href="/docs/mac">Get started on Mac</Link>.
+          Typing plain words offers a search; typing a Strong’s number offers its{' '}
+          <Link href="/docs/search#analysis">word analysis</Link>. Use Tab and arrow keys to move
+          through the picker. Press <strong>⌘K</strong> for <strong>Go to Anything…</strong> to
+          search passages, library modules and commands (see{' '}
+          <Link href="/docs/mac">Get started on Mac</Link>).
         </p>
 
         <h3>Tabs and windows</h3>
         <p>
-          Press <strong>⌘T</strong> or the <strong>+</strong> below the toolbar to open a reader
-          tab. Enter a reference, choose a translation and chapter, or select{' '}
-          <strong>Recently Read</strong>. Drag tabs to reorder them; use ⌃Tab and ⌃⇧Tab to switch
-          tabs. Hover to show a tab’s close button. Tabs are named after their chapter. Right-click
-          for <strong>Rename Tab…</strong>, Duplicate or Close. A custom name stays as you navigate.
+          Press <strong>⌘T</strong> or click <strong>+</strong> below the toolbar to open a new tab
+          from a reference, translation picker or <strong>Recently Read</strong>. Drag tabs to
+          reorder them, press ⌃Tab / ⌃⇧Tab to switch, or right-click to{' '}
+          <strong>Rename Tab…</strong> (custom names persist as you navigate), Duplicate or Close.
+          Each tab restores its verse, study column state and Reader Chat on relaunch, and{' '}
+          <strong>Reading History</strong> keeps your last 100 locations.
         </p>
         <p>
-          Each tab remembers its verse, study column state and Reader Chat across launches.{' '}
-          <strong>Reading History</strong> retains the last 100 locations.
-        </p>
-        <p>
-          <strong>New Reader Window</strong> (⌥⌘N) opens an independent reader with its own tabs,
-          passage and navigation history. Windows restore their tabs on relaunch. Notes and
-          highlights are shared and appear immediately in all windows.
+          Choose <strong>New Reader Window</strong> (⌥⌘N) for an independent window with its own
+          tabs and history. Notes and highlights stay synced live across all open windows.
         </p>
 
         <h3>Layout and text</h3>
         <p>
-          The <strong>Appearance</strong> button chooses how a chapter is laid out —{' '}
-          <strong>Continuous Paragraph Flow</strong>, <strong>Verse per Line</strong>, or{' '}
-          <strong>Side by Side</strong> — along with typeface, text size and line spacing. The text
-          keeps to a comfortable line length, which grows with the text size. When the window is
-          wide enough, the toolbar’s buttons show their names: <strong>History</strong>,{' '}
-          <strong>Appearance</strong>, <strong>Read Aloud</strong>, <strong>Chat</strong> and{' '}
-          <strong>Study</strong>.
+          Click <strong>Appearance</strong> to switch between{' '}
+          <strong>Continuous Paragraph Flow</strong>, <strong>Verse per Line</strong> and{' '}
+          <strong>Side by Side</strong>, and to adjust typeface, text size and line spacing. Line
+          width scales comfortably with text size, and toolbar buttons show text labels when the
+          window is wide enough.
         </p>
         <p>
-          Choose <strong>+</strong> beside a chapter’s opening, or <strong>Side by Side</strong>{' '}
-          in Appearance, to compare up to three additional translations. Use a column’s title
-          menu to change its translation, make it the primary translation or remove it. The{' '}
-          <strong>+</strong> beside the titles adds a column. Verses align even when translations
-          number them differently. Each column retains its own highlights and translator’s notes.
-          When space is limited, additional translations appear beneath each verse, labelled with
-          their abbreviations.
+          Click <strong>+</strong> beside a chapter heading (or choose <strong>Side by Side</strong>{' '}
+          in Appearance) to compare up to four translations at once. Use each column’s title menu to
+          switch translation, make it primary or remove it. Verses align across differing
+          versifications, and each column keeps its own highlights and footnotes. In narrow windows,
+          secondary translations stack beneath each verse.
         </p>
 
         <h3>Marks in the margin</h3>
@@ -376,13 +340,13 @@ export default function Page() {
             </tr>
             <tr>
               <td>A small number in the text</td>
-              <td>A translator’s footnote, which opens in place beneath the verse</td>
+              <td>A translator footnote, opening inline beneath the verse</td>
             </tr>
             <tr>
               <td>An italic letter or † in the text</td>
               <td>
-                Cross-references, which open beneath the verse. Hide them with{' '}
-                <strong>Cross-Reference Markers</strong> in the Appearance menu
+                Cross-references, opening beneath the verse (hide via{' '}
+                <strong>Cross-Reference Markers</strong> in Appearance)
               </td>
             </tr>
           </tbody>
@@ -390,20 +354,18 @@ export default function Page() {
 
         <h3>Verses and words</h3>
         <p>
-          Click a verse number to select the verse. If the study column is on Notes or Verse, it
-          stays there; otherwise it opens the verse’s notes, or its Verse tab. A note marker always
-          opens Notes. Select words, or click a highlight, for a bar beside them to{' '}
-          <Link href="/docs/highlights#on-the-mac">highlight</Link> them, add a note or{' '}
-          <strong>Copy as Citation</strong>. Right-click a verse to highlight it, add or edit its
-          note, copy it as a citation or show the study tools. In a Strong’s-tagged translation,
-          hovering over a word shows its Strong’s number at the foot of the window, and clicking
-          opens it in the Dictionary tab.
+          Click a verse number to select it (keeping the study column on Notes or Verse if already
+          open, or switching to its notes/Verse tab). Select words or click a highlight to show the
+          inline bar for <Link href="/docs/highlights#on-the-mac">highlighting</Link>, adding a
+          note or <strong>Copy as Citation</strong>, or right-click any verse for the same options.
+          In tagged translations, hover over a word to see its Strong’s number in the footer, and
+          click to open it in the Dictionary tab.
         </p>
 
         <h3>The study column</h3>
         <p>
-          <strong>Study</strong> (⇧⌘I) opens a column beside the text, which you can widen by
-          dragging. It has four tabs, which become a pop-up menu when the column is narrow:
+          Click <strong>Study</strong> (⇧⌘I) to open a resizable column beside the text with four
+          tabs (collapsing to a pop-up menu when narrow):
         </p>
         <Table>
           <thead>
@@ -416,68 +378,57 @@ export default function Page() {
             <tr>
               <td>Commentary</td>
               <td>
-                The chapter’s commentary from the commentary you choose, including the
-                cross-reference sets: its notes in printed order under their outline paths, a note
-                without a title labelled by its verses, such as v. 3 or vv. 3–5
+                Exposition for the chapter from your selected series (including cross-reference
+                sets), ordered under outline paths, with untitled notes labelled by verse
               </td>
             </tr>
             <tr>
               <td>Verse</td>
               <td>
-                The selected verse’s translation notes, its original-language words with Strong’s
-                numbers, lemmas and morphology, and its cross-references. Click a Strong’s number
-                for its entry in a popover, with <strong>Open in Dictionary</strong>
+                The selected verse’s footnotes, original-language words (with Strong’s numbers,
+                lemmas and morphology) and cross-references. Click any Strong’s number for a quick
+                popover with <strong>Open in Dictionary</strong>
               </td>
             </tr>
             <tr>
               <td>Notes</td>
               <td>
-                Chapter notes, the selected verse’s note, the chapter’s highlights with{' '}
-                <strong>All Highlights</strong> to search them, and installed notes with their
-                pictures and footnotes
+                Chapter notes, the selected verse’s note, chapter highlights (with{' '}
+                <strong>All Highlights</strong> to search them) and installed notes modules
               </td>
             </tr>
             <tr>
               <td>Dictionary</td>
               <td>
-                Lexicon lookups by word, lemma or Strong’s number, with a speaker to say the word
-                aloud and <strong>Analyse</strong>, which opens the word’s{' '}
-                <Link href="/docs/search#analysis">analysis</Link> in the column, beside the passage
+                Lexicon lookups by word, lemma or Strong’s number, with audio pronunciation and{' '}
+                <strong>Analyse</strong> to open{' '}
+                <Link href="/docs/search#analysis">word analysis</Link> right in the column
               </td>
             </tr>
           </tbody>
         </Table>
         <p>
-          Commentary and notes follow the reader’s position; scrolling commentary also moves the
-          reader. Disable <strong>Link Study Tool Scrolling</strong> to scroll independently.
-          Hover over a shortened commentary outline path to see it in full. Scripture references
-          open a preview with buttons for the current tab or a new tab. Commentary notes can hold
-          tables, figures, pictures and recordings, and a note’s footnote markers open in a popover. A
-          commentary’s pictures are downloaded when it is installed and when it syncs.
+          Commentary and notes scroll in sync with the reader (and scrolling commentary moves the
+          reader); turn off <strong>Link Study Tool Scrolling</strong> to decouple them. Hover over
+          a truncated outline path to read it in full. Scripture references preview inline with
+          buttons to open in the current or a new tab. Commentary notes support tables, figures,
+          images, audio and popover footnotes.
         </p>
         <p>
-          Where the volume has front matter, a line above the commentary opens it in the column. A
-          bar above it offers <strong>Back to</strong> the reader’s chapter, such as{' '}
-          <strong>Back to John 3</strong>, the front matter’s contents, and the previous and next
-          sections. A link in a commentary opens its note or section in the column too: a note in
-          the reader’s chapter is scrolled to, and any other is shown on its own page, with the
-          same way back and <strong>Open in Reader</strong>. A section that isn’t there shows{' '}
-          <strong>Section Not Found</strong>.
+          If a commentary volume has front matter, a link above the chapter opens it in the column
+          with a bar to step between sections or return to your chapter (e.g.{' '}
+          <strong>Back to John 3</strong>). Internal commentary links scroll to notes in the current
+          chapter or open other chapters on their own page with <strong>Open in Reader</strong>.
         </p>
 
         <h3>Read aloud</h3>
         <p>
-          Choose <strong>Read Aloud</strong> in the toolbar to hear the chapter from the beginning
-          or selected verse, with optional verse tracking. The system reads each translation in its
-          language; non-English verses are announced by number alone. Set speed and language voices
-          in Settings → Reader. <strong>Automatic</strong> selects the best installed voice. If no
-          voice supports the language, including biblical Hebrew and Koine Greek, the button is
-          disabled with an explanation.
-        </p>
-        <p>
-          For individual Greek words, <strong>Greek Words</strong> in the same settings pane offers{' '}
-          <strong>Classroom (Erasmian)</strong> or <strong>Modern Greek</strong>. Modern Greek
-          requires an installed Greek voice.
+          Click <strong>Read Aloud</strong> in the toolbar to listen from the start of the chapter
+          or selected verse, with optional verse tracking. Lamp selects a voice matching the
+          translation’s language (announcing non-English verses by number only; disabled when no
+          system voice exists for a language, such as biblical Hebrew or Koine Greek). Configure
+          speed, language voices and <strong>Greek Words</strong> (<strong>Classroom (Erasmian)</strong>{' '}
+          or <strong>Modern Greek</strong>) in Settings → Reader.
         </p>
       </Platform>
     </DocPage>

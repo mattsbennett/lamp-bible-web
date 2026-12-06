@@ -6,7 +6,7 @@ import { DocPage, Callout, Table } from '@/components/docs/DocPage'
 export const metadata: Metadata = {
   title: 'Import & export',
   description:
-    'Import and export notes and writing as markdown, with file layouts, metadata, footnote syntax and media handling.',
+    'Import and export notes and writing as Markdown, with file layouts, metadata, footnote syntax and media handling.',
 }
 
 export default function Page() {
@@ -14,7 +14,7 @@ export default function Page() {
     <DocPage
       href="/docs/import-export"
       title="Import & export"
-      intro="Import and export notes and writing as markdown. Writing exports can include attached media."
+      intro="Import and export notes and writing as Markdown. Writing exports can include attached media."
     >
       <Platform only="ios">
         <h2>Where to find it on iPhone and iPad</h2>
@@ -60,22 +60,22 @@ export default function Page() {
               </td>
             </tr>
             <tr>
-              <td>Import writing from markdown</td>
+              <td>Import writing from Markdown</td>
               <td>
-                The writing library’s menu → <strong>Import Writing</strong>, then markdown files or
+                The writing library’s menu → <strong>Import Writing</strong>, then Markdown files or
                 whole folders. They are{' '}
                 <a href="#writing-import">shown for review</a> before anything changes, and
-                importing them again updates the pieces they made.
+                importing them again updates the documents they created.
               </td>
             </tr>
             <tr>
               <td>Import writing by dropping files in a folder</td>
               <td>
-                With iCloud Drive sync, put markdown files in{' '}
-                <code>iCloud Drive/Lamp Bible/Import/Writing/</code>, with their pictures in its{' '}
-                <code>media/</code> folder. When the app opens or comes back to the foreground, it
-                offers what is new there for review. Nothing imports until you tick it, and the files
-                are left where they are.
+                With iCloud Drive sync, put Markdown files in{' '}
+                <code>iCloud Drive/Lamp Bible/Import/Writing/</code>, with their images in its{' '}
+                <code>media/</code> folder. When the app opens or returns to the foreground, it
+                offers new files for review. Nothing imports until you tick it, and the source files
+                stay in place.
               </td>
             </tr>
             <tr>
@@ -100,30 +100,30 @@ export default function Page() {
           </thead>
           <tbody>
             <tr>
-              <td>Export a notes, writing or book collection as markdown</td>
+              <td>Export a notes, writing or book collection as Markdown</td>
               <td>
                 <strong>Modules</strong> in the sidebar, then the collection’s menu.
               </td>
             </tr>
             <tr>
-              <td>Export one piece of writing</td>
+              <td>Export one document</td>
               <td>
                 Its menu in Writing exports a <code>.lamp</code> file that keeps its media; the
-                preview’s controls share it as markdown.
+                preview controls share it as Markdown.
               </td>
             </tr>
             <tr>
               <td>Export a book’s notes or a translation’s highlights</td>
               <td>
-                The <strong>Study Data</strong> menu at the foot of the study column’s Notes tab, as
-                JSON or a <code>.lamp</code> module.
+                The <strong>Study Data</strong> menu at the bottom of the study column’s Notes tab,
+                as JSON or a <code>.lamp</code> module.
               </td>
             </tr>
             <tr>
               <td>Import notes or writing</td>
               <td>
                 <strong>Import or Create Content</strong> (⇧⌘M) → <strong>Import Personal
-                Content</strong>: notes or writing from markdown, or notes and highlights from JSON
+                Content</strong>: notes or writing from Markdown, or notes and highlights from JSON
                 or <code>.lamp</code>.
               </td>
             </tr>
@@ -258,7 +258,7 @@ For God so loved the world...`}</code>
 
       <h3>Footnotes</h3>
       <p>
-        Footnotes use standard markdown syntax — <code>[^id]</code> inline,{' '}
+        Footnotes use standard Markdown syntax — <code>[^id]</code> inline,{' '}
         <code>[^id]: text</code> for the definition, with four-space indentation for continuation
         lines. On export each marker is rewritten into an identifier made from the book, verse and
         footnote, so that a combined file cannot collide with itself. Import also reads definitions
@@ -277,9 +277,8 @@ For God so loved the world...`}</code>
 
       <h2>Writing</h2>
       <p>
-        A single piece of writing is ordinary markdown with YAML frontmatter, and every field is
-        optional. Without a <code>title</code>, the opening <code>#</code> heading or the file name
-        is used.
+        A single document is standard Markdown with optional YAML frontmatter. Without a{' '}
+        <code>title</code>, the opening <code>#</code> heading or filename is used.
       </p>
 
       <pre>
@@ -336,8 +335,8 @@ Life brings unexpected storms...[^wind]
 
       <h3>Several pieces in one file</h3>
       <p>
-        <strong>Export to Single File</strong> and a collection’s markdown export write each
-        piece as a <code>##</code> heading, with its details on one line beneath it, and the
+        <strong>Export to Single File</strong> and a collection’s Markdown export write each
+        document under a <code>##</code> heading with its metadata on one line beneath it, and the
         importer reads the same layout back:
       </p>
       <pre>
@@ -365,8 +364,7 @@ Life brings unexpected storms...`}</code>
           <strong>Images</strong> use image syntax — <code>![caption](media/file.jpg)</code>.
         </li>
         <li>
-          <strong>Audio</strong> uses link syntax — <code>[caption](media/file.m4a)</code> — not
-          image syntax.
+          <strong>Audio</strong> uses link syntax — <code>[caption](media/file.m4a)</code>.
         </li>
       </ul>
 
@@ -394,18 +392,19 @@ Life brings unexpected storms...`}</code>
         </li>
       </ul>
       <p>
-        Each file becomes one piece, and a Lamp export of several pieces becomes that many. A folder
-        imports every markdown file inside it, unless it holds a <code>lamp-import.json</code>{' '}
-        naming the ones to take: <code>{'{"writings": [{"file": "talk.md"}]}'}</code>. Pictures and
-        recordings are found by their links within the folder and copied into the app’s storage.
-        On the Mac, a <code>talk.lampdeck</code> beside <code>talk.md</code> becomes that piece’s
-        slide deck, and <strong>Undo Last Writing Import</strong> reverses an import.
+        Each file becomes one document, and a multi-entry Lamp export splits into separate
+        documents. Importing a folder takes every Markdown file inside it unless a{' '}
+        <code>lamp-import.json</code> file specifies which ones to import:{' '}
+        <code>{'{"writings": [{"file": "talk.md"}]}'}</code>. Linked images and audio in the folder
+        are copied into app storage. On the Mac, a matching <code>talk.lampdeck</code> beside{' '}
+        <code>talk.md</code> attaches as its slide deck, and{' '}
+        <strong>Undo Last Writing Import</strong> reverses an import.
       </p>
 
       <h2>Media</h2>
       <p>
-        Media referenced by markdown is stored in a <code>media/</code> folder alongside it, and the
-        markdown links to each file by name.
+        Media referenced by Markdown is stored in a <code>media/</code> folder alongside it, and the
+        Markdown links to each file by name.
       </p>
 
       <Table>

@@ -167,9 +167,9 @@ export default function Page() {
         </li>
       </ul>
       <p>
-        Verse numbers are kept as the file has them, not remapped to another versification. A
-        translation with Strong’s numbers supports{' '}
-        <Link href="/docs/lexicons">word lookups</Link> and Strong’s search like the bundled ones.
+        Verse numbers are kept exactly as provided by the source file. Translations that include
+        Strong’s numbers support <Link href="/docs/lexicons">word lookups</Link> and Strong’s search
+        just like the bundled ones.
       </p>
 
       <h2>After import</h2>

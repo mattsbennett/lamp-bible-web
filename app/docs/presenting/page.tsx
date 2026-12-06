@@ -15,7 +15,7 @@ export default function Page() {
     <DocPage
       href="/docs/presenting"
       title="Slides & presenting"
-      intro="Create slides on the Mac, then present with your iPhone as a remote."
+      intro="Create slides on the Mac, then present with your iPhone or iPad as a remote."
     >
       <p>
         Create and present decks in Slide Studio on the Mac. Use an iPhone or iPad as a remote
@@ -25,31 +25,40 @@ export default function Page() {
       <Platform only="mac">
         <h2>Slide Studio</h2>
         <p>
-          Decks are made in <strong>Slide Studio</strong> on the Mac. Build one from a piece of
-          writing with <strong>Build Presentation Deck</strong> in the editor’s toolbar or the Writing
-          list, or start with <strong>New Presentation Deck</strong> in the File menu. A deck you
-          built from a writing stays linked to it.
+          Create decks in <strong>Slide Studio</strong> on the Mac. Build a deck from a document
+          with <strong>Build Presentation Deck</strong> in the editor toolbar or the Writing list,
+          or start a standalone deck with <strong>File → New Presentation Deck</strong>. Decks built
+          from a document stay linked to it.
         </p>
         <p>
-          <strong>Presentations</strong> in the sidebar shows every deck as covers or a list. Filter
-          by <strong>All</strong>, <strong>From Writing</strong> or <strong>Standalone</strong>,
-          search with <strong>Find a deck</strong>, sort by recent change or title, or start one with{' '}
-          <strong>New Deck</strong>. A deck’s menu offers <strong>Open in Slide Studio</strong> and,
-          for one built from a writing, <strong>Show Writing</strong>.
+          <strong>Presentations</strong> in the sidebar displays your decks as covers or a list.
+          Filter by <strong>All</strong>, <strong>From Writing</strong> or{' '}
+          <strong>Standalone</strong>, search with <strong>Find a deck</strong>, sort by recent
+          change or title, or start a new one with <strong>New Deck</strong>. Each deck’s menu
+          offers <strong>Open in Slide Studio</strong> and, for linked decks,{' '}
+          <strong>Show Writing</strong>.
         </p>
         <p>
-          Use the slide list to reorder, duplicate, hide or delete slides; with the list in focus,
-          Delete or Backspace deletes the selected slide, which you can undo. The inspector has two
-          panes: <strong>Slide</strong> contains layout previews, the slide’s form,{' '}
-          <strong>Skip while presenting</strong>, how it is revealed, its background, theme, design
-          and arrangement, and its content; <strong>Deck</strong> sets the title, aspect ratio (16:9
-          or 4:3), transition, theme, typefaces and type.
+          Use the slide list to reorder, duplicate, hide or delete slides (press Delete or Backspace
+          with the list focused to delete the selected slide, with full Undo support). The inspector
+          has two panes:
         </p>
+        <ul>
+          <li>
+            <strong>Slide</strong> — layout previews, slide form,{' '}
+            <strong>Skip while presenting</strong>, reveal stepping, background, theme, design,
+            arrangement and content.
+          </li>
+          <li>
+            <strong>Deck</strong> — title, aspect ratio (16:9 or 4:3), transition, theme, typefaces
+            and typography.
+          </li>
+        </ul>
         <p>
-          Decks save automatically. <strong>Undo Edit</strong> and <strong>Redo Edit</strong> group
-          typing into changes. If a deck cannot be saved, for example while its title is empty,
-          Lamp keeps a local draft and restores it when reopened. The <strong>Deck</strong> menu
-          also lets you save, import, export and delete decks.
+          Decks save automatically, and <strong>Undo Edit</strong> / <strong>Redo Edit</strong>{' '}
+          group typing into clean steps. If a deck cannot be saved (for example, while its title is
+          empty), Lamp keeps a local draft and restores it next time you open it. Use the{' '}
+          <strong>Deck</strong> menu to save, import, export or delete decks.
         </p>
 
         <h3>Layouts and content</h3>
@@ -64,15 +73,15 @@ export default function Page() {
             <tr>
               <td>Title, Closing</td>
               <td>
-                Opening and closing slides, optionally with passages under the heading. As a{' '}
-                <strong>Statement</strong>, the heading is as large as the slide allows; as a{' '}
-                <strong>Word</strong>, a Hebrew or Greek word is set large over its transliteration
+                Opening and closing slides, optionally with passages under the heading. The{' '}
+                <strong>Statement</strong> variant enlarges the heading to fill the slide;{' '}
+                <strong>Word</strong> displays a large Hebrew or Greek word over its transliteration
                 and gloss
               </td>
             </tr>
             <tr>
               <td>Title &amp; Body</td>
-              <td>A heading with text, bullets or a numbered list</td>
+              <td>A heading with body text, bullets or a numbered list</td>
             </tr>
             <tr>
               <td>Scripture</td>
@@ -80,269 +89,281 @@ export default function Page() {
             </tr>
             <tr>
               <td>Quotation</td>
-              <td>A quotation from another source, with its citation</td>
+              <td>A quotation from another source with its citation</td>
             </tr>
             <tr>
               <td>Columns</td>
               <td>
-                Up to four passages or lists to compare, each with its own heading.{' '}
-                <strong>Mark where the columns differ</strong> draws in the accent the words a
-                column has that another lacks: with two columns, each against the other; with three
-                or four, each against the first. A deck file can also mark the first column where
-                most others differ from it, or every column against every other, which Slide Studio
-                has no control for. A column of more than 500 words marks nothing
+                Up to four passages or lists side by side, each with its own heading.{' '}
+                <strong>Mark where the columns differ</strong> highlights words unique to a column
+                in the accent colour (comparing two columns against each other, or comparing columns
+                2–4 against the first). Columns over 500 words skip diff highlighting
               </td>
             </tr>
             <tr>
               <td>Image</td>
-              <td>A picture beside the text, or behind the whole slide</td>
+              <td>An image beside text, or filling the slide background</td>
             </tr>
             <tr>
               <td>Blank</td>
-              <td>Anything else</td>
+              <td>Custom or empty slides</td>
             </tr>
           </tbody>
         </Table>
         <p>
-          <strong>Choose Scripture</strong> inserts a passage and citation from an installed
-          translation. Slides display typographic quotation marks and ellipses while preserving your
-          source text. Behind the slide, Lamp chooses the colour of the words and covers the picture
-          only as far as they need to read; click a
-          background picture’s subject to set its <strong>Focus</strong>, which the crop keeps in
-          view, or <strong>Centre</strong> to reset it. <strong>Tint</strong> draws a picture in the
-          theme’s colours: <strong>Duotone</strong> in its accent and ground, or{' '}
-          <strong>Muted</strong>, quieted toward the ground. For a picture behind the slide,{' '}
-          <strong>Wash</strong> lays the theme’s ground over the whole picture, darkening or
-          lightening it, so the words need less cover, and <strong>Least</strong> finds the least
-          wash at which they need none by drawing the slide. You can add accessibility descriptions
-          to images.
+          <strong>Choose Scripture</strong> inserts a passage and citation from any installed
+          translation. Slides automatically format typographic quotation marks and ellipses while
+          keeping your underlying text intact.
         </p>
+
+        <h3>Images and video</h3>
         <p>
-          A picture can also move while its slide is presented. Set its <strong>Motion</strong> to{' '}
-          <strong>Drift</strong> and it closes in by 3% over a minute and back, too slowly to see
-          it move. The picture’s <strong>Add Video</strong> menu, and <strong>Add Content</strong> for a
-          new picture, offer:
+          For background images, Lamp picks a contrasting text colour and dims the image only where
+          needed for legibility. Click the image’s subject to set its <strong>Focus</strong> point
+          for cropping (or <strong>Centre</strong> to reset it), and add accessibility descriptions
+          for any image.
         </p>
         <ul>
           <li>
-            <strong>Looping Video…</strong>, which plays in the picture’s place, silent and
-            looping, behind or beside the words.
+            <strong>Tint</strong> — recolours the image in the theme’s palette:{' '}
+            <strong>Duotone</strong> (accent and background) or <strong>Muted</strong> (softened
+            towards the background).
           </li>
           <li>
-            <strong>Clip with Sound…</strong>, which plays once with its sound and holds on its last
-            frame. Under <strong>Clip</strong>, <strong>Starts</strong> is{' '}
-            <strong>On Click</strong>, as the slide’s last step, or{' '}
-            <strong>When the Slide Appears</strong>, and <strong>Start</strong> and{' '}
-            <strong>End</strong> trim it in minutes and seconds. Going back stops it, and K or P
-            pauses it while presenting.
+            <strong>Wash</strong> — overlays the background colour across a full-bleed image to
+            darken or lighten it. <strong>Least</strong> calculates the lightest wash that keeps
+            text legible without extra shading.
           </li>
           <li>
-            <strong>YouTube or Vimeo…</strong>, a clip played in that site’s own player. It needs
-            the internet while you present; without it, the slide shows the picture.
+            <strong>Motion</strong> — set to <strong>Drift</strong> for a slow 3% zoom over one
+            minute during playback. Text stays legible as the image moves.
           </li>
         </ul>
         <p>
-          The video’s first frame becomes the picture, and <strong>Choose Still…</strong> replaces
-          it. Lamp plays .mp4, .mov and .m4v files, and keeps a looping video to 100 MB and a clip
-          to 250 MB, since they travel with the deck to every device. It offers to save a copy in
-          HEVC, which looks the same in about half the space, up to 4K, or at 1080p where 4K would
-          be too large; your original is left as it is. A slide plays one looping video and one
-          clip. <strong>Remove Video</strong> and <strong>Remove Clip</strong> keep the picture.
-          Thumbnails, Slide Studio, PDFs and Reduce Motion show the picture still. The words over a
-          drifting picture read wherever it moves, and over a video they are coloured for the
-          range of light and dark it passes through.
+          Use <strong>Add Video</strong> on an image (or <strong>Add Content</strong> for a new one)
+          to attach motion:
+        </p>
+        <ul>
+          <li>
+            <strong>Looping Video…</strong> — plays silently on a loop behind or beside your text.
+          </li>
+          <li>
+            <strong>Clip with Sound…</strong> — plays once with audio and holds on its final frame.
+            Set <strong>Starts</strong> to <strong>On Click</strong> (as the slide’s last step) or{' '}
+            <strong>When the Slide Appears</strong>, and trim with <strong>Start</strong> and{' '}
+            <strong>End</strong>. Going back stops playback; press K or P to pause while presenting.
+          </li>
+          <li>
+            <strong>YouTube or Vimeo…</strong> — embeds a clip in the site’s player. Requires an
+            internet connection during playback; offline, the slide falls back to the still image.
+          </li>
+        </ul>
+        <p>
+          The video’s first frame becomes the still image (replace it with{' '}
+          <strong>Choose Still…</strong>). Lamp accepts <code>.mp4</code>, <code>.mov</code> and{' '}
+          <code>.m4v</code> files up to 100 MB for loops and 250 MB for clips, and can transcode a
+          copy to HEVC (up to 4K, or 1080p if 4K exceeds the limit) without altering your original.
+          Each slide supports one looping video and one clip; <strong>Remove Video</strong> and{' '}
+          <strong>Remove Clip</strong> leave the still image in place. Thumbnails, Slide Studio,
+          PDFs and Reduce Motion display the still image.
         </p>
         <Figure whole caption="A clip on an Image slide: its still in Slide Studio, set to start on a click and play from 0:12 to 1:05.">
           <SlideStudioClipArt />
         </Figure>
 
+        <h3>Word-analysis charts and deck checks</h3>
         <p>
-          To chart a Strong’s number, enter the number and translation. Optionally limit the books
-          (such as <code>NT</code> or <code>Matthew-John</code>), rendering, form or grammatical value.
-          Group counts by book, section, rendering, form, grammar, translation or associated word.
-          Choose bars, columns in Bible order, a chapter grid, proportions, or a headword card above
-          book columns. A chart by translation compares every tagged translation; turn on{' '}
+          To chart a Strong’s number, enter the number and translation, optionally filtering by
+          books (such as <code>NT</code> or <code>Matthew-John</code>), rendering, form or grammar.
+          Group counts by book, section, rendering, form, grammar, translation or companion word,
+          and choose from bars, Bible-order columns, a chapter grid, proportions or a headword card
+          above book columns. Comparing by translation covers every tagged translation; enable{' '}
           <strong>Include the Hebrew and Greek Texts</strong> in its translation menu to add them.
         </p>
         <p>
-          Charts use the same library data as <Link href="/docs/search#analysis">word analysis</Link>{' '}
-          and match the slide’s colours. A key marks statistically unusual book frequencies, and a
-          caption identifies tags added during module creation. To reuse an analysis figure,
-          choose <strong>Add to Deck</strong>: at the end of the tab row for Spread, Compare and
-          Companions, or beside the figure in Overview and the Septuagint tab, whose Testaments chart
-          counts verses rather than occurrences.
+          Charts use the same data as <Link href="/docs/search#analysis">word analysis</Link> and
+          match your slide colours. A key highlights books where a word appears unusually often or
+          rarely, and a caption notes any tags added during module conversion. You can also send any
+          analysis chart straight to a slide with <strong>Add to Deck</strong>.
         </p>
         <p>
-          Slide Studio checks decks as you edit. Errors prevent saving, exporting and playback.
-          Warnings flag low contrast, crowded slides, missing image descriptions and content hidden
-          by the layout, but do not block these actions. Contrast is judged where the words stand,
-          frame by frame on an arranged slide, and over a video against the range of greys it
-          shows. A frame’s rule is drawn in whichever of the theme’s colours reads best, and
-          Slide Studio says where none reaches 3:1.
+          Slide Studio validates decks as you edit. Errors block saving, exporting and presenting.
+          Warnings flag low contrast, crowded slides, missing alt text or hidden content without
+          blocking playback. Contrast is checked directly behind the text (including across the
+          brightness range of a video), and rules use whichever theme colour reads best, flagging
+          any that fall below 3:1.
         </p>
 
         <h3>Themes and backgrounds</h3>
         <p>
-          Seven themes, <strong>Lamp Dark</strong>, <strong>Parchment</strong>,{' '}
+          Seven built-in themes—<strong>Lamp Dark</strong>, <strong>Parchment</strong>,{' '}
           <strong>Olive Grove</strong>, <strong>Linen</strong>, <strong>Harbour</strong>,{' '}
-          <strong>Vespers</strong> and <strong>Nocturne</strong>, are each shown drawn on your first
-          slide. Applying one keeps your typefaces and highlight names, and recolours each highlight
-          in the hue it had. <strong>Headings</strong> can take their own typeface, apart from{' '}
-          <strong>Body</strong>. A slide’s <strong>Background</strong> can be the theme’s, its{' '}
-          <strong>Accent</strong>, <strong>Inverse</strong> or any other colour, for a section
-          break; Slide Studio says when the words would be hard to read on it.
+          <strong>Vespers</strong> and <strong>Nocturne</strong>—preview directly on your first
+          slide. Switching themes preserves your typefaces and highlight names while adjusting
+          highlight hues to fit. You can choose separate typefaces for <strong>Headings</strong> and{' '}
+          <strong>Body</strong>, and override any slide’s <strong>Background</strong> to{' '}
+          <strong>Accent</strong>, <strong>Inverse</strong> or a custom colour for section breaks
+          (Slide Studio warns if text contrast drops too low).
         </p>
         <p>
-          A slide’s <strong>Theme</strong> is <strong>Deck’s</strong>; <strong>Inverted</strong>,
-          the deck’s colours turned over so its words’ colour is the ground; or{' '}
-          <strong>Custom</strong>, the slide’s own words’ colour, accent, highlights, typefaces and
-          type, laid over the deck’s. In Custom, <strong>Use the Deck’s</strong>, the arrow beside a
-          colour, takes it back to the deck’s; a highlight only the slide gives has no deck colour
-          to go back to.
+          Each slide’s <strong>Theme</strong> defaults to <strong>Deck’s</strong>. Choose{' '}
+          <strong>Inverted</strong> to swap the text and background colours, or{' '}
+          <strong>Custom</strong> to override the text colour, accent, highlights and typography for
+          that slide. In Custom, click <strong>Use the Deck’s</strong> beside any colour to revert
+          it.
         </p>
         <p>
-          The Deck pane’s <strong>Type</strong> section sets type by role.{' '}
+          The Deck pane’s <strong>Type</strong> section configures typography by role:{' '}
           <strong>Headings</strong>, <strong>Body</strong>, <strong>Subtitles and Captions</strong>{' '}
-          and <strong>Citations</strong> each take a weight; headings, subtitles and captions, and
-          citations take a case (<strong>Capitals</strong> or <strong>Small Capitals</strong>) and
-          tracking; body text, subtitles and captions take leading. Scripture, quotations and body
-          text never take a case, so LORD stays apart from Lord. <strong>Titles in Frames</strong>{' '}
-          sets how much larger than its words a frame sets its title, up to 3.5 times. A Custom
-          slide theme has the same controls, and what a slide leaves unset is the deck’s.
+          and <strong>Citations</strong> each accept a weight; headings, subtitles, captions and
+          citations accept case (<strong>Capitals</strong> or <strong>Small Capitals</strong>) and
+          tracking; body text, subtitles and captions accept line spacing. Scripture, quotations and
+          body text ignore case transforms so <em>LORD</em> stays distinct from <em>Lord</em>.{' '}
+          <strong>Titles in Frames</strong> scales frame titles up to 3.5× their body size.
         </p>
         <Figure
           whole
-          caption="The Deck pane draws the deck’s first slide in each theme. This deck is in Parchment, with its headings in System Serif."
+          caption="The Deck pane previews the first slide in each theme. This deck uses Parchment with System Serif headings."
         >
           <SlideStudioThemesArt />
         </Figure>
 
         <h3>Arranged slides</h3>
         <p>
-          A slide can carry an arrangement: named frames placed on it, each holding words, or the
-          picture or chart its layout draws beside them. An agent writes one into the deck, and a
-          design brings its own; Slide Studio neither adds nor moves a frame. The slide still names
-          a layout, which a Lamp that draws no arrangement uses instead.
+          An arranged slide places text, images or charts inside named frames. Arrangements come
+          from templates or AI agents; Slide Studio lets you edit frame styling and assign blocks to
+          frames, while keeping a fallback layout for older versions of Lamp Bible.
         </p>
         <p>
-          On an arranged slide, the <strong>Arrangement</strong> section outlines and names each
-          frame on the slide while <strong>Show frames on the slide</strong> is on, never while
-          presenting. For the chosen <strong>Frame</strong>, set its <strong>Ink</strong>; its{' '}
-          <strong>Backing</strong>, <strong>Auto</strong> to cover the picture only where the words
-          need it, <strong>Shade</strong> to always soften it, or <strong>Plate</strong> for a
-          panel, with its fit, padding, corners, colour and opacity; and a <strong>Rule</strong>{' '}
-          beside, above or below the words. Under each control it says what Lamp made of it where
-          the words stand. Each block’s Frame menu moves it to another frame, or{' '}
-          <strong>With the Block Before</strong>. Frames grouped to size together, such as a
-          table’s cells, step their words down together, and a chart in a frame over a picture
-          stands on a solid plate. <strong>Remove Arrangement</strong> lays the slide out by its
-          layout again, deleting nothing.
+          Enable <strong>Show frames on the slide</strong> in the <strong>Arrangement</strong>{' '}
+          section to outline and label frames while editing (outlines stay hidden during playback).
+          For any selected <strong>Frame</strong>, you can set:
+        </p>
+        <ul>
+          <li>
+            <strong>Ink</strong> — text colour for that frame.
+          </li>
+          <li>
+            <strong>Backing</strong> — <strong>Auto</strong> (dims the background only where text
+            needs contrast), <strong>Shade</strong> (always softens the background) or{' '}
+            <strong>Plate</strong> (adds a solid panel with configurable fit, padding, corners,
+            colour and opacity).
+          </li>
+          <li>
+            <strong>Rule</strong> — adds a line beside, above or below the text.
+          </li>
+        </ul>
+        <p>
+          Each control shows the resolved styling applied behind the text. Move blocks between
+          frames using each block’s Frame menu, or group them with{' '}
+          <strong>With the Block Before</strong>. Linked frames (such as table cells) scale their
+          text together, and charts over images sit on a solid plate.{' '}
+          <strong>Remove Arrangement</strong> returns the slide to its standard layout without
+          deleting content.
         </p>
 
         <h3>Designs</h3>
         <p>
-          A slide can carry a design: a page drawn from Lamp’s kit, whose still is the slide’s
-          picture behind, with frames left for the words. <strong>Add Design</strong>, below the
-          slide list, shows nine templates drawn in the deck’s theme and shape:{' '}
+          A design is a rendered template background with text frames positioned on top. Click{' '}
+          <strong>Add Design</strong> below the slide list to choose from nine templates—
           <strong>Statement</strong>, <strong>Section</strong>, <strong>Quote</strong>,{' '}
           <strong>Number</strong>, <strong>Cards</strong>, <strong>Steps</strong>,{' '}
-          <strong>Timeline</strong>, <strong>Table</strong> and <strong>Word Study</strong>. Each
-          reads in every built-in theme with no cover. Choosing one adds a slide after the selected
-          one, with placeholder words in each frame. The slide’s <strong>Design</strong> section
-          offers the template’s settings, such as <strong>Ground</strong> (lit or flat),{' '}
-          <strong>Glow</strong> and <strong>Grain</strong>, and draws it again as you change one.
+          <strong>Timeline</strong>, <strong>Table</strong> and <strong>Word Study</strong>—each
+          rendered in your deck’s theme and aspect ratio with readable contrast across every
+          built-in theme. Selecting one inserts a slide with placeholder text; adjust template
+          options such as <strong>Ground</strong> (lit or flat), <strong>Glow</strong> and{' '}
+          <strong>Grain</strong> in the <strong>Design</strong> section to redraw it live.
         </p>
         <p>
-          Nothing else redraws a design: not opening, syncing or importing a deck, a change of
-          theme or shape, presenting or export. After such a change, the status bar says how many
-          designs are drawn in the old look, and <strong>Redraw Designs</strong> there or in the Deck menu draws every
-          design again, as one step to undo. Where a design’s picture is missing, or is no longer
-          what its page draws, the Design section says so, with <strong>Draw Again</strong>. An
-          agent draws a design with <code>render_design</code>, from a template or a page of its
-          own in the writing’s workspace, and pastes what it returns into the deck. Such a page
-          stays on the Mac it was written on; elsewhere the design is drawn as stored.
+          Designs stay cached until you change their settings or redraw them. If you later change
+          the deck’s theme or aspect ratio, the status bar notes how many designs still use the old
+          look and offers <strong>Redraw Designs</strong> (also in the Deck menu, undoable in one
+          step). If a design image is missing or out of date, the Design section offers{' '}
+          <strong>Draw Again</strong>. AI agents can also render designs via{' '}
+          <code>render_design</code> from a built-in template or a custom workspace page; custom
+          pages stay on the Mac where they were created, while the rendered image syncs with the
+          deck.
         </p>
 
         <h3>Timelines, structures and maps</h3>
         <p>
-          A list’s <strong>Figure</strong> draws its lines another way:
+          Change a list’s <strong>Figure</strong> setting to render its lines visually:
         </p>
         <ul>
           <li>
-            <strong>Timeline</strong>: one event per line, a date, a spaced dash and what happened,
-            such as “c. 1000 BC — David king in Jerusalem”. Turn on{' '}
-            <strong>Zoom in a few events at a time</strong> for a long one: the slide shows the
-            whole timeline, each click moves in and along it, and the last click zooms back out.
+            <strong>Timeline</strong> — one event per line with a date, a spaced dash and a
+            description (e.g. “c. 1000 BC — David king in Jerusalem”). Enable{' '}
+            <strong>Zoom in a few events at a time</strong> on long timelines to step along the
+            timeline on each click before zooming back out.
           </li>
           <li>
-            <strong>Chiasm</strong>: one member per line, lettered A, B … B′, A′ and stepped in
-            toward the centre.
+            <strong>Chiasm</strong> — one element per line, automatically lettered A, B … B′, A′ and
+            indented towards the centre.
           </li>
           <li>
-            <strong>Parallel</strong>: lines in pairs, each answered by the line set beneath it.
+            <strong>Parallel</strong> — pairs of lines with each second line indented beneath its
+            partner.
           </li>
           <li>
-            <strong>Map</strong>: one place per line, as OpenBible.info names it, with what the map
-            should call it after a dash, such as “Antioch 2 — Pisidian Antioch”. Each line shows
-            whether the place was found, with the first verse naming it, is uncertain, or was not
-            found, so a name that won’t draw is caught while you write.
+            <strong>Map</strong> — one place per line using OpenBible.info names, with an optional
+            display label after a dash (e.g. “Antioch 2 — Pisidian Antioch”). Each line shows
+            whether the place matched (with its first biblical reference), is uncertain or was not
+            found.
           </li>
         </ul>
         <Figure
           whole
-          caption="A timeline in Olive Grove, a chiasm in Linen and parallel lines in Nocturne, each written one entry to a line."
+          caption="A timeline in Olive Grove, a chiasm in Linen and parallel lines in Nocturne, each written one entry per line."
         >
           <SlideFiguresArt />
         </Figure>
         <p>
-          A map draws the land around its places in the deck’s colours, with lakes, rivers and
-          shaded relief, each place marked and named and an uncertain site as an open ring.{' '}
-          <strong>Join the places as a route</strong> draws a line from each place to the next, as
-          for a journey. Coastlines are today’s. Maps cover Europe and Russia to the Pacific, North
-          Africa, the Near East, Arabia and Persia, and credit OpenBible.info and Natural Earth on
-          their face; see <Link href="/software-licences">Software licences</Link>. Figures are
-          drawn on the text layouts; on a title or in a column the lines stay a list.
+          Maps render terrain, lakes, rivers and shaded relief in your deck’s colours, marking
+          uncertain sites with an open ring. Enable <strong>Join the places as a route</strong> to
+          connect stops in order. Coastlines are modern, covering Europe and Russia to the Pacific,
+          North Africa, the Near East, Arabia and Persia, with OpenBible.info and Natural Earth
+          credits shown on each map (see <Link href="/software-licences">Software licences</Link>).
+          Figures apply on text layouts; on Title or Columns slides they remain plain lists.
         </p>
         <Figure
           whole
-          caption="Paul’s first journey as a map, joined as a route. Each line names a place, and the inspector shows the verse that first names it."
+          caption="Paul’s first journey as a map, joined as a route. Each line names a place, and the inspector shows the first verse naming it."
         >
           <SlideStudioMapArt />
         </Figure>
 
         <h3>Revealing a slide</h3>
         <p>
-          <strong>Reveal one part at a time</strong> brings in each passage, list item or column on
-          a click, and a timeline or map one event or place at a time.{' '}
-          <strong>Light up emphasis last</strong> gives emphasised words their colour on a click of
-          their own. The inspector says how many clicks the slide takes. Parts still to come are
-          laid out in place, so nothing moves as each arrives. The deck’s{' '}
-          <strong>Transition</strong> dissolves between slides or cuts, and with Reduce Motion on
-          nothing animates.
-        </p>
-        <h3>Speaker notes from your manuscript</h3>
-        <p>
-          Enter <strong>Presenter Notes</strong> for each slide, or enable <strong>Follow the writing</strong>.
-          For linked notes, set each slide’s <strong>Begins at</strong> phrase. Lamp divides the manuscript
-          at those phrases and updates the notes as you edit. A warning appears if a phrase is removed.
+          <strong>Reveal one part at a time</strong> steps through passages, list items, columns,
+          timeline events or map stops on each click. <strong>Light up emphasis last</strong> gives
+          emphasised words their highlight colour on a separate click. The inspector shows the total
+          clicks for the slide, and hidden parts reserve their space so nothing jumps as items
+          appear. Set the deck’s <strong>Transition</strong> to dissolve or cut; Reduce Motion
+          disables all animations.
         </p>
 
-        <Callout title="Let an agent draft it">
+        <h3>Speaker notes from your manuscript</h3>
+        <p>
+          Enter <strong>Presenter Notes</strong> per slide, or enable{' '}
+          <strong>Follow the writing</strong> and set each slide’s <strong>Begins at</strong>{' '}
+          phrase. Lamp splits your linked manuscript at those phrases and updates speaker notes as
+          you edit, warning you if a phrase is removed.
+        </p>
+
+        <Callout title="Let an agent draft a deck">
           <p>
-            A writing’s <Link href="/docs/ai">agent workspace</Link> includes a skill that builds a
-            deck from the writing, checks it and imports it into Slide Studio, ready to edit. For a
-            map, it looks up which places will draw, and never invents a location. Where a picture
-            cannot carry a moment, such as a model turning or a route being traced, it can write
-            an animation, which Lamp draws a frame at a time into a looping video and a still for
-            a picture. Nothing the agent wrote runs while you present.
+            Every document’s <Link href="/docs/ai">agent workspace</Link> includes a skill that
+            drafts a deck from your writing, checks it and imports it into Slide Studio. For maps,
+            it verifies places against the built-in dataset. When a static image isn’t enough—such
+            as rotating a model or tracing a route—the agent can render an animation into a looping
+            video and still frame ahead of time, so no generated code runs during playback.
           </p>
         </Callout>
 
         <h2>Presenting on the Mac</h2>
         <p>
-          <strong>Play</strong> presents the deck full screen — on a second display, if one is
-          connected — from the slide selected in Slide Studio, or the next one shown if that slide
-          is skipped. Hidden slides are skipped.
+          Click <strong>Play</strong> to present full screen (on a second display, if connected)
+          starting from the selected slide, skipping hidden slides.
         </p>
         <Table>
           <thead>
@@ -354,10 +375,10 @@ export default function Page() {
           <tbody>
             <tr>
               <td>Next part or slide</td>
-              <td>→, ↓, Page Down, Space, Return, or click</td>
+              <td>→, ↓, Page Down, Space, Return or click</td>
             </tr>
             <tr>
-              <td>Previous slide, complete</td>
+              <td>Previous slide (complete)</td>
               <td>←, ↑, Page Up, ⇧Space or Delete</td>
             </tr>
             <tr>
@@ -379,92 +400,86 @@ export default function Page() {
           </tbody>
         </Table>
         <p>
-          The pointer hides itself when it sits still. The Mac shows the audience only the slide;
-          your notes, the next slide and the time are on the remote.
+          The pointer hides automatically when idle. The audience sees only the slide; your speaker
+          notes, next slide and elapsed timer appear on your remote.
         </p>
       </Platform>
 
       <Platform only="ios">
         <h2>The iPhone and iPad remote</h2>
         <p>
-          Lamp Bible on an iPhone or iPad can run the presentation, with your speaker notes in front of
-          you.
+          Control a Mac presentation from your iPhone or iPad with your speaker notes in view:
         </p>
         <ol>
           <li>
-            On the Mac, choose <strong>Remote</strong> in Slide Studio’s toolbar. It shows a QR code and a
-            sixteen-letter code.
+            On the Mac, click <strong>Remote</strong> in Slide Studio’s toolbar to display a QR code
+            and a 16-letter pairing code.
           </li>
           <li>
-            On the phone, open <strong>Decks</strong> on the home screen and tap the remote button in
-            its toolbar. The Mac appears under{' '}
-            <strong>Nearby</strong>; choose it, then <strong>Scan QR Code</strong> or type the code.
+            On your iPhone or iPad, open <strong>Decks</strong> on the home screen and tap the
+            remote button. Select your Mac under <strong>Nearby</strong>, then tap{' '}
+            <strong>Scan QR Code</strong> or enter the code.
           </li>
           <li>
-            From then on, the phone reconnects to that Mac without pairing again. Either side can
-            forget the other.
+            Once paired, your device reconnects automatically without re-pairing. Either device can
+            forget the pairing at any time.
           </li>
         </ol>
         <p>
-          The remote shows the current slide as far into its reveal as the room has seen, the next
-          slide when space allows, presenter notes with
-          adjustable text size, slide number and elapsed time. Tap the slide or <strong>Next</strong>{' '}
-          to advance. Use <strong>Previous</strong> or <strong>Choose slide</strong> to navigate, or
-          black out the audience screen, or pause a clip. The remote draws each slide’s pictures from
-          the copy of the deck synced to the phone; until it has synced, they are left out.
+          The remote shows the current slide (matching the room’s current reveal step), the next
+          slide where space allows, resizable speaker notes, slide count and elapsed time. Tap the
+          slide or <strong>Next</strong> to advance, use <strong>Previous</strong> or{' '}
+          <strong>Choose slide</strong> to jump, black out the screen or pause a video clip. Slide
+          images load from the synced copy of the deck on your phone.
         </p>
 
-        <Callout title="Same network, encrypted">
+        <Callout title="Local network and encryption">
           <p>
-            The phone and the Mac must be on the same local network, or near enough for peer-to-peer
-            discovery. Both apps ask for permission to use the local network. The connection is
-            encrypted with a key that comes from pairing, and nothing passes through the internet.
-            Pair before the projector is on: anyone who sees the code can pair with that Mac.
+            Both devices need to be on the same Wi-Fi network (or within peer-to-peer range) with
+            Local Network permission enabled. Traffic stays off the internet and is encrypted with a
+            key derived from the pairing code. Pair before turning on the projector so nobody else
+            can scan the code.
           </p>
         </Callout>
       </Platform>
 
       <h2>Sharing and printing decks</h2>
       <p>
-        Decks sync to your other devices, and are edited only on the Mac. Deleting a writing deletes
-        the decks built from it, on every device; the Mac names them before it does.
+        Decks sync across your devices and are edited on the Mac. Deleting a document also deletes
+        its linked decks across all synced devices (the Mac lists them before confirming).
       </p>
 
       <Platform only="mac">
         <ul>
           <li>
-            <strong>Export PDF</strong> in the Deck menu makes a PDF of the slides, one per page
-            (<strong>Slides Only…</strong>), or of each slide above its speaker notes for printing
-            (<strong>Slides with Speaker Notes…</strong>). Hidden slides are left out, and the
-            pages are numbered as the slides are presented.
+            <strong>Deck → Export PDF</strong> exports one slide per page (
+            <strong>Slides Only…</strong>) or each slide above its speaker notes (
+            <strong>Slides with Speaker Notes…</strong>). Hidden slides are excluded and page
+            numbers match presentation order.
           </li>
           <li>
-            <strong>Export Deck…</strong> saves a <code>.lampdeck</code> file, which another Mac can
-            open in Slide Studio with <strong>Import Deck…</strong>. Pictures are not included in
-            the file.
+            <strong>Deck → Export Deck…</strong> saves a <code>.lampdeck</code> file that another
+            Mac can open with <strong>Import Deck…</strong> (images are excluded).
           </li>
         </ul>
       </Platform>
 
       <Platform only="ios">
         <p>
-          Open <strong>Decks</strong> on the home screen or <strong>Slide Decks</strong> in the Write
-          library’s menu, or tap a document’s <strong>Slides</strong> button. Search decks and the
-          writings they came from, filter by <strong>From Writing</strong> or{' '}
-          <strong>Standalone</strong>, and sort by recent change or title. Decks display full screen, in landscape on iPhone, with
-          presenter notes and a slide list for navigation. A swipe brings a slide’s next part or the
-          next slide, swiping back returns to the previous slide complete, and slides dissolve as
-          they do on the Mac. Hidden slides are skipped. Drifting pictures, looping videos and
-          clips play as they do on the Mac, and a clip has a button to pause it.
+          Open <strong>Decks</strong> on the home screen, choose <strong>Slide Decks</strong> in the
+          Write library menu, or tap a document’s <strong>Slides</strong> button. Search decks and
+          their linked documents, filter by <strong>From Writing</strong> or{' '}
+          <strong>Standalone</strong>, and sort by recent change or title. Decks play full screen
+          (landscape on iPhone) with speaker notes, a slide list, swipe navigation for reveals and
+          slides, dissolves, drifting images, looping videos and playable clips. Hidden slides are
+          skipped.
         </p>
         <p>
-          While sync is on, Settings → <strong>Slide Decks</strong> has{' '}
-          <strong>Download Large Presentation Files</strong>, off by default. Videos and clips on
-          slides can run to hundreds of megabytes, so until it is on they stay on your server, a
-          deck’s card says “Videos not downloaded”, and those slides show their pictures instead.
-          To download them for one deck, touch and hold it in Slide Decks and choose{' '}
-          <strong>Download Videos</strong>; <strong>Remove Downloaded Videos</strong>, which shows
-          their size, deletes this device’s copies.
+          Because slide videos can run to hundreds of megabytes, Settings →{' '}
+          <strong>Slide Decks</strong> → <strong>Download Large Presentation Files</strong> is off
+          by default. Until enabled, videos remain on your sync server and slides show their still
+          images instead. Touch and hold any deck in Slide Decks to <strong>Download Videos</strong>{' '}
+          for that deck, or <strong>Remove Downloaded Videos</strong> to free local space.
         </p>
       </Platform>
     </DocPage>

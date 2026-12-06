@@ -290,80 +290,66 @@ export default function Page() {
         reliable for case, number and gender than for which word it is.
       </p>
       <p>
-        A number that no installed translation tags says so — “No Tags for H0” — rather than
-        showing zeros.
+        If no installed translation tags a Strong’s number, Lamp displays a notice instead of zeros.
       </p>
       <Platform only="ios">
         <h3>Analysis on iPhone and iPad</h3>
         <p>
-          Choose <strong>Analyse</strong> beside a Strong’s search count, above the results when
-          you enter a number, or in a <Link href="/docs/lexicons">lexicon entry</Link>.
-          The <strong>Books</strong> menu filters by testament, part of the canon or <strong>One Book</strong>,
-          and <strong>Jump To</strong> at the right of the bottom bar lists the page’s sections.
-          Below the summary card are:
+          Choose <strong>Analyse</strong> beside a Strong’s search count, above search results for
+          a Strong’s number, or in a <Link href="/docs/lexicons">lexicon entry</Link>. Use the{' '}
+          <strong>Books</strong> menu to filter by testament, canon section or{' '}
+          <strong>One Book</strong>, and <strong>Jump To</strong> at the bottom right to skip
+          between sections:
         </p>
         <ul>
           <li>
-            <strong>Definition</strong> — the whole entry, in each dictionary that has the word.
+            <strong>Definition</strong> — the full entry from every dictionary that covers the word.
           </li>
           <li>
-            <strong>Translated As</strong> — the English the translation uses for it, commonest first,
-            as a ring or a list; each slice of the ring with room for it is labelled with its share.
-            These are the choices translators made, not the range of what the word means; for that,
-            read the definition.
+            <strong>Translated As</strong> — how the translation renders the word (most common
+            first), shown as a ring chart or list. This reflects translator choices; check{' '}
+            <strong>Definition</strong> for the full semantic range.
           </li>
           <li>
-            <strong>Forms</strong> — original-language spellings, with transliteration and grammatical function. Where some occurrences are tagged without a spelling, the
-            ring counts the rest and a line under it says how many are left out. Where a
-            translation’s tags give no spellings at all, Forms says what they leave out and offers{' '}
-            <strong>Open in TAGNT</strong> or <strong>Open in TAHOT</strong>, whose tags give each
-            spelling and its grammar.
+            <strong>Forms</strong> — original-language spellings with transliteration and parsing.
+            If a translation omits some or all spellings, Lamp notes the omission and offers{' '}
+            <strong>Open in TAGNT</strong> or <strong>Open in TAHOT</strong> for complete forms
+            and grammar.
           </li>
           <li>
-            <strong>Grammar</strong> — how it is parsed where it occurs.
+            <strong>Grammar</strong> — grammatical parsing breakdown across occurrences.
           </li>
           <li>
             <strong>By Book</strong>, <strong>By Section</strong> or <strong>By Chapter</strong> —
-            occurrences shown as bars for books and sections, or a grid for chapters. Bars show
-            totals or counts per 1,000 words. Arrows mark statistically unusual frequencies, with a
-            key beneath the bars: <strong>More ↑</strong>, <strong>As expected</strong> and{' '}
-            <strong>Fewer ↓</strong>. Darker chapter squares indicate higher frequencies.
+            bar charts (totals or per 1,000 words) or a chapter heatmap. Arrows mark books where
+            the word appears unusually often (<strong>More ↑</strong>) or rarely (
+            <strong>Fewer ↓</strong>) compared to chance.
           </li>
           <li>
-            <strong>Found With</strong> — other words that share its verses. The multiple beside
-            each is how many times more often the two share a verse than they would by chance; the
-            bar also counts how many verses they share and sets the order, so a big multiple from a
-            few verses can rank below a smaller one from many. Tap one to analyse it in turn.
+            <strong>Found With</strong> — companion words appearing in the same verses, showing how
+            many times more often they co-occur than by chance and ranked by statistical confidence.
+            Tap any word to analyse it.
           </li>
           <li>
-            <strong>Compare</strong> — the count in every installed translation that tags the
-            number; tap one for its own analysis. The Hebrew and Greek texts are folded away at the
-            bottom under <strong>The original-language texts</strong>, since their count is not a
-            translator’s choice.
+            <strong>Compare</strong> — occurrence counts across every tagged translation (tap any
+            translation to switch). Hebrew and Greek texts are grouped at the bottom under{' '}
+            <strong>The original-language texts</strong>.
           </li>
           <li>
-            <strong>Verses</strong> — every verse it occurs in, with the word marked as a search
-            marks a match. The heading gives the count, such as “106 Verses”, and what a tap above
-            narrowed it to, such as “12 Verses · translated ‘love’”. Ten show to begin with, and{' '}
-            <strong>Show All</strong> beside the heading shows the rest. Tap a rendering, a form, a
-            parsing, a book or a chapter above to narrow the list, and a verse to preview it with a
-            button to open it in the reader.
+            <strong>Verses</strong> — every matching verse with the word highlighted, initially
+            showing ten (tap <strong>Show All</strong> for the rest). Tap any rendering, form,
+            parsing, book or chapter above to filter the list, and tap any verse to preview or open
+            it in the reader.
           </li>
           <li>
-            <strong>In the Septuagint</strong> — for Greek words, open after Verses. If the
-            Septuagint is tagged, as the bundled <code>LXX</code> is,{' '}
-            <strong>Verses in each Testament</strong> sets the New Testament’s verse count beside the
-            Septuagint’s, without adding them together. Below it, bars give every book’s occurrences
-            or occurrences per 1,000 words, with ↑ and ↓ where a book uses the word more or less than
-            chance would. Tap a book to narrow the lists below to it; <strong>Show Every Book</strong>{' '}
-            undoes it.
-            <p>
-              Under <strong>Hebrew It Translates</strong> are <strong>English from</strong>,{' '}
-              <strong>Greek under each verse</strong> and <strong>Which verses are listed</strong>.
-              Each Hebrew word then has its own card, headed like “ʼahăbâh ‘love’ (H160) · 14 of 35
-              verses using ἀγάπη”, with ten of its verses, <strong>Show 10 More</strong>, and a link
-              to its own analysis. For untagged Septuagint texts, only Hebrew It Translates appears.
-            </p>
+            <strong>In the Septuagint</strong> — for Greek words, compares New Testament and
+            Septuagint verse counts side by side (in tagged Septuagint texts like the bundled{' '}
+            <code>LXX</code>), with per-book bar charts you can tap to filter (
+            <strong>Show Every Book</strong> resets the filter). Under{' '}
+            <strong>Hebrew It Translates</strong>, each underlying Hebrew word gets its own card
+            with matching verses, links to its own analysis, and toggles for{' '}
+            <strong>English from</strong>, <strong>Greek under each verse</strong> and{' '}
+            <strong>Which verses are listed</strong>.
           </li>
         </ul>
       </Platform>
@@ -417,8 +403,8 @@ export default function Page() {
           beside each figure, including the Testaments and per-book charts.
         </p>
         <p>
-          A deck can chart a Strong’s number too; see{' '}
-          <Link href="/docs/presenting">Presenting</Link>.
+          A slide deck can also chart a Strong’s number; see{' '}
+          <Link href="/docs/presenting">Slides &amp; presenting</Link>.
         </p>
       </Platform>
     </DocPage>

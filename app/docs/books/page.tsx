@@ -25,10 +25,9 @@ export default function Page() {
         and a link to a commentary opens the note.
       </p>
       <p>
-        A figure is drawn by its parts: its title, caption, the items it holds, and its notes.
-        Its legend, or a table’s, is shown as a colour key, and the table rows and cells it names
-        are tinted to match. A table cell can span several rows. Small capitals keep the book’s
-        typeface.
+        Figures display their title, caption, embedded items, notes and colour-coded legends (which
+        also tint matching table rows and cells). Table cells can span multiple rows, and small
+        capitals match the book’s typeface.
       </p>
       <p>
         No books ship with the app. You add the ones you have: a <code>.lamp</code> book module
@@ -73,10 +72,8 @@ export default function Page() {
           </li>
           <li>
             Scripture references open the passage, Strong’s numbers open the lexicon, and footnote
-            markers open their note. A link to another book opens it over this one, and a
-            commentary link opens the note in a sheet. A link whose book isn’t installed says{' '}
-            <strong>Book Not Installed</strong> — “The book this link goes to isn’t in your
-            library.” — and one whose section is missing says <strong>Section Not Found</strong>.
+            markers open their note. Links to other installed books or commentary notes open in a
+            sheet; links to missing books or sections show a notice instead.
           </li>
           <li>Images open full screen; audio plays in place, with a seekable waveform.</li>
           <li>Previous and next buttons at the foot of each section step through the book.</li>
@@ -94,11 +91,11 @@ export default function Page() {
       <Platform only="mac">
         <h2>On the Mac</h2>
         <p>
-          Open <strong>Books</strong> in the sidebar for the shelf, with <strong>Continue Reading</strong>{' '}
-          naming the section you left each book in. <strong>Group</strong> in the toolbar changes
-          how the shelf is grouped, and <strong>Add Book</strong> installs one. The search field
-          matches title, author, editor, publisher, description, edition, ISBN, year, tag or genre,
-          with your words free to fall in different fields.
+          Open <strong>Books</strong> in the sidebar to browse your shelf, with{' '}
+          <strong>Continue Reading</strong> showing your last section in each book. Use{' '}
+          <strong>Group</strong> to change shelf grouping and <strong>Add Book</strong> to install
+          one. The search field matches across title, author, editor, publisher, description,
+          edition, ISBN, year, tag and genre.
         </p>
         <p>
           Choose a book to read it with its contents beside the page; <strong>All Books</strong>{' '}
@@ -120,9 +117,8 @@ export default function Page() {
 
       <Callout tone="warn" title="Licensing">
         <p>
-          Most books are under copyright, and a <code>.lamp</code> file grants no rights of its
-          own. Install a book only if you wrote it, it is public domain where you live, or its
-          licence permits the copy; share it only with redistribution rights.
+          Only install or share books you have the rights to copy or redistribute. See{' '}
+          <Link href="/content-licences#user-created-modules">Content licences</Link>.
         </p>
       </Callout>
     </DocPage>
