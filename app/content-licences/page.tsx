@@ -369,6 +369,20 @@ export default function ContentLicences() {
                 </td>
               </tr>
               <tr>
+                <td>UBS Dictionary of the Greek New Testament (adapted)</td>
+                <td>
+                  <a href="https://github.com/ubsicap/ubs-open-license" {...externalProps}>
+                    UBS Open License
+                  </a>{' '}
+                  repository, upstream commit <code>b5ec693622d2</code>
+                </td>
+                <td>
+                  <Rights kind="open">
+                    <a href="https://creativecommons.org/licenses/by-sa/4.0/" {...externalProps}>CC BY-SA 4.0</a>
+                  </Rights>
+                </td>
+              </tr>
+              <tr>
                 <td>Dodson Greek-English Lexicon</td>
                 <td>John Jeffrey Dodson; CrossWire distribution record</td>
                 <td>
@@ -426,6 +440,52 @@ export default function ContentLicences() {
               Septuagint equivalents are also listed with Strong&apos;s numbers, matched using
               STEPBible&apos;s Translators Brief lexicon of Extended Strongs for Hebrew (TBESH), under
               the same licence.
+            </p>
+          </Changes>
+
+          <h3>UBS Dictionary of the Greek New Testament</h3>
+          <p>
+            The <code>ubs_greek</code> dictionary is a Greek lexicon keyed by Strong&apos;s numbers: Louw
+            and Nida&apos;s meanings, with their semantic domains, verses and translators&apos; notes.
+          </p>
+          <p>
+            UBS Dictionary of the Greek New Testament, © United Bible Societies, 2023. Adapted from
+            Semantic Dictionary of Biblical Greek © United Bible Societies 2018–2023, which is adapted
+            from Greek-English Lexicon of the New Testament: Based on Semantic Domains, Eds. J P Louw,
+            Eugene Albert Nida © United Bible Societies 1988, 1989. This work is licensed under
+            Creative Commons Attribution-ShareAlike 4.0 International (
+            <a href="https://creativecommons.org/licenses/by-sa/4.0/" {...externalProps}>
+              https://creativecommons.org/licenses/by-sa/4.0/
+            </a>
+            ).
+          </p>
+          <p>
+            Lamp Bible&apos;s adapted edition is licensed under the same 
+            <a href="https://creativecommons.org/licenses/by-sa/4.0/" {...externalProps}>
+              Creative Commons Attribution-ShareAlike 4.0 International licence
+            </a>
+            . It is not endorsed by the United Bible Societies. It was made from 
+            <code>dictionaries/greek/JSON/UBSGreekNTDic-v1.1-en.JSON</code> in the 
+            <a href="https://github.com/ubsicap/ubs-open-license" {...externalProps}>
+              ubsicap/ubs-open-license
+            </a> 
+            repository at commit <code>b5ec693622d2</code>. It is free to download, without
+            restrictions, as a standalone 
+            <a href="https://github.com/mattsbennett/lamp-bible-web/releases/download/tske-1.2/ubs_greek.lamp">ubs_greek.lamp</a> module (2.4 MB); wherever the apps include it, it is the
+            same database.
+          </p>
+          <Changes>
+            <p>
+              Wording that presented trinitarian doctrine or an eternal hell as a word&apos;s meaning
+              is reworded or removed, in about 25 places. Four wrong Strong&apos;s numbers are
+              corrected. Verse references use Lamp&apos;s English verse numbering.
+            </p>
+            <p>
+              Every change is listed in the 
+              <a href="https://github.com/mattsbennett/lamp-bible-web/releases/tag/tske-1.2" {...externalProps}>
+                release notes
+              </a> 
+              of the standalone download.
             </p>
           </Changes>
 

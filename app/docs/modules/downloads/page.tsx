@@ -58,6 +58,11 @@ export default function Page() {
 
       <h2 id="full-modules">Full modules</h2>
       <p>
+        Two complete modules are free to download as standalone <code>.lamp</code> files, from the
+        same{' '}
+        <a href="https://github.com/mattsbennett/lamp-bible-web/releases/tag/tske-1.2">release</a>.
+      </p>
+      <p>
         <strong>Treasury of Scripture Knowledge, Enhanced</strong> (v1.2): the commentary series
         Lamp ships with, as a standalone <code>.lamp</code> file. It is a raw-DEFLATE-compressed
         SQLite database, so it can be inflated and read with ordinary tools; the release notes give
@@ -77,6 +82,29 @@ export default function Page() {
         (www.BibleAnalyzer.com). All Rights Reserved. See the{' '}
         <a href="https://www.bibleanalyzer.com/tske-copy.htm">TSKe terms</a> and the{' '}
         <a href="https://github.com/mattsbennett/lamp-bible-web/releases/tag/tske-1.2">release notes</a>.
+      </p>
+      <p>
+        <strong>UBS Dictionary of the Greek New Testament</strong> (adapted by Lamp Bible): a Greek
+        lexicon keyed by Strong&apos;s numbers, with Louw and Nida&apos;s meanings, their semantic
+        domains, verses and translators&apos; notes. Its tables are those in 
+        <code>dictionary.sql</code> below.
+      </p>
+      <DownloadList
+        files={[
+          {
+            label: 'ubs_greek.lamp',
+            href: 'https://github.com/mattsbennett/lamp-bible-web/releases/download/tske-1.2/ubs_greek.lamp',
+            size: '2.4 MB',
+          },
+        ]}
+      />
+      <p className="text-muted">
+        UBS Dictionary of the Greek New Testament, © United Bible Societies, 2023, adapted;
+        licensed under 
+        <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> and not endorsed
+        by the United Bible Societies. See 
+        <Link href="/content-licences#lexicons">Content licences</Link> for the full attribution
+        and what was changed.
       </p>
 
       <h2>JSON Schemas</h2>
