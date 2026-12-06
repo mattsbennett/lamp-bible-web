@@ -220,7 +220,7 @@ export default function Page() {
         <p>
           Each reader tab remembers its chat across launches. Use <strong>Chats</strong> to switch
           or search conversations (chats open in other tabs are marked), or right-click any question
-          and choose <strong>Fork From Here</strong> to branch a new conversation. Set retention in
+          and choose <strong>Fork From Here</strong>{' '}to branch a new conversation. Set retention in
           Settings → AI &amp; Agents → <strong>Keep chats for</strong> (default: two months; empty
           chats are discarded). Reader Chat stays on your Mac and does not sync, though a{' '}
           <a href="#paired-devices">paired iPhone or iPad</a> can view and continue it.
@@ -230,7 +230,7 @@ export default function Page() {
           choose <strong>Start a Writing from Here…</strong>) to create a new document with the
           conversation copied into its agent workspace. From there, the two chats are independent:
           Reader Chat stays local while the document’s workspace chat syncs. To let agents create
-          new documents automatically, enable <strong>Allow agents to start a writing</strong> in
+          new documents automatically, enable <strong>Allow agents to start a writing</strong>{' '}in
           Settings → AI &amp; Agents → Reader Chats (off by default; allows creation only).
         </p>
 
@@ -346,7 +346,7 @@ export default function Page() {
 
         <h3 id="review">Reviewing the assistant’s changes</h3>
         <p>
-          Enable <strong>Mark the assistant’s changes for review</strong> in Settings → AI &amp;
+          Enable <strong>Mark the assistant’s changes for review</strong>{' '}in Settings → AI &amp;
           Agents to highlight every passage an assistant edits until you check it off. Subsequent
           edits re-mark the passage, and cleared marks sync across all devices.
         </p>
@@ -540,7 +540,7 @@ export default function Page() {
       <h2 id="notifications">Notifications</h2>
       <p>
         Because long replies can take several minutes, enable{' '}
-        <strong>Notify when a chat finishes a turn</strong> in Settings → AI &amp; Agents (Mac) or
+        <strong>Notify when a chat finishes a turn</strong>{' '}in Settings → AI &amp; Agents (Mac) or
         Settings → AI Features (iPhone and iPad) to get alerted when a background reply finishes.
         Lamp suppresses notifications for the chat currently on screen or replies you stopped.
       </p>

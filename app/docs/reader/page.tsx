@@ -80,7 +80,7 @@ export default function Page() {
         <p>
           Tap a tagged word to open its lexicon entry. If the word is highlighted, tapping opens its
           highlight panel instead; choose <strong>More</strong> → <strong>Look Up</strong> to reach
-          the lexicon. Enable <strong>Show Word Hints</strong> in Settings → Translations &amp;
+          the lexicon. Enable <strong>Show Word Hints</strong>{' '}in Settings → Translations &amp;
           Lexicons to underline every tagged word in the chapter.
         </p>
 
@@ -135,7 +135,7 @@ export default function Page() {
                 bundled cross-reference sets). Untitled notes are labelled by verse (e.g. v. 3 or
                 vv. 3–5). If a volume includes front matter, a link above the first note opens it
                 section by section with <strong>Previous</strong> and <strong>Next</strong>. Set
-                your <strong>Default Commentary</strong> in Settings → Translations &amp; Lexicons.
+                your <strong>Default Commentary</strong>{' '}in Settings → Translations &amp; Lexicons.
               </td>
             </tr>
             <tr>

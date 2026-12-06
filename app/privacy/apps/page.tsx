@@ -222,7 +222,7 @@ export default function AppPrivacy() {
 
           <h2 id="chats-from-iphone-and-ipad">Chats from iPhone and iPad</h2>
           <p>
-            With <strong>Allow chats from paired devices</strong> on in the Mac’s Settings → AI &amp;
+            With <strong>Allow chats from paired devices</strong>{' '}on in the Mac’s Settings → AI &amp;
             Agents, a paired iPhone or iPad can read and continue the Mac’s chats and ask its writing
             assistant about a document. Chats still run on the Mac, which sends messages to your AI
             provider as described above.

@@ -84,9 +84,9 @@ export default function Page() {
         <a href="https://github.com/mattsbennett/lamp-bible-web/releases/tag/tske-1.2">release notes</a>.
       </p>
       <p>
-        <strong>UBS Dictionary of the Greek New Testament</strong> (adapted by Lamp Bible): a Greek
+        <strong>UBS Dictionary of the Greek New Testament</strong>{' '}(adapted by Lamp Bible): a Greek
         lexicon keyed by Strong&apos;s numbers, with Louw and Nida&apos;s meanings, their semantic
-        domains, verses and translators&apos; notes. Its tables are those in 
+        domains, verses and translators&apos; notes. Its tables are those in{' '}
         <code>dictionary.sql</code> below.
       </p>
       <DownloadList
@@ -100,9 +100,9 @@ export default function Page() {
       />
       <p className="text-muted">
         UBS Dictionary of the Greek New Testament, © United Bible Societies, 2023, adapted;
-        licensed under 
+        licensed under{' '}
         <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> and not endorsed
-        by the United Bible Societies. See 
+        by the United Bible Societies. See{' '}
         <Link href="/content-licences#lexicons">Content licences</Link> for the full attribution
         and what was changed.
       </p>

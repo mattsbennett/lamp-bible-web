@@ -409,7 +409,7 @@ export default function ContentLicences() {
               STEPBible.github.io/STEPBible-Data
             </a>
             . Its definitions are mostly G. Abbott-Smith&apos;s <em>Manual Greek Lexicon of the New
-            Testament</em> (1922), completed from Middle Liddell (1889) and by STEPBible&apos;s
+            Testament</em>{' '}(1922), completed from Middle Liddell (1889) and by STEPBible&apos;s
             scholars.
           </p>
           <Changes>
@@ -445,7 +445,7 @@ export default function ContentLicences() {
 
           <h3>UBS Dictionary of the Greek New Testament</h3>
           <p>
-            The <code>ubs_greek</code> dictionary is a Greek lexicon keyed by Strong&apos;s numbers: Louw
+            The <code>ubs_greek</code>{' '}dictionary is a Greek lexicon keyed by Strong&apos;s numbers: Louw
             and Nida&apos;s meanings, with their semantic domains, verses and translators&apos; notes.
           </p>
           <p>
@@ -460,17 +460,17 @@ export default function ContentLicences() {
             ).
           </p>
           <p>
-            Lamp Bible&apos;s adapted edition is licensed under the same 
+            Lamp Bible&apos;s adapted edition is licensed under the same{' '}
             <a href="https://creativecommons.org/licenses/by-sa/4.0/" {...externalProps}>
               Creative Commons Attribution-ShareAlike 4.0 International licence
             </a>
-            . It is not endorsed by the United Bible Societies. It was made from 
-            <code>dictionaries/greek/JSON/UBSGreekNTDic-v1.1-en.JSON</code> in the 
+            . It is not endorsed by the United Bible Societies. It was made from{' '}
+            <code>dictionaries/greek/JSON/UBSGreekNTDic-v1.1-en.JSON</code> in the{' '}
             <a href="https://github.com/ubsicap/ubs-open-license" {...externalProps}>
               ubsicap/ubs-open-license
-            </a> 
+            </a>{' '}
             repository at commit <code>b5ec693622d2</code>. It is free to download, without
-            restrictions, as a standalone 
+            restrictions, as a standalone{' '}
             <a href="https://github.com/mattsbennett/lamp-bible-web/releases/download/tske-1.2/ubs_greek.lamp">ubs_greek.lamp</a> module (2.4 MB); wherever the apps include it, it is the
             same database.
           </p>
@@ -481,10 +481,10 @@ export default function ContentLicences() {
               corrected. Verse references use Lamp&apos;s English verse numbering.
             </p>
             <p>
-              Every change is listed in the 
+              Every change is listed in the{' '}
               <a href="https://github.com/mattsbennett/lamp-bible-web/releases/tag/tske-1.2" {...externalProps}>
                 release notes
-              </a> 
+              </a>{' '}
               of the standalone download.
             </p>
           </Changes>
