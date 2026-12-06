@@ -16,6 +16,7 @@ const sections = [
   { id: 'information-stored-on-your-device', title: 'Information stored on your device' },
   { id: 'optional-sync', title: 'Optional sync' },
   { id: 'presentation-remote', title: 'Presentation remote' },
+  { id: 'videos-from-youtube-and-vimeo', title: 'Videos from YouTube and Vimeo' },
   { id: 'links-and-external-bible-apps', title: 'Links and external Bible apps' },
   { id: 'apple-intelligence', title: 'Apple Intelligence' },
   { id: 'the-ai-features-switch', title: 'The AI features switch' },
@@ -37,7 +38,7 @@ export default function AppPrivacy() {
           <h1 className="mt-3 font-serif text-3xl tracking-tight sm:text-4xl">
             Lamp Bible app privacy
           </h1>
-          <p className="mt-3 text-muted">Last updated November 22, 2026.</p>
+          <p className="mt-3 text-muted">Last updated December 5, 2026.</p>
         </header>
 
         <section aria-labelledby="at-a-glance" className="mt-8 rounded-2xl border border-line bg-sunken p-6">
@@ -123,6 +124,16 @@ export default function AppPrivacy() {
             continues until you quit the app.
           </p>
 
+          <h2 id="videos-from-youtube-and-vimeo">Videos from YouTube and Vimeo</h2>
+          <p>
+            A slide can play a clip from YouTube or Vimeo. When you add one in Slide Studio on the
+            Mac, Lamp asks that site for the video’s title and still picture (YouTube’s oEmbed
+            service and i.ytimg.com, or Vimeo’s). While a deck is presented, on the Mac or on iPhone
+            and iPad, the clip plays in the site’s own player, from youtube-nocookie.com or
+            player.vimeo.com. Those requests reveal your IP address and the video to the site, under
+            its privacy policy. Nothing is sent to these sites for a deck without such a clip.
+          </p>
+
           <h2 id="links-and-external-bible-apps">Links and external Bible apps</h2>
           <p>
             If you ask Lamp Bible to open a passage in another Bible app or website, the passage
@@ -177,6 +188,14 @@ export default function AppPrivacy() {
             will ask before acting, and sends nothing to check its sign-in.
           </p>
           <p>
+            Settings → AI &amp; Agents shows whether a newer version of each provider’s tool is out.
+            Lamp asks the public source that tool installs from: the npm registry, GitHub’s release
+            list for Codex, or Homebrew’s formula list. This happens when those settings appear and
+            the last answer is more than six hours old, or when you ask; the request carries no
+            cookies and names only “LampBible” as its client. Updating runs the tool’s own update
+            command.
+          </p>
+          <p>
             Reader Chat messages include the current chapter, translation, selected verse and selected
             text. Writing agents receive the active file and selected text. Both use the modules
             allowed by <strong>Module Access</strong>. Personal notes, highlights and other writings
@@ -187,8 +206,10 @@ export default function AppPrivacy() {
             setting.
           </p>
           <p>
-            Writing-agent workspaces and conversations sync with the library. Reader Chat conversations
-            stay on the Mac. Starting a writing from Reader Chat copies the conversation into the
+            A writing agent’s documents and review marks sync with the library. Its sources, chats,
+            revision history and your skills sync between your Macs only while{' '}
+            <strong>Sync writing workspaces from this Mac</strong> is on, which is off for a new
+            library. Reader Chat conversations stay on the Mac. Starting a writing from Reader Chat copies the conversation into the
             writing’s workspace, where it syncs.
           </p>
           <p>
@@ -236,7 +257,8 @@ export default function AppPrivacy() {
             record in your own iCloud private database, so that the phone can be told the turn has
             ended even with Lamp closed. The record names the pairing and the chat, and holds the chat’s title, how
             the turn ended and, only while the Mac’s <strong>Show the start of the reply</strong> is
-            on, the reply’s opening words. Each chat’s record replaces its last, and the Mac deletes
+            on, the reply’s opening words. While a turn waits for your answer, a record of the same kind
+            names the provider that is waiting, never the command or what it asked. Each chat’s record replaces its last, and the Mac deletes
             records more than a day old. They are stored by Apple under its iCloud terms, and your
             other devices signed in to the same account may show them. Lamp Bible cannot read them.
           </p>

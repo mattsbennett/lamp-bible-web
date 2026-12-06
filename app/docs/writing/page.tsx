@@ -132,8 +132,16 @@ export default function Page() {
           <Link href="/docs/ai#paired-devices">paired with your Mac</Link>, the speech-bubble button
           in a piece’s bottom bar opens <strong>Ask the Assistant</strong>. The assistant works on the
           piece in Lamp Bible on your Mac, with any words you selected. Your latest edits are sent
-          first, and what it changes arrives with your library’s next sync. The row over the field
-          names who answers; tap it to choose the provider, model and effort.
+          first — the chat says <em>Sending your latest edits to your Mac…</em>, or{' '}
+          <em>Finishing sync with your Mac…</em> while a sync is still under way — and what it
+          changes arrives with your library’s next sync. The row over the field names who answers;
+          tap it to choose the provider, model and effort.
+        </p>
+        <p>
+          A link the assistant makes to one of the piece’s files shows as that file’s tab name, or ¶
+          for a line in it, and opens nothing here; a link to any other file on the Mac shows as
+          plain text. If the provider needs setting up on the Mac, the chat says so and quotes what
+          your Mac said.
         </p>
         <p>
           With <strong>Mark the assistant’s changes for review</strong> on in Settings → AI
@@ -162,8 +170,11 @@ export default function Page() {
               <td>Three heading levels, for structuring a talk</td>
             </tr>
             <tr>
-              <td>Bold and italic</td>
-              <td>Strikethrough and inline code by markdown shortcut</td>
+              <td>Bold, italic, underline and strikethrough</td>
+              <td>
+                Underline and strikethrough are in the <strong>Text Style</strong> menu, or ⌘U and
+                ⇧⌘X with a keyboard; inline code by markdown shortcut
+              </td>
             </tr>
             <tr>
               <td>Lists</td>
@@ -286,13 +297,16 @@ export default function Page() {
           the sidebar folds away while you work; <strong>Done</strong> at the end of the toolbar, or
           ⇧⌘E again, returns to the list. The list stays beside the editor until the Assistant opens,
           then folds behind <strong>List</strong>. A new writing (⇧⌘N) opens the same way, or in a
-          window of its own when no library window is in front. Beyond what the iPhone and iPad
+          window of its own when no library window is in front. A writing is edited in one place at
+          a time: opening it again brings its editor forward. Beyond what the iPhone and iPad
           editor does, the Mac editor adds:
         </p>
         <ul>
           <li>
             <strong>Visual and Markdown</strong> editing, switchable at any time, with a word count
-            and silent and read-aloud reading times in the status bar.
+            and silent and read-aloud reading times in the status bar. The count is a menu:{' '}
+            <strong>All words</strong>, or <strong>Without headings and footnotes</strong>, and the
+            reading times count the same words. A selection shows how many words it holds.
           </li>
           <li>
             <strong>Find and replace</strong> — ⌘F, ⌥⌘F — in either mode. <strong>Aa</strong> and{' '}
@@ -302,6 +316,9 @@ export default function Page() {
           <li>
             <strong>Details</strong>: title, subtitle, author, date, tags, category, series and
             order, key scriptures, a summary, and footnotes kept in a field of their own.
+          </li>
+          <li>
+            Underline (⌘U) and strikethrough (⇧⌘X) in the format bar, beside bold and italic.
           </li>
           <li>
             The <strong>Insert</strong> menu in the format bar: <strong>Scripture Link</strong>, for
@@ -316,7 +333,13 @@ export default function Page() {
             Create companion files, such as outlines or research notes, with{' '}
             <strong>Workspace → New Markdown File…</strong> or <strong>+</strong> in the tab bar.
             They open beside <strong>Main Prose</strong>, which is always first. The tab bar appears
-            when you add a file. A dot marks unsaved changes; files you opened can be closed from their tabs.
+            when you add a file, and a dot marks unsaved changes. Any tab closes, Main Prose
+            included, with <strong>Close Tab</strong> (⌘W while more than one shows); the Workspace
+            menu lists <strong>This Writing’s Files</strong> to open it again, along with{' '}
+            <strong>Open Other File…</strong>, <strong>Reveal Workspace in Finder</strong>, and{' '}
+            <strong>Move to Trash…</strong> for a file you made, which removes it on all your
+            devices. If a file changes or is removed outside Lamp while you have unsaved edits, a
+            bar over it offers <strong>Use the File’s Version</strong> or <strong>Keep Mine</strong>.
           </li>
           <li>
             The <strong>Assistant</strong>, an AI agent beside the draft once AI features are on, with
@@ -327,8 +350,8 @@ export default function Page() {
         </ul>
         <p>
           Writing saves automatically after you stop typing; File → Save (⌘S) saves immediately. The
-          Writing list has a search field, category chips with counts and{' '}
-          <strong>Sort and Group</strong>; each row shows an excerpt, the date and the reading time.
+          Writing list has a search field, category chips with counts, a filter menu to show one
+          collection or series, and <strong>Sort and Group</strong>; each row shows an excerpt, the date and the reading time.
           The preview shows a writing in the editor’s own page, read-only, so it reads exactly as it
           does while you write it, with footnotes where they stand and web and email addresses as
           links. A line above the title gives the category, author, date and reading time, and a

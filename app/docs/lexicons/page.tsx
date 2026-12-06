@@ -71,7 +71,10 @@ export default function Page() {
       <p>An entry can include:</p>
       <ul>
         <li>The lemma in its original script, with transliteration and pronunciation.</li>
-        <li>A definition, and for BDB a full article with numbered senses.</li>
+        <li>
+          A definition, and for BDB a full article whose senses are drawn as an outline, indented
+          by depth under the lexicon’s own labels, such as Qal, 1. and a.
+        </li>
         <li>Part of speech, and the word’s morphology code.</li>
         <li>KJV usage — the range of English words used to render it.</li>
         <li>Derivation notes.</li>
@@ -82,7 +85,8 @@ export default function Page() {
       </ul>
       <p>
         <Link href="/docs/search">Search</Link> finds entries by their glosses and
-        transliterations as well as their text, and ranks them by their glosses: <em>grace</em>{' '}
+        transliterations as well as their text, at any level of an entry’s outline, and ranks them
+        by their glosses: <em>grace</em>{' '}
         leads with χάρις and חֵן, and <em>charis</em> finds χάρις.
       </p>
 
@@ -130,7 +134,9 @@ export default function Page() {
           Hover over a tagged word to see its Strong’s number at the bottom of the window. Click
           to open the Dictionary tab, where you can also search by word, lemma or Strong’s number.
           Use the speaker for pronunciation or <strong>Analyse</strong> for{' '}
-          <Link href="/docs/search#analysis">word analysis</Link> beside the passage. Lexicon order
+          <Link href="/docs/search#analysis">word analysis</Link> beside the passage. Where
+          several passages share one label in an entry, such as “7:21, 28”, the label opens a
+          preview to choose among them. Lexicon order
           and visibility sync with iPhone and iPad. See{' '}
           <Link href="/docs/reader#on-the-mac">The reader on the Mac</Link>.
         </p>
@@ -140,7 +146,9 @@ export default function Page() {
       <p>
         Lexicons are dictionary modules. Any dictionary keyed by Strong’s number or by lemma can be
         packaged as a <code>.lamp</code> file and installed alongside the bundled ones; it will then
-        appear in the lookup order and in search. The schema, including support for senses and
+        appear in the lookup order and in search. A Strong’s number never opens an entry in a
+        dictionary keyed by headword, such as a Bible dictionary’s articles. The schema, including
+        support for senses and
         annotations, is documented in{' '}
         <Link href="/docs/modules/authoring">Authoring modules</Link>.
       </p>

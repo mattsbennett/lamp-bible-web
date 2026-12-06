@@ -35,9 +35,10 @@ export default function Page() {
 
       <h2>The container, briefly</h2>
       <p>
-        A <code>.lamp</code> file is a SQLite database compressed with raw DEFLATE (zlib level 9,{' '}
-        <code>wbits=-15</code>). One file holds one module — one translation, one book of a
-        commentary, one highlight set — and is named after it. Compression is typically 95% or
+        A <code>.lamp</code> file is a SQLite database compressed with raw DEFLATE (
+        <code>wbits=-15</code>, no header; Lamp packs at zlib level 5, and any level decodes). One
+        file holds one module — one translation, one book of a commentary, one highlight set — and
+        is named after it. Compression is typically 95% or
         better.
       </p>
       <p>
@@ -126,6 +127,11 @@ export default function Page() {
         <code>start</code> is inclusive and <code>end</code> exclusive, so{' '}
         <code>text[start:end]</code> must equal the annotation’s own <code>text</code> field. Validators use this match to detect incorrect offsets.
       </p>
+      <p>
+        Offsets count Unicode code points, as Python <code>str</code> indices do: not UTF-16
+        units, bytes or grapheme clusters. A Hebrew word with vowel points counts each point, so{' '}
+        <span lang="he">בְּרֵאשִׁית</span> is 11, not 6.
+      </p>
 
       <Callout tone="warn" title="Never count offsets by hand">
         <p>
@@ -156,7 +162,8 @@ export default function Page() {
               <code>scripture</code>
             </td>
             <td>
-              <code>sv</code>, optional <code>ev</code>, or a list of refs
+              <code>sv</code>, optional <code>ev</code>, or a list of refs. In a book or
+              commentary, optionally a <code>target</code>: the commentary note on that passage
             </td>
           </tr>
           <tr>
@@ -181,7 +188,10 @@ export default function Page() {
             <td>
               <code>link</code>
             </td>
-            <td>External URL</td>
+            <td>
+              An external URL, or a <code>target</code>: a place in an installed commentary or
+              book
+            </td>
           </tr>
           <tr>
             <td>
@@ -193,17 +203,70 @@ export default function Page() {
             <td>
               <code>bold</code> / <code>italic</code>
             </td>
-            <td>In a commentary, the printed emphasis of the text the span covers</td>
+            <td>
+              In a commentary or a translation’s footnote, the printed emphasis of the text the span
+              covers
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <code>smallcaps</code>
+            </td>
+            <td>
+              In a book or a translation’s footnote, small capitals over the capitals as written,
+              “ORD” in “LORD”
+            </td>
           </tr>
         </tbody>
       </Table>
 
+      <h3>Links into a commentary or book</h3>
+      <p>
+        A <code>link</code> annotation in a book, a 2.3 commentary or a translation’s footnote, or
+        a <code>scripture</code> annotation in a book or 2.3 commentary, can carry{' '}
+        <code>data.target</code>: a place in an installed module, named by its declared ID, never
+        a row.
+      </p>
+      <ul>
+        <li>
+          A commentary passage: <code>{'{ sv, ev?, suffix?, unit?, anchor? }'}</code>.{' '}
+          <code>unit</code> names a section or pericope by its <code>id</code>; without it the
+          target is the note on that passage.
+        </li>
+        <li>
+          A commentary volume’s front matter: <code>{'{ book, section, anchor? }'}</code>, where{' '}
+          <code>book</code> is the Bible book number.
+        </li>
+        <li>
+          A book’s section: <code>{'{ kind: "book", module, section, anchor? }'}</code>.
+        </li>
+      </ul>
+      <p>
+        <code>kind</code> (<code>commentary</code> or <code>book</code>) and <code>module</code>{' '}
+        name another module; left out, the target is in the module the link is in. A translation
+        holds no place a link can name, so a footnote’s link always gives both.{' '}
+        <code>anchor</code> names a block’s <code>id</code>. Where the module is not installed, the
+        words are drawn plain.
+      </p>
+      <pre>
+        <code>{`{
+  "type": "link",
+  "start": 4,
+  "end": 16,
+  "text": "the prologue",
+  "data": {
+    "target": { "kind": "commentary", "module": "MYCOMM", "sv": 43001001, "unit": "prologue" }
+  }
+}`}</code>
+      </pre>
+
       <h2>The schemas</h2>
       <p>
         Each module type has a JSON Schema, all sharing common definitions for annotations,
-        references and metadata; the notes, writing and book schemas also share one for media.
-        Every one is downloadable here, along with a worked sample module that validates against
-        it.
+        references and metadata; the notes, writing, book and commentary schemas also describe
+        media the same way. Every one is downloadable here, along with a worked sample module that
+        validates against it. The examples beside them show a 2.3 commentary, a 3.0 lexicon and a
+        translation with each heading kind, poetry lines, cross-references and a styled footnote.
       </p>
 
       <DownloadList files={schemaFiles} />
@@ -221,8 +284,9 @@ export default function Page() {
               <code>translation_schema.json</code>
             </td>
             <td>
-              Metadata, then books → chapters → verses. Chapters carry section headings; verses
-              carry content, footnotes, and paragraph and poetry markers.
+              Metadata, then books → chapters → verses. Chapters carry headings of several kinds;
+              verses carry content, footnotes, cross-references, and paragraph and poetry markers,
+              with the lines inside a verse.
             </td>
           </tr>
           <tr>
@@ -230,9 +294,10 @@ export default function Page() {
               <code>lexicon_schema.json</code>
             </td>
             <td>
-              Entries keyed by identifier, with lemma, transliteration, pronunciation, definition,
-              numbered senses, usage and references. A Greek entry may also list the Hebrew words
-              the Septuagint renders with it.
+              Entries keyed by identifier, with lemma, transliteration, pronunciation, and senses
+              carrying definition, gloss, usage and references. Version 3.0, below, nests senses
+              as the source prints them. A Greek entry may also list the Hebrew words the
+              Septuagint renders with it.
             </td>
           </tr>
           <tr>
@@ -250,7 +315,8 @@ export default function Page() {
             </td>
             <td>
               One file per book: chapters → sections → pericopae → verse commentary, with footnotes
-              and an abbreviations list. Version 2.2 adds an optional source-ordered form, below.
+              and an abbreviations list. Version 2.3, below, adds bodies as blocks, media,
+              front-matter sections and links.
             </td>
           </tr>
           <tr>
@@ -268,8 +334,11 @@ export default function Page() {
             </td>
             <td>
               A long-form publication: metadata, then sections — front matter, parts, chapters,
-              appendices — nesting to any depth, each holding content blocks. Footnotes and media
-              are defined once for the whole book, and the metadata may name the book’s genre.
+              appendices — nesting to any depth, each holding content blocks. A{' '}
+              <code>figure</code> block holds a map, chart or diagram with its title, subtitle,
+              caption, children, notes and legend. A table cell may span rows and columns, and rows
+              and cells may carry labels that a legend names. Footnotes and media are defined once
+              for the whole book, and the metadata may name the book’s genre.
             </td>
           </tr>
           <tr>
@@ -317,29 +386,115 @@ export default function Page() {
         </tbody>
       </Table>
 
-      <h3>Commentary schema 2.2</h3>
+      <h3>Commentary schema 2.3</h3>
       <p>
-        Version 2.2 supports commentaries converted from print. A pericope can use{' '}
-        <code>content</code> instead of <code>verses</code>: an ordered array of typed blocks, such
-        as headings, translations, commentary and paragraphs. Each records its source location.
-        Preserve source order; the app does not regroup blocks by role or verse.
+        The current version is 2.3 (<code>{'"schemaVersion": "2.3"'}</code>). It keeps the
+        chapters → sections → pericopae → verses structure and adds:
+      </p>
+      <ul>
+        <li>
+          <code>blocks</code>: a body given as the book schema’s blocks (paragraphs, lists,
+          tables, figures, images, audio and headings) on a verse note, a section or a pericope.
+          A unit gives <code>blocks</code> or its plain body, not both.
+        </li>
+        <li>
+          <code>media</code>: a top-level list of the pictures and sounds the blocks name, as in a
+          book. Each <code>id</code> and <code>filename</code> is one plain name of ASCII
+          letters, digits, <code>.</code>, <code>_</code> and <code>-</code>, in no folder.
+        </li>
+        <li>
+          <code>frontMatter.sections</code>:{' '}
+          <code>{'[{ id, title, blocks, sections }]'}</code>, nesting to any depth, each{' '}
+          <code>id</code> once in the volume.
+        </li>
+        <li>
+          <code>id</code> on a section or pericope, by which a link’s <code>unit</code> names it,
+          and <code>title</code> on a verse note, for a printed range that is not one run of
+          verses.
+        </li>
+        <li>
+          Links: a <code>link</code> or <code>scripture</code> annotation may carry a{' '}
+          <code>data.target</code>, as described above.
+        </li>
+      </ul>
+      <p>
+        A 2.3 volume is validated whole against <code>commentary_schema.json</code> and refused if
+        any part fails. <code>lamp-module inspect</code> names each failing place by its JSON
+        pointer. Outside a source-ordered volume, each section and pericope gives its own{' '}
+        <code>sv</code>. Version 2.3 refuses what earlier versions allowed:
+      </p>
+      <ul>
+        <li>
+          <code>footnoteIds</code>. Define each note once, in the top-level{' '}
+          <code>footnotes</code>, and cite it from the text that shows it, by a{' '}
+          <code>footnote_refs</code> marker or a footnote span’s <code>data.footnoteId</code>. A
+          note nothing cites is refused.
+        </li>
+        <li>
+          <code>index</code> entries, a split heading’s <code>remainder</code> and{' '}
+          <code>textEnd</code>, and a top-level <code>sourceVolumes</code>.
+        </li>
+        <li>
+          The 2.2 front-matter fields: <code>text</code>, <code>content</code>,{' '}
+          <code>dedication</code>, the prefaces, <code>introduction</code> and{' '}
+          <code>bibliography</code>.
+        </li>
+      </ul>
+      <p>
+        A <code>schemaVersion</code> Lamp does not know is an error, not read as the nearest one.
+        Versions 2.2 and earlier are read as before: footnotes on the pericope or the verse, or
+        2.2’s top-level footnotes listed by <code>footnoteIds</code>, and front matter as its
+        named fields. The sample commentary is 2.2; <code>commentary_rich_example.json</code>{' '}
+        shows each 2.3 form.
       </p>
       <p>
-        Footnotes can likewise be defined once for the whole book, in a top-level{' '}
-        <code>footnotes</code> array. A pericope lists the ones it uses in{' '}
-        <code>footnoteIds</code>, and a block’s text marks where each one falls with{' '}
-        <code>footnote_refs</code>.
-      </p>
-      <p>
-        Both are optional. The earlier structure — chapters → sections → pericopae → verses, with
-        footnotes on the pericope or the verse — is still accepted, and it is the one the sample
-        commentary uses.
+        A commentary converted from print can be source-ordered: a pericope gives{' '}
+        <code>content</code> instead of <code>verses</code>, an ordered array of typed entries,
+        such as headings, translations, commentary and paragraphs, each recording its source
+        location. A 2.3 volume says so with <code>{'"extraction": { "sourceTracked": true }'}</code>.
+        Preserve source order; the app does not regroup entries by role or verse.
       </p>
       <p>
         Volumes display <code>meta.title</code>, falling back to <code>meta.name</code>; one is
-        required. <code>meta.description</code> stores the volume description.{' '}
-        <code>sourceVolumes</code> is used to validate published-volume details at build time
-        and is not stored in the compiled module.
+        required. <code>meta.description</code> stores the volume description, except in a
+        series, which refuses it on a 2.3 volume. In 2.2, <code>sourceVolumes</code> is checked
+        at build time and not stored in the compiled module.
+      </p>
+
+      <h3>Lexicon schema 3.0</h3>
+      <p>
+        Version 3.0 (<code>{'"schemaVersion": "3.0"'}</code>) carries a lexicon’s senses as its
+        source prints them: numbered points, lettered points under them, and so on.
+      </p>
+      <ul>
+        <li>
+          A sense may hold <code>senses</code>, those printed under it in print order, up to eight
+          levels deep, and a <code>label</code>, the mark printed for it (<code>1.</code>,{' '}
+          <code>a.</code>, <code>Qal</code>), not repeated in its text. A summary or popover reads
+          the top-level senses, so the first carries the head gloss and part of speech.
+        </li>
+        <li>
+          Every object is closed: a field the schema does not name is refused. A sense’s{' '}
+          <code>id</code> is a required string, unique in its entry across the whole tree.
+        </li>
+        <li>
+          <code>meta.keyType</code> and <code>meta.language</code> are required, and a key is
+          printable ASCII without spaces.
+        </li>
+        <li>
+          An annotation’s <code>text</code> is required and must equal the words its offsets
+          cover. <code>emphasis</code> is bold or italic; underline is not accepted.
+        </li>
+        <li>
+          Refused: a key that reads as a Strong’s number in a dictionary whose{' '}
+          <code>keyType</code> is <code>headword</code>, since a Strong’s lookup never opens it,
+          and two keys that differ only in case.
+        </li>
+      </ul>
+      <p>
+        Any later version, 3.1 included, is refused. Versions 2.1 and earlier are read as before:
+        the two key faults are warnings there, and nested senses and labels are read but not
+        checked. <code>lexicon_example.json</code> shows each 3.0 form.
       </p>
 
       <h3>A book’s genre</h3>
@@ -387,13 +542,16 @@ export default function Page() {
       "chapters": [
         {
           "chapter": 1,
-          "headings": [{ "text": "The Creation", "beforeVerse": 1, "level": 1 }],
+          "headings": [{ "text": "The Creation", "beforeVerse": 1, "level": 1, "kind": "section" }],
           "verses": [
             {
               "v": 1,
               "ref": 1001001,
               "content": { "text": "At first, God made the sky and the land.", "annotations": [] },
-              "paragraph": true
+              "paragraph": true,
+              "crossReferences": [
+                { "label": "a", "offset": 40, "refs": [{ "sv": 43001001, "ev": 43001003 }], "text": "John 1:1-3" }
+              ]
             }
           ]
         }
@@ -402,6 +560,61 @@ export default function Page() {
   ]
 }`}</code>
       </pre>
+
+      <h3>Headings, lines, cross-references and footnotes</h3>
+      <Table>
+        <thead>
+          <tr>
+            <th>Field</th>
+            <th>Holds</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <code>headings[].kind</code>
+            </td>
+            <td>
+              <code>section</code> (the default), <code>division</code>,{' '}
+              <code>superscription</code> (a psalm’s title given as a heading),{' '}
+              <code>acrostic</code>, <code>speaker</code> or <code>note</code>. A kind a reader
+              does not know is drawn as a section.
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <code>poetry.lines</code>
+            </td>
+            <td>
+              <code>{'[{ offset, indent, stanzaBreak? }]'}</code>: where each line inside the verse
+              begins, offsets strictly ascending. <code>indent: 0</code> is a line set flush after
+              a poetry line. Give it only where it says more than <code>poetry.indent</code>: more
+              than one line, or a first line that starts after the verse’s first words.
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <code>crossReferences</code>
+            </td>
+            <td>
+              <code>{'[{ label?, offset, refs: [{ sv, ev? }], text? }]'}</code>: the marker’s
+              offset, the passages in the translation’s own numbering, and the entry as printed.{' '}
+              <code>refs</code> may be empty where only the printed text is kept.
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <code>footnotes[].content</code>
+            </td>
+            <td>
+              A string, or annotated text with <code>italic</code>, <code>bold</code>,{' '}
+              <code>smallcaps</code>, <code>scripture</code> (<code>{'{ sv, ev? }'}</code>) and{' '}
+              <code>link</code> (<code>{'{ target }'}</code>) spans, offsets counted into the
+              note’s own text.
+            </td>
+          </tr>
+        </tbody>
+      </Table>
 
       <h3>Verses numbered differently</h3>
       <p>
@@ -492,10 +705,13 @@ export default function Page() {
 
       <h2>Media</h2>
       <p>
-        Notes, writing and books list media once in the top-level <code>media</code> array and
-        reference items by ID. Markdown exports store files in a neighbouring <code>media/</code>{' '}
-        folder with UUID-prefixed names. Shared writing packages include media in the ZIP.
-        Compiled <code>.lamp</code> databases contain references only, not media files.
+        Notes, writing, books and 2.3 commentaries list media once in the top-level{' '}
+        <code>media</code> array and reference items by ID. Markdown exports store files in a
+        neighbouring <code>media/</code> folder with UUID-prefixed names. Shared writing packages
+        include media in the ZIP. A compiled <code>.lamp</code> holds the references, and the files
+        sync separately. A book or commentary <code>.lamp</code> being shared may also carry its
+        files, in a <code>module_media</code> table: see{' '}
+        <Link href="/docs/modules/building">Building a .lamp file</Link>.
       </p>
       <p>
         Image formats: JPEG, PNG, GIF, WebP and HEIC. Audio formats: M4A (recommended), MP3, WAV,

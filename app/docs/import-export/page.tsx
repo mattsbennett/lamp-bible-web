@@ -385,8 +385,12 @@ Life brings unexpected storms...`}</code>
         </li>
         <li>
           A file that cannot be imported is listed with the reason: a repeated or invalid id, no
-          text, a missing picture or recording, or text that is not UTF-8. Raw HTML, unknown
-          frontmatter fields and footnotes with no text are imported with a warning.
+          text, a missing picture or recording, or text that is not UTF-8. Other raw HTML, unknown
+          frontmatter fields and footnotes with no text are imported with a warning. The style
+          tags <code>&lt;u&gt;</code>, <code>&lt;s&gt;</code>, <code>&lt;del&gt;</code>,{' '}
+          <code>&lt;strike&gt;</code>, <code>&lt;b&gt;</code>, <code>&lt;strong&gt;</code>,{' '}
+          <code>&lt;i&gt;</code> and <code>&lt;em&gt;</code> are read as underline,
+          strikethrough, bold and italic, which is how Lamp writes underline itself.
         </li>
       </ul>
       <p>

@@ -71,13 +71,18 @@ export default function Page() {
         <li>
           Modules you imported yourself — translations, dictionaries, commentaries, books, plans and
           quizzes, including Bibles you <Link href="/docs/modules/import-bible">imported</Link> — and
-          reading plans you <Link href="/docs/reading-plans#making-a-plan">made</Link>.
+          reading plans you <Link href="/docs/reading-plans#making-a-plan">made</Link>. The
+          pictures a book or commentary shows sync with it, and a device fetches them when it
+          installs the module.
         </li>
         <li>Slide decks made on a Mac, which iPhone and iPad receive to view.</li>
         <li>
-          Each writing’s agent workspace on the Mac — companion files, context, skills, revisions
-          and the agent conversation. Its documents, such as an outline or notes, also reach iPhone
-          and iPad, where you can read and edit them.
+          The documents in each writing’s agent workspace, such as an outline or notes, which reach
+          iPhone and iPad, where you can read and edit them. Its sources, agent chats, revision
+          history and your own skills sync between Macs when{' '}
+          <strong>Sync writing workspaces from this Mac</strong> is on. It is off for a new library,
+          and on for a Mac that synced them before. Folders a tool builds among the sources, such as{' '}
+          <code>node_modules</code>, <code>.venv</code> or <code>.git</code>, never sync.
         </li>
         <li>
           Review marks on an assistant’s changes to your writing, and which ones you have cleared.
@@ -90,9 +95,17 @@ export default function Page() {
         <li>Your WebDAV password and the choice of sync method.</li>
         <li>
           Search and navigation history, where you are in each book, the active highlight set and
-          style, the read-aloud voice and how Greek words are said, the reader’s and the tool panel’s
-          typeface and line spacing, the tool panel’s position, and what a word analysis’s card
-          shows.
+          style, the read-aloud voice and how Greek words are said, the tool panel’s position, what a
+          word analysis’s card shows, and <strong>Cross-Reference Markers</strong>. The reader’s and
+          the tool panel’s typeface and line spacing stay on each iPhone and iPad, and sync between
+          Macs.
+        </li>
+        <li>
+          On iPhone and iPad, <strong>Download Large Presentation Files</strong>, and each deck’s{' '}
+          <strong>Download Videos</strong>.
+        </li>
+        <li>
+          On the Mac, <strong>Put sources back on the server</strong>.
         </li>
       </ul>
 
@@ -127,6 +140,7 @@ export default function Page() {
 ├── Translations/            modules you imported, by type
 ├── Dictionaries/
 ├── Commentaries/
+├── CommentaryMedia/         pictures in the commentaries you imported
 ├── Books/
 ├── BookMedia/               images in the books you imported
 ├── Plans/
@@ -247,11 +261,18 @@ export default function Page() {
           <strong>A library only your iPhone or iPad kept</strong> — the app asks{' '}
           <em>Move to the new sync?</em> Choose <strong>Move</strong> once your other devices are
           up to date. Until you do, nothing syncs: the app asks again the next time it opens, and
-          Settings → Sync explains why, with a <strong>Move Library</strong> button.
+          Settings → Sync explains why, with a <strong>Move Library</strong> button. A Mac
+          connected to it offers <strong>Join Library</strong> in Settings → Sync instead, which
+          merges the Mac’s library into it and publishes everything the Mac has. Check the sync
+          address before joining: there is no undo.
         </li>
         <li>
           <strong>A library a Mac kept</strong> — on the Mac, open Settings → Sync and choose{' '}
-          <strong>Move Library</strong>. Your iPhone and iPad sync once it has moved.
+          <strong>Move Library</strong>. Your iPhone and iPad sync once it has moved. The move
+          publishes this Mac’s library and keeps the old one: on WebDAV as{' '}
+          <code>lamp-bible-before-move-&lt;digest&gt;.lampsync</code> beside the new one, and in a
+          folder where it was. Nothing is deleted, but anything only the old library held — from
+          another Mac, say — is not brought across.
         </li>
         <li>
           <strong>A new, empty location</strong> is set up automatically.
@@ -277,10 +298,26 @@ export default function Page() {
           details and turns sync off. Neither action deletes files on the Mac or server.
         </p>
         <p>
-          The Mac also syncs slide decks and their pictures, and each writing’s agent workspace —
-          companion files, context, skills, revisions and agent conversations. Its documents and
-          review marks reach iPhone and iPad too. Reader tabs, history and Reader Chat conversations
+          The Mac also syncs slide decks and their pictures, and each writing’s workspace documents
+          and review marks, which reach iPhone and iPad too. With{' '}
+          <strong>Sync writing workspaces from this Mac</strong> on, it syncs the rest of the
+          workspace between Macs: sources, agent chats, revision history and your own skills.
+          Provider sign-ins and the configuration Lamp generates for an agent stay on each Mac. Reader tabs, history and Reader Chat conversations
           stay on each Mac.
+        </p>
+        <p>
+          A writing’s sources are the files in its Assistant’s <strong>Context</strong> list. On a
+          WebDAV server, with workspaces syncing, <strong>Offload</strong> beside a source frees its
+          space on this Mac after the next sync and leaves the server’s copy. The row reads{' '}
+          <strong>Going after next sync</strong>, with <strong>Keep Here</strong> to change your
+          mind, then <strong>On the server</strong>, with <strong>Download</strong> to fetch it
+          back. <strong>Put sources back on the server</strong>, in Settings → Sync, does the same
+          for every source of a writing left alone for a time you choose: <strong>Never</strong>,
+          the default, or after one, three or six months or one year. It is set on each Mac, and
+          leaves a writing open in a window alone. While any sources are only on the server, Settings
+          → Sync counts them, with <strong>Download All</strong>, and Lamp does not switch to another
+          server until they are downloaded. <strong>Remove</strong> deletes a source from every
+          device and the server; one only on the server must be downloaded first.
         </p>
       </Platform>
 

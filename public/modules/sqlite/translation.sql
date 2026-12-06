@@ -45,7 +45,8 @@ CREATE TABLE verses (
     footnotes_json TEXT,
     footnote_refs_json TEXT,
     paragraph INTEGER DEFAULT 0,
-    poetry_json TEXT
+    poetry_json TEXT,
+    cross_references_json TEXT
 );
 CREATE INDEX idx_verses_ref ON verses(ref);
 CREATE INDEX idx_verses_book_chapter ON verses(book, chapter);
@@ -56,7 +57,8 @@ CREATE TABLE headings (
     chapter INTEGER NOT NULL,
     before_verse INTEGER NOT NULL,
     level INTEGER NOT NULL DEFAULT 1,
-    text TEXT NOT NULL
+    text TEXT NOT NULL,
+    kind TEXT
 );
 CREATE INDEX idx_headings_chapter ON headings(book, chapter);
 

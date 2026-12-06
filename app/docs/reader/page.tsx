@@ -21,11 +21,23 @@ export default function Page() {
       <p>
         The reader preserves the formatting supplied by each translation module.
         Depending on the translation, a chapter can include section headings, paragraph breaks,
-        poetry and stanza layout, superscriptions, italic supplied words, the divine name set
+        poetry and stanza layout (each line on its own line, a wrapped line hanging a step in),
+        superscriptions, italic supplied words, the divine name set
         apart, red-letter marking for the words of Christ, and per-word Strong’s numbers with
         morphology codes. In a Strong’s-tagged translation each tagged word leads to its lexicon
         entry; which lexicon comes first depends on your order — see{' '}
         <Link href="/docs/lexicons">Lexicons</Link>.
+      </p>
+      <p>
+        Where a translation gives its headings’ kinds, each kind is set its own way: a division
+        larger, centred and in small capitals, a psalm’s title in italic, an acrostic letter or a
+        speaker in small capitals, and an editors’ note small. Other headings are set as section
+        headings.
+      </p>
+      <p>
+        A translation’s footnotes and cross-references are marked among its words: a footnote by a
+        small number in the link colour, a cross-reference by its printed label, or a dagger (†),
+        in italic. Click or tap a marker to read its note.
       </p>
 
       <h2>Translations</h2>
@@ -45,6 +57,11 @@ export default function Page() {
         and <em>Genèse</em> in Segond. You can enter references using these names or English names,
         with or without accents. Notes, cross-references, commentary and analysis use English names.
       </p>
+      <p>
+        Beside a translation numbered differently from English Bibles, commentary shows the English
+        chapters the reader’s chapter covers: beside the Septuagint’s Psalm 50, the commentary on
+        Psalm 51.
+      </p>
 
       <h2>Cross-references</h2>
       <p>
@@ -52,7 +69,8 @@ export default function Page() {
         Knowledge, Enhanced, and the OpenBible.info cross-reference set. Choose either as the
         commentary beside the text to see the references for each verse of the chapter, each one a
         link you can preview or follow. References inside lexicon entries and your own notes are
-        links too.
+        links too. A translation that prints its own cross-references marks them in the text, as
+        above.
       </p>
 
       <Platform only="ios">
@@ -78,6 +96,14 @@ export default function Page() {
           Look Up and Share. Highlight opens a panel beside the words; tap a highlight to open it
           again and change or remove it. Highlights are character-precise rather than whole-verse,
           and they are stored per translation — see <Link href="/docs/highlights">Highlights</Link>.
+        </p>
+        <p>
+          Tap a footnote or cross-reference marker for a sheet titled with the verse. Under{' '}
+          <strong>FOOTNOTE</strong>, the note keeps its styles, its passages preview in the note’s
+          own translation, and its links to a commentary or book open them; a link to a module you
+          haven’t installed stays plain words. Under <strong>CROSS-REFERENCES</strong>, each passage
+          is a row that opens its preview; an entry with none says “No passages are given.” Markers
+          are left out of highlights, selections, Copy and Search.
         </p>
 
         <h3>The tool panel</h3>
@@ -109,8 +135,13 @@ export default function Page() {
               <td>Commentary</td>
               <td>
                 Exposition for the current chapter from a chosen commentary series, including the
-                two bundled cross-reference sets. <strong>Default Commentary</strong>{' '}in Settings
-                → Translations &amp; Lexicons sets the series opened when none is open on this device.
+                two bundled cross-reference sets. A note without a title is labelled by its verses,
+                such as v. 3 or vv. 3–5. Where the volume has front matter, a line at the top of
+                the first note — such as “Introduction to Genesis”, or <strong>Front Matter</strong>{' '}
+                where there are several sections — opens it in a sheet, one section at a time, with{' '}
+                <strong>Previous</strong> and <strong>Next</strong>. <strong>Default Commentary</strong>{' '}
+                in Settings → Translations &amp; Lexicons sets the series opened when none is open on
+                this device.
               </td>
             </tr>
             <tr>
@@ -133,8 +164,22 @@ export default function Page() {
 
         <p>
           Notes and commentary scroll with the passage. Choose <strong>Unlink Scroll</strong> to
-          read them independently. Scripture references in commentary open a preview with controls
-          to browse nearby verses or open the passage.
+          read them independently. Scripture references in commentary open a preview that steps
+          through every passage the chapter’s commentary cites, with a button to open the passage.
+          Commentary notes can hold tables, figures, pictures and recordings; a commentary’s
+          pictures are downloaded when it is installed and when it syncs.
+        </p>
+        <p>
+          A link to a commentary note opens it in a sheet over the panel, where a link inside opens
+          another page and <strong>Back</strong> returns. <strong>Open in Reader</strong>, the
+          arrow, moves the reader to the note’s passage and lands the panel on the note. If the
+          note is filed under a chapter the reader isn’t showing, the panel shows the note’s own
+          page, with a bar at the top naming it; tap the bar to return to the reader’s chapters. A
+          link to a place in a book opens the book, or says <strong>Book Not Installed</strong> or{' '}
+          <strong>Section Not Found</strong>; a link to front matter that isn’t there says{' '}
+          <strong>Section Not Found</strong> or <strong>Commentary Not Installed</strong>.
+          Commentary links in your writing, and <code>lampbible://</code> links from other apps,
+          open the note the same way.
         </p>
 
         <Callout title="When a series has no volume for a book">
@@ -177,8 +222,8 @@ export default function Page() {
             <strong>Tap the title</strong> — the translation and chapter at the top of the reader —
             to choose a book and chapter. The books are grouped by testament and by kind — Law,
             History and so on — and a book’s chapters are a grid of numbers, with a{' '}
-            <strong>Contents</strong> list of each chapter’s first heading where the translation
-            has headings. Touch and hold a chapter to choose one of its verses. The translation
+            <strong>Contents</strong> list of each chapter’s first section heading where the
+            translation has headings. Touch and hold a chapter to choose one of its verses. The translation
             menu at the top switches translation.
           </li>
           <li>
@@ -245,7 +290,9 @@ export default function Page() {
           default), set from the panel’s menu, or under <strong>Tool Panel</strong> in View Options
           when it is beside the passage. Every sheet a reference or word opens — verse previews,
           dictionary entries, commentary footnotes — follows the panel’s settings. Your writing’s
-          size is set separately. Light and dark rendering follows the system appearance.
+          size is set separately. In View Options, <strong>Cross-Reference Markers</strong>, on by
+          default and set for this device only, shows or hides cross-reference markers; footnote
+          markers always show. Light and dark rendering follows the system appearance.
         </p>
       </Platform>
 
@@ -325,8 +372,15 @@ export default function Page() {
               <td>Notes from an installed notes module</td>
             </tr>
             <tr>
-              <td>A blue letter in the text</td>
-              <td>A translator’s note, which opens in place beneath the verse</td>
+              <td>A small number in the text</td>
+              <td>A translator’s footnote, which opens in place beneath the verse</td>
+            </tr>
+            <tr>
+              <td>An italic letter or † in the text</td>
+              <td>
+                Cross-references, which open beneath the verse. Hide them with{' '}
+                <strong>Cross-Reference Markers</strong> in the Appearance menu
+              </td>
             </tr>
           </tbody>
         </Table>
@@ -359,8 +413,9 @@ export default function Page() {
             <tr>
               <td>Commentary</td>
               <td>
-                The chapter’s commentary, grouped by passage, from the commentary you choose —
-                including the cross-reference sets
+                The chapter’s commentary from the commentary you choose, including the
+                cross-reference sets: its notes in printed order under their outline paths, a note
+                without a title labelled by its verses, such as v. 3 or vv. 3–5
               </td>
             </tr>
             <tr>
@@ -393,7 +448,18 @@ export default function Page() {
           Commentary and notes follow the reader’s position; scrolling commentary also moves the
           reader. Disable <strong>Link Study Tool Scrolling</strong> to scroll independently.
           Hover over a shortened commentary outline path to see it in full. Scripture references
-          open a preview with buttons for the current tab or a new tab.
+          open a preview with buttons for the current tab or a new tab. Commentary notes can hold
+          tables, figures, pictures and recordings, and a note’s footnote markers open in a popover. A
+          commentary’s pictures are downloaded when it is installed and when it syncs.
+        </p>
+        <p>
+          Where the volume has front matter, a line above the commentary opens it in the column. A
+          bar above it offers <strong>Back to</strong> the reader’s chapter, such as{' '}
+          <strong>Back to John 3</strong>, the front matter’s contents, and the previous and next
+          sections. A link in a commentary opens its note or section in the column too: a note in
+          the reader’s chapter is scrolled to, and any other is shown on its own page, with the
+          same way back and <strong>Open in Reader</strong>. A section that isn’t there shows{' '}
+          <strong>Section Not Found</strong>.
         </p>
 
         <h3>Read aloud</h3>

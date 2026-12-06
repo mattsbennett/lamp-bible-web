@@ -59,8 +59,10 @@ export default function Page() {
       <h2>JSON Schemas</h2>
       <p>
         The schemas every module source document validates against. They share common definitions
-        for annotations, verse references, metadata and media. Two commentary examples are included
-        alongside them — a full one and a minimal one.
+        for annotations, verse references, metadata and media. Examples are included alongside
+        them: three commentaries (a full 2.2 one, a minimal one and a 2.3 one with blocks, media,
+        front matter and links), a 3.0 lexicon with nested senses, and a made-up translation with
+        each heading kind, poetry lines, cross-references and a styled footnote.
       </p>
       <DownloadList files={schemaFiles} />
 

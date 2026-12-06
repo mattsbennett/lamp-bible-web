@@ -112,6 +112,12 @@ export default function Page() {
           put it.
         </p>
         <p>
+          Each row also gives the tool’s version, such as “Version 0.170.0 · 0.172.0 available”, with{' '}
+          <strong>Update…</strong>, which runs the tool’s own update command in a terminal sheet;
+          Lamp installs nothing itself. Where Lamp cannot tell whether a newer version is out, the
+          row offers <strong>Check for Update…</strong>.
+        </p>
+        <p>
           For Claude Code, Codex and OpenCode, the list and an empty chat also show how much of your
           plan’s usage limits you have used. The tool asks its provider when Settings or an empty chat
           opens and the last answer is more than five minutes old; <strong>Refresh</strong> asks again.
@@ -195,7 +201,8 @@ export default function Page() {
         </ul>
         <p>
           Both skills instruct agents to assess claims against scripture. They look passages up rather than quoting from memory,
-          report a commentary’s view as that commentary’s, and distinguish the contents of your library from evidence for an interpretation. They use a module you name, otherwise the bundled TAHOT, TAGNT, BDB and TBESG, and mention once any other module you have that bears on the question. Reader Chat and writing agents have both;{' '}
+          report a commentary’s view as that commentary’s, and distinguish the contents of your library from evidence for an interpretation. They use a module you name, otherwise the bundled TAHOT, TAGNT, BDB and TBESG, and mention once any other module you have that bears on the question. Writing agents and Reader Chat have both
+          unless you change it in Settings → AI &amp; Agents → Skills;{' '}
           <a href="#other-apps">other apps</a> get them as prompts.
         </p>
 
@@ -208,7 +215,9 @@ export default function Page() {
         </p>
         <p>
           Each message includes your current chapter, translation, selected verse and selected words
-          with their verse references. Enabling <strong>Include personal writing, notes, and highlights</strong>{' '}
+          with their verse references. Selected words show in a chip over the message field, with
+          their place; its × button, <strong>Send Without the Selection</strong>, leaves them out of
+          the next message. Enabling <strong>Include personal writing, notes, and highlights</strong>{' '}
           also sends your notes and highlights for that chapter. When disabled, the chat is told that
           this content is not shared. The card under the row at the top of the chat lists what the
           next message will include.
@@ -224,11 +233,15 @@ export default function Page() {
           close the chat, switch to Study Tools or leave the reader, and a{' '}
           <a href="#notifications">notification</a> can tell you when one finishes. Messages sent during a reply
           are queued. You can edit, prioritise or remove queued messages, and the queue survives
-          quitting the app.
+          quitting the app. <strong>Stop and Send</strong> on a queued message stops the reply and
+          sends that message first; OpenCode chats do not offer it, so their messages wait for the
+          reply to end.
         </p>
         <p>
           If a reply fails or you stop it, queued messages wait until you choose{' '}
-          <strong>Send Them</strong>. A reply stops when you reach a usage limit, or after ten minutes
+          <strong>Send Them</strong>. Stopping an OpenCode reply interrupts OpenCode first, as
+          Control-C would; Lamp cannot confirm that it stopped, so the chat may add “OpenCode may
+          still be finishing the step it was on.” A reply stops when you reach a usage limit, or after ten minutes
           with no word from the provider, and the chat warns you as you near a limit. A chat billed to
           an API key rather than your subscription says so. Quitting Lamp stops replies in progress.
         </p>
@@ -258,20 +271,45 @@ export default function Page() {
           Choose <strong>Assistant</strong> in the writing editor’s toolbar to open the document’s
           workspace. A row at the top names the provider, model and writing and whether it is
           connected; click it to show the setup: provider, model, effort, Chat or Terminal, the
-          draft, context and skills. It opens by itself when the provider needs connecting. The
-          editor and agent share the draft. Changes are saved in <strong>Revisions</strong>,
+          draft, context and skills. It opens by itself when the provider needs connecting. At the
+          row’s end are <strong>New Chat</strong> and, for Claude Code, Codex and Antigravity, the
+          shield button for <a href="#full-access">full access</a>. The editor and agent share the
+          draft. Changes are saved in <strong>Revisions</strong>,
           where you can undo them or restore an earlier version. If you and the agent edit a file
           at the same time, you choose which version to keep. The agent receives the active filename
-          and selected text, so you can select a paragraph and ask about it.
+          and selected text, so you can select a paragraph and ask about it; the selection shows in a
+          chip over the message field, as in Reader Chat.
         </p>
         <ul>
           <li>
             <strong>Chat</strong> is where you talk to the agent; an empty chat suggests a few ways
-            to start. Edits appear in the draft and are saved in Revisions. Claude Code requests permissions in chat, with{' '}
-            <strong>Allow</strong>, <strong>Always Allow</strong> for that request type, and <strong>Deny</strong>.
-            Antigravity never asks: Lamp allows its own tools and edits inside the workspace, and
-            refuses commands, the web and anything outside the workspace.
-            New messages queue while the agent works; closing the pane does not stop it.
+            to start. Edits appear in the draft and are saved in Revisions. When the agent asks to
+            run a command, a card in the chat shows it with <strong>Allow</strong> (once) and{' '}
+            <strong>Deny</strong>. Claude Code’s card adds <strong>Always Allow</strong> for that
+            kind of request, saved in the writing on this Mac and listed under{' '}
+            <strong>Saved Permissions</strong> in the chat’s header, where each can be removed.
+            Codex asks when a command needs to run outside its sandbox, and Antigravity asks for
+            every command; both cards add <strong>Allow for This Chat</strong>, which runs that exact
+            command in that folder again without asking until you start a new chat. Lamp does not
+            sandbox Antigravity, and its card says so.
+            New messages queue while the agent works, each with <strong>Stop and Send</strong>{' '}
+            as in Reader Chat; closing the pane does not stop it. In a Codex chat the button reads{' '}
+            <strong>Steer</strong> once Codex has started the turn, and puts your words into the
+            running turn, which carries on with them.
+            <p>
+              In a reply, a link to one of the writing’s documents opens its tab, at the place it
+              links to, and is labelled with the tab’s name, such as <strong>Main Prose</strong>; a
+              label that only cites a line shows as ¶. A link to a picture, video, audio file or PDF
+              opens a copy of it; any other file is shown in Finder.
+            </p>
+            <p>
+              An Antigravity chat has a <strong>Mode</strong> menu with Antigravity’s own modes.{' '}
+              <strong>default</strong> and <strong>plan</strong> put every edit and command to Lamp.
+              In a writing, <strong>accept-edits</strong> lets the assistant change the writing’s
+              files without asking, and <strong>auto</strong> also runs commands without asking;
+              each says so when chosen. After every turn Lamp still marks the changes for review
+              and puts its own instructions back.
+            </p>
             <p>
               Right-click a question and choose <strong>Undo This Turn…</strong> to restore the draft
               from before that turn and remove that turn and later messages. This also replaces your
@@ -281,24 +319,75 @@ export default function Page() {
           <li>
             <strong>Terminal</strong> runs the provider’s own tool directly, continuing the same
             session, for anything the chat does not offer. Antigravity runs in Chat only.
+            <p>
+              Before it opens, Lamp checks the settings files in the writing that the tool reads,
+              since an agent working there can write them. If they hold anything Lamp did not put
+              there, a sheet, “This writing’s settings hold things Lamp didn’t put there”, shows each
+              one, with <strong>Open Anyway</strong> and <strong>Don’t Open</strong>. If they are only
+              permissions saved for Claude, it asks “Keep the permissions saved for Claude?”, with{' '}
+              <strong>Keep and Open</strong> and <strong>Don’t Open</strong>. Lamp asks again if any
+              of them changes. If a chat in the writing is still replying,{' '}
+              <strong>Stop Chat and Open Terminal</strong> stops it first.
+            </p>
+            <p>
+              While Claude Code runs in the Terminal, the writing’s chats wait, saying “Claude is
+              running in this writing’s Terminal. Chats here wait until that session ends.”{' '}
+              <strong>End Terminal Session</strong> ends it, and its last turns come into the chat
+              before anything is sent.
+            </p>
           </li>
           <li>
             <strong>Context</strong> holds files you add for the agent to read — sources, a previous
             talk, notes — as read-only copies.
           </li>
           <li>
-            <strong>Workspace Skills</strong> are instructions the agent can follow. Three are built
-            in: <strong>build-lamp-deck</strong>, which turns the writing into a{' '}
+            <strong>Skills</strong> are instructions the agent can follow, ticked for each writing.
+            Lamp’s own are listed by title with <strong>View</strong>:{' '}
+            <strong>Build a slide deck</strong> (build-lamp-deck), which turns the writing into a{' '}
             <Link href="/docs/presenting">Slide Studio deck</Link> and can render an animation into a
-            slide’s video, and the two{' '}
-            <a href="#skills">study skills</a>, which can audit the draft. You can write your own,
-            and add one you wrote for another writing.
+            slide’s video, and the two <a href="#skills">study skills</a>, which can audit the draft.
+            For a deck, the agent can also bring in a video it made with another program, as a
+            silent loop or a clip with sound, saved as HEVC up to 4K; draw a slide design page into
+            the still Lamp shows; find where words in each of the theme’s colours can stand on a
+            slide’s picture with no cover behind them; and work on the deck file in the workspace
+            directly.
+            Your own follow with <strong>Edit</strong>. The section’s menu has{' '}
+            <strong>New Skill…</strong> and <strong>Manage Skills…</strong>. A skill opens in its own
+            window, with any reference files it carries.
           </li>
         </ul>
         <p>
-          The workspace — companion files, context, skills, revisions and the conversation — syncs
-          with your library, so it follows the writing to your other Macs, and its documents reach
-          iPhone and iPad.
+          In Settings → AI &amp; Agents, <strong>Skills</strong> sets where each of Lamp’s skills is
+          used: <strong>Writings and reader chats</strong>, <strong>Writings only</strong>, or{' '}
+          <strong>Off</strong>, which takes it away from every writing, reader chat and connected
+          app. <strong>Your Skills</strong> lists the skills you wrote, kept in your library and
+          synced to your other Macs, each with <strong>Use in</strong>, <strong>Edit…</strong> and{' '}
+          <strong>Remove…</strong>, which takes it out of every writing and reader chat that uses it.
+        </p>
+        <p>
+          The workspace’s documents and review marks sync with the writing and reach iPhone and iPad.
+          Its sources, chats, revision history and your skills sync between Macs when{' '}
+          <strong>Sync writing workspaces from this Mac</strong> is on in Settings → Sync. It is off
+          for a new library, and on for a Mac that synced them before; turning it on downloads every
+          source already on the server.
+        </p>
+
+        <h3 id="full-access">Full access</h3>
+        <p>
+          A Claude Code, Codex or Antigravity writing chat can work without asking. Click the shield
+          button, <strong>Full Access…</strong>; Lamp asks “Give ⟨provider⟩ full access in this
+          chat?”, and <strong>Turn On Full Access</strong> turns it on. The agent then runs commands
+          and changes files without asking, anywhere your Mac account can, not only in this writing:
+          your other writings, Lamp’s library, and the settings other chats start from. A strip over
+          the message field says so while it is on.
+        </p>
+        <p>
+          It applies from your next message and lasts until you choose{' '}
+          <strong>Turn Off Full Access</strong>, start a new chat, or quit Lamp. Turning it off stops
+          a reply sent with it, and while one runs the button reads{' '}
+          <strong>Turn Off Full Access and Stop</strong>. Each message sent this way is marked{' '}
+          <strong>Sent with full access on</strong>. Reader chats never have it, and messages sent
+          from a paired iPhone or iPad still ask.
         </p>
 
         <h3 id="review">Reviewing the assistant’s changes</h3>
@@ -321,7 +410,8 @@ export default function Page() {
           </li>
           <li>
             In the visual editor, ✓ beside a paragraph clears its marks, and ↺ shows the passage now
-            and as it was, with a button to restore it. In Markdown, right-click a marked passage.
+            and as it was, with a button to restore it. In either editor, right-click a marked passage
+            for <strong>Mark as Reviewed</strong> and <strong>Restore Original Wording…</strong>.
           </li>
           <li>
             Restoring asks first, and ⌘Z undoes it. The assistant is told what you put back, so it
@@ -337,8 +427,10 @@ export default function Page() {
           <p>
             A writing agent can always read its document, metadata, companion files and added context,
             and is told which of its changes you have not yet reviewed, regardless of the
-            personal-content setting. It can also use web search or shell commands when permitted by
-            its provider tool’s settings, except with Antigravity. Building decks requires Python 3;
+            personal-content setting. It can also use web search or shell commands when its provider
+            tool’s settings, your answer on its card or <a href="#full-access">full access</a>{' '}
+            allow them. A Claude Code chat starts from your
+            own Claude settings only, never from settings files inside the workspace. Building decks requires Python 3;
             macOS offers to install it on first use.
           </p>
         </Callout>
@@ -403,8 +495,8 @@ export default function Page() {
         <p>
           An app set up this way has the read-only tools a writing agent has: it can search your
           library, read passages, commentary, dictionaries, books, plans and quizzes, analyse a
-          Strong’s number, check, fill in and draw a deck, and lay out a reading plan without adding
-          it. An app that offers prompts also gets Lamp’s skills as prompts:{' '}
+          Strong’s number, check, fill in and draw a deck, find where words can stand on a slide’s
+          picture with no cover behind them, and lay out a reading plan without adding it. An app that offers prompts also gets Lamp’s skills as prompts:{' '}
           <strong>Build a Lamp deck</strong>, <strong>Audit writing against scripture alone</strong>{' '}
           and <strong>Read the Hebrew or Greek</strong>.
         </p>
@@ -497,6 +589,19 @@ export default function Page() {
         what the assistant changes arrives with your library’s next sync.
       </p>
       <p>
+        When a turn waits on your answer, the panel shows the request as a card: the command, in
+        monospace and numbered by line when it has several, the folder it runs in, the agent’s
+        reason under “⟨Provider⟩ says”, and “1 of 2” when more than one waits.{' '}
+        <strong>Allow Once</strong> can be tapped once you have scrolled to the end of the command;{' '}
+        <strong>Deny</strong> is always there. A request the phone cannot show whole, or one that
+        is not a command, can only be denied there, and says “This command can’t be shown in full
+        here, so it can only be allowed on your Mac.” or “This can only be allowed on your Mac.” In
+        a short panel the card is a line with <strong>Review</strong>, which opens it. Where an
+        answer may not have reached the Mac, <strong>Check Again</strong> asks whether the request
+        still waits, without sending the answer again. The first answer, on the Mac or any device,
+        is the one taken.
+      </p>
+      <p>
         When you come back to Lamp after the connection has dropped, the phone finds the same Mac
         again and reconnects to it alone, never to another that happens to show. If it cannot, the
         panel says so, with <strong>Try Again</strong> and <strong>Choose Another Mac</strong>.
@@ -525,6 +630,12 @@ export default function Page() {
           are signed in to the same account, so your other devices on that account may show it too.
         </li>
       </ul>
+      <p>
+        A turn that stops to wait for your answer is told the same way, as “⟨Provider⟩ is waiting
+        for your answer.”: on the Mac for a chat you are not watching, and on iPhone and iPad for a
+        turn that device asked for. It names no command, and it is removed once the request is
+        answered.
+      </p>
       <p>
         <strong>Show the start of the reply</strong> puts the reply’s opening words in the
         notification. Turn it off to keep them out of Notification Center. The Mac’s setting also

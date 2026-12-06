@@ -148,6 +148,9 @@ export default function Page() {
           compiles book JSON on the device. Other module types require <code>.lamp</code> files;
           see <Link href="/docs/modules/building">Building a .lamp file</Link> to compile JSON.
           You can also open modules from Files, Mail or a share sheet. A banner confirms the import.
+          A book or commentary can carry its pictures inside the <code>.lamp</code>; each is put in
+          place, never over a file already there, and the banner counts them — “314 media files
+          added.” — with a sentence for any that were already here or kept as they were.
         </p>
 
         <h3>Creating</h3>
@@ -191,12 +194,18 @@ export default function Page() {
           <strong>Export Module…</strong> and <strong>Remove Module…</strong>. With sync on, a module
           missing from the server is marked <strong>Not in Your Library</strong>, and{' '}
           <strong>Delete…</strong> is offered only when Lamp knows it is gone. Export formats include <code>.lamp</code> and, for books,
-          writing and notes, markdown. Bundled modules are labelled <strong>Built In</strong>.{' '}
+          writing and notes, markdown. A book or commentary exported as <code>.lamp</code> offers{' '}
+          <strong>Include media files</strong>, with how many and how large, such as “314 files,
+          57 MB”, to put its pictures and recordings inside the file; any it names that are not in
+          this library, or that an import would refuse, are listed and left out. Bundled modules
+          are labelled <strong>Built In</strong>.{' '}
           <strong>Import or Create Content</strong> (⇧⌘M) offers:
         </p>
         <ul>
           <li>
-            <strong>Install Module</strong> — one or more <code>.lamp</code> files.
+            <strong>Install Module</strong> — one or more <code>.lamp</code> files. Media files a
+            book or commentary carries are put in place, never over a file already there, and the
+            confirmation counts them: “314 media files added.”
           </li>
           <li>
             <strong>Import a Bible</strong> — a USFM, OSIS, Zefania or XML Bible, or a SWORD module,

@@ -97,7 +97,8 @@ CREATE TABLE verses (
     footnotes_json TEXT,
     footnote_refs_json TEXT,
     paragraph INTEGER DEFAULT 0,
-    poetry_json TEXT
+    poetry_json TEXT,
+    cross_references_json TEXT
 );
 CREATE INDEX idx_verses_ref ON verses(ref);
 CREATE INDEX idx_verses_book_chapter ON verses(book, chapter);
@@ -108,7 +109,8 @@ CREATE TABLE headings (
     chapter INTEGER NOT NULL,
     before_verse INTEGER NOT NULL,
     level INTEGER NOT NULL DEFAULT 1,
-    text TEXT NOT NULL
+    text TEXT NOT NULL,
+    kind TEXT
 );
 CREATE INDEX idx_headings_chapter ON headings(book, chapter);
 
@@ -176,7 +178,8 @@ CREATE TABLE commentary_books (
     year INTEGER,
     abbreviations_json TEXT,
     front_matter_json TEXT,
-    indices_json TEXT
+    indices_json TEXT,
+    media_json TEXT
 );
 CREATE INDEX idx_comm_books_module ON commentary_books(module_id);
 CREATE INDEX idx_comm_books_book ON commentary_books(book_number);
@@ -199,7 +202,9 @@ CREATE TABLE commentary_units (
     footnotes_json TEXT,
     search_text TEXT NOT NULL DEFAULT '',
     order_index INTEGER NOT NULL DEFAULT 0,
-    footnotes_text TEXT NOT NULL DEFAULT ''
+    footnotes_text TEXT NOT NULL DEFAULT '',
+    blocks_json TEXT,
+    declared_id TEXT
 );
 CREATE INDEX idx_comm_units_module ON commentary_units(module_id);
 CREATE INDEX idx_comm_units_verse ON commentary_units(sv, ev);
@@ -210,6 +215,26 @@ CREATE INDEX idx_comm_units_type ON commentary_units(unit_type);
 CREATE VIRTUAL TABLE commentary_units_fts USING fts5(
     title, search_text, footnotes_text,
     content='commentary_units', content_rowid='rowid'
+);
+
+CREATE TABLE commentary_front_matter (
+    id TEXT PRIMARY KEY,
+    module_id TEXT NOT NULL,
+    book_number INTEGER NOT NULL,
+    section_id TEXT NOT NULL,
+    parent_id TEXT,
+    title TEXT NOT NULL,
+    depth INTEGER NOT NULL,
+    order_index INTEGER NOT NULL,
+    blocks_json TEXT NOT NULL,
+    search_text TEXT NOT NULL DEFAULT ''
+);
+CREATE UNIQUE INDEX idx_comm_front_section ON commentary_front_matter(module_id, book_number, section_id);
+CREATE INDEX idx_comm_front_parent ON commentary_front_matter(parent_id, order_index);
+
+CREATE VIRTUAL TABLE commentary_front_matter_fts USING fts5(
+    title, search_text,
+    content='commentary_front_matter', content_rowid='rowid'
 );
 """
 
@@ -534,7 +559,7 @@ def write_lamp(db_path: Path) -> Path:
     original is discarded.
     """
     data = db_path.read_bytes()
-    compressor = zlib.compressobj(level=9, wbits=-15)
+    compressor = zlib.compressobj(level=5, wbits=-15)
     compressed = compressor.compress(data) + compressor.flush()
 
     if zlib.decompressobj(wbits=-15).decompress(compressed) != data:
@@ -875,6 +900,22 @@ def stored_sense(sense: dict) -> dict:
     return stored
 
 
+# Between two texts in an entry's search_text: not white space, so a quoted
+# phrase is found within one sense and not across the end of one and the start
+# of the next.
+SEARCH_TEXT_BOUNDARY = ' \u2022 '
+
+
+def search_parts(senses: list) -> list:
+    """Each sense's definition, short definition and gloss, then the senses under it."""
+    parts = []
+    for sense in senses:
+        parts += [plain_text(sense.get('definition')), plain_text(sense.get('shortDefinition')),
+                  sense.get('gloss') or '']
+        parts += search_parts(sense.get('senses', []))
+    return parts
+
+
 def populate_dictionary(cur, src):
     meta = src['meta']
     cur.execute(
@@ -890,11 +931,8 @@ def populate_dictionary(cur, src):
     for entry in src['entries']:
         senses = [stored_sense(s) for s in entry.get('senses', [])]
         extra = {k: v for k, v in entry.items() if k not in ENTRY_FIELDS}
-        search_text = joined(*(
-            part for s in senses
-            for part in (plain_text(s.get('definition')), plain_text(s.get('shortDefinition')),
-                         s.get('gloss'))
-        ))
+        search_text = SEARCH_TEXT_BOUNDARY.join(
+            part for part in search_parts(entry.get('senses', [])) if part)
         cur.execute(
             """INSERT INTO dictionary_entries (
                    id, module_id, key, lemma, transliteration, pronunciation,

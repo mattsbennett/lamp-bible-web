@@ -62,21 +62,21 @@ const TYPES: Array<
     id: 'translation',
     name: 'Translation',
     editable: false,
-    summary: 'Verse text with Strong’s tagging, headings, footnotes and poetry markers.',
+    summary: 'Verse text with Strong’s tagging, headings, footnotes, cross-references and poetry lines.',
     sampleContents:
       'Six CC0 Berean Standard Bible verses across Genesis, John and Psalms, with Strong’s annotations, two section headings, a translator footnote and a full-text index.',
     sampleId: 'SAMPLEs',
-    schemaFiles: ['translation_schema.json'],
+    schemaFiles: ['translation_schema.json', 'translation_example.json'],
   },
   {
     id: 'dictionary',
     name: 'Dictionary',
     editable: false,
-    summary: 'Lexicon entries keyed by Strong’s number or lemma, with numbered senses.',
+    summary: 'Lexicon entries keyed by Strong’s number or lemma, with senses nested as the source prints them.',
     sampleContents:
       'Three public-domain Strong’s entries — two Hebrew, one Greek — each with numbered senses, glosses, transliteration and part of speech.',
     sampleId: 'sample-lexicon',
-    schemaFiles: ['lexicon_schema.json', 'lexicon_mapping_schema.json'],
+    schemaFiles: ['lexicon_schema.json', 'lexicon_mapping_schema.json', 'lexicon_example.json'],
   },
   {
     id: 'commentary',
@@ -91,6 +91,7 @@ const TYPES: Array<
       'commentary_series_schema.json',
       'commentary_example.json',
       'commentary_simple_example.json',
+      'commentary_rich_example.json',
     ],
   },
   {

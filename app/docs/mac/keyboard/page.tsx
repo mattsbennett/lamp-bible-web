@@ -78,8 +78,11 @@ export default function Page() {
           ['Edit the writing / done editing', '⇧⌘E'],
           ['Previous / next writing', '⌥⌘← / ⌥⌘→'],
           ['Save now', '⌘S'],
+          ['Close the tab, while more than one shows', '⌘W'],
+          ['Bold / italic / underline / strikethrough', '⌘B / ⌘I / ⌘U / ⇧⌘X'],
           ['Find / find and replace', '⌘F / ⌥⌘F'],
           ['New presentation deck', '⌥⇧⌘N'],
+          ['Delete the selected slide, in Slide Studio’s slide list', 'Delete'],
         ]}
       />
 
@@ -102,6 +105,7 @@ export default function Page() {
           ['Go back', '←, ↑, Page Up, ⇧Space or Delete'],
           ['First / last slide', 'Home / End'],
           ['Black the screen', 'B or .'],
+          ['Pause or play a clip', 'K or P'],
           ['Stop', 'Esc'],
         ]}
       />

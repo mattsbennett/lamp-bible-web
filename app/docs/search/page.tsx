@@ -44,7 +44,8 @@ export default function Page() {
             <td>Commentaries</td>
             <td>
               Commentary text and its footnotes, resolved back to the section or pericope it belongs
-              to
+              to, and a commentary’s front matter. A front-matter result opens at its section: in a
+              sheet on iPhone and iPad, and with <strong>Open in Commentary</strong> on the Mac
             </td>
           </tr>
           <tr>

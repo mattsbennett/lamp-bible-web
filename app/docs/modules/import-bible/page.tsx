@@ -129,15 +129,43 @@ export default function Page() {
           <tr>
             <td>
               Verse text, headings, paragraphs and poetry; words of Christ; supplied words; the
-              divine name; Selah; Strong’s numbers and morphology; translators’ footnotes
+              divine name; Selah; Strong’s numbers and morphology; translators’ footnotes. From
+              USFM and OSIS files, also cross-references, footnote styles, heading kinds and the
+              poetry lines within a verse, as below
             </td>
             <td>
-              Cross-references; books outside the 66, such as the deuterocanon; introductions and
-              other front and back matter
+              Cross-references in Zefania and plain XML, and in SWORD modules not marked up in
+              OSIS; books outside the 66, such as the deuterocanon; introductions and other front
+              and back matter
             </td>
           </tr>
         </tbody>
       </Table>
+      <ul>
+        <li>
+          <strong>Cross-references</strong>: USFM <code>\x</code> and OSIS{' '}
+          <code>{'<note type="crossReference">'}</code> notes. The printed entry is always kept,
+          and its passages are linked only where they read exactly.
+        </li>
+        <li>
+          <strong>Footnote styles</strong>: USFM <code>\fq</code>, <code>\fqa</code> and{' '}
+          <code>\fk</code> as italic, and <code>\+bd</code>, <code>\+it</code> and{' '}
+          <code>\+sc</code> as bold, italic and small capitals; OSIS <code>{'<hi>'}</code> as
+          italic, bold or small capitals, and <code>{'<catchWord>'}</code> and{' '}
+          <code>{'<rdg>'}</code> as italic. A reference inside a note that reads as exactly one
+          passage becomes a link to it.
+        </li>
+        <li>
+          <strong>Heading kinds</strong>: a major division, a psalm’s title, an acrostic letter or
+          a speaker, from markup such as USFM <code>\ms</code>, <code>\d</code>, <code>\qa</code>{' '}
+          and <code>\sp</code>, or OSIS titles. Zefania captions, and titles in SWORD’s GBF and
+          ThML markup, are section headings.
+        </li>
+        <li>
+          <strong>Poetry lines</strong>: USFM <code>\q</code>, <code>\m</code> after{' '}
+          <code>\q</code>, and <code>\b</code>; OSIS <code>{'<l>'}</code>.
+        </li>
+      </ul>
       <p>
         Verse numbers are kept as the file has them, not remapped to another versification. A
         translation with Strong’s numbers supports{' '}

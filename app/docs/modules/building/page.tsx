@@ -27,8 +27,8 @@ export default function Page() {
           <code>module_format</code> row that names the module and its type.
         </li>
         <li>
-          Compressed with <strong>raw DEFLATE</strong> — zlib level 9, <code>wbits=-15</code>, no
-          zlib or gzip header.
+          Compressed with <strong>raw DEFLATE</strong>: <code>wbits=-15</code>, no zlib or gzip
+          header. Any compression level decodes; Lamp’s own encoder uses zlib level 5.
         </li>
         <li>
           Saved as <code>&lt;module id&gt;.lamp</code>. The app registers the extension as a
@@ -123,7 +123,8 @@ conn.close()`}</code>
       <Callout tone="warn" title="Derive character offsets, never count them">
         <p>
           Incorrect annotation or highlight offsets can pass database integrity checks while tagging
-          the wrong words. Calculate offsets from the text:
+          the wrong words. Calculate offsets from the text, in Unicode code points, which is what
+          Python’s <code>str</code> indices count:
         </p>
         <pre>
           <code>{`start = text.find('God')
@@ -141,7 +142,7 @@ end = start + len('God')`}</code>
 
 data = open('MYBIBLE.db', 'rb').read()
 
-compressor = zlib.compressobj(level=9, wbits=-15)   # raw DEFLATE, no header
+compressor = zlib.compressobj(level=5, wbits=-15)   # raw DEFLATE, no header
 compressed = compressor.compress(data) + compressor.flush()
 
 # Always verify the round trip before discarding the original.
@@ -149,7 +150,12 @@ assert zlib.decompressobj(wbits=-15).decompress(compressed) == data
 
 open('MYBIBLE.lamp', 'wb').write(compressed)       # named after the module ID`}</code>
       </pre>
-      <p>Module databases typically compress by 95% or more.</p>
+      <p>
+        Module databases typically compress by 95% or more. Lamp refuses a module that unpacks to
+        more than 6 GiB. Files Lamp publishes itself also set bytes 96–99 of the SQLite header to
+        3054000, so the same content always packs to the same bytes; a module you build needs no
+        such stamp.
+      </p>
 
       <h3>4. Verify before you ship it</h3>
       <p>Read it back the way the app will, and check four things:</p>
@@ -238,14 +244,16 @@ CREATE TABLE verses (
     footnotes_json TEXT,
     footnote_refs_json TEXT,            -- where each footnote marker sits in text
     paragraph INTEGER DEFAULT 0,
-    poetry_json TEXT
+    poetry_json TEXT,                   -- indent, stanzaBreak, and lines inside the verse
+    cross_references_json TEXT          -- NULL for a verse with none
 );
 
 CREATE TABLE headings (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     book INTEGER NOT NULL, chapter INTEGER NOT NULL,
     before_verse INTEGER NOT NULL, level INTEGER NOT NULL DEFAULT 1,
-    text TEXT NOT NULL
+    text TEXT NOT NULL,
+    kind TEXT                           -- division, superscription, ...; NULL for a section
 );
 
 CREATE VIRTUAL TABLE verses_fts USING fts5(
@@ -274,6 +282,8 @@ END;`}</code>
         keys are omitted. Legacy keys are normalised: <code>def</code> becomes <code>definition</code>,{' '}
         <code>short_definition</code> becomes <code>shortDefinition</code>, <code>part_of_speech</code>{' '}
         becomes <code>partOfSpeech</code>, and <code>translation_usages</code> becomes <code>translationUsages</code>.
+        A 3.0 lexicon’s outline stays in <code>senses_json</code>: each sense keeps its{' '}
+        <code>label</code> and the <code>senses</code> under it, and the tables are unchanged.
       </p>
       <pre>
         <code>{`CREATE TABLE module_metadata (
@@ -290,7 +300,7 @@ CREATE TABLE dictionary_entries (
     lemma TEXT NOT NULL,
     transliteration TEXT, pronunciation TEXT,
     senses_json TEXT, metadata_json TEXT,
-    search_text TEXT                    -- definitions and glosses, for searching
+    search_text TEXT                    -- definitions and glosses, outline order, joined by ' • '
 );`}</code>
       </pre>
 
@@ -305,13 +315,23 @@ CREATE TABLE dictionary_entries (
         <code>footnotes_text</code> as plain text, indexed beside <code>search_text</code> so that
         a search finds words in the notes too.
       </p>
+      <p>
+        A 2.3 volume also fills <code>blocks_json</code> with a unit’s blocks as written and{' '}
+        <code>declared_id</code> with the <code>id</code> a link names it by, and keeps an
+        annotated-text copy of the blocks in <code>commentary_json</code> (a section’s{' '}
+        <code>introduction_json</code>) for readers that draw no blocks. Its media list goes in{' '}
+        <code>commentary_books.media_json</code>, and its front matter in{' '}
+        <code>commentary_front_matter</code>, one row per section, nested through{' '}
+        <code>parent_id</code>, with its own search index. A 2.2 volume leaves these empty.
+      </p>
       <pre>
         <code>{`CREATE TABLE commentary_books (
     id TEXT PRIMARY KEY,                -- "<module id>:<book number>"
     module_id TEXT NOT NULL, book_number INTEGER NOT NULL,
     series_full TEXT, series_abbrev TEXT, title TEXT, description TEXT,
     author TEXT, editor TEXT, publisher TEXT, year INTEGER,
-    abbreviations_json TEXT, front_matter_json TEXT, indices_json TEXT
+    abbreviations_json TEXT, front_matter_json TEXT, indices_json TEXT,
+    media_json TEXT                     -- a 2.3 volume's media list
 );
 
 CREATE TABLE commentary_units (
@@ -325,12 +345,29 @@ CREATE TABLE commentary_units (
     commentary_json TEXT, footnotes_json TEXT,
     search_text TEXT NOT NULL DEFAULT '',
     order_index INTEGER NOT NULL DEFAULT 0,  -- reading order
-    footnotes_text TEXT NOT NULL DEFAULT ''  -- the footnotes, as plain text
+    footnotes_text TEXT NOT NULL DEFAULT '', -- the footnotes, as plain text
+    blocks_json TEXT,                   -- 2.3: the unit's blocks
+    declared_id TEXT                    -- 2.3: the id a link's unit names
 );
 
 CREATE VIRTUAL TABLE commentary_units_fts USING fts5(
     title, search_text, footnotes_text,
     content='commentary_units', content_rowid='rowid'
+);
+
+CREATE TABLE commentary_front_matter (
+    id TEXT PRIMARY KEY, module_id TEXT NOT NULL,
+    book_number INTEGER NOT NULL,
+    section_id TEXT NOT NULL,           -- the section's id, once per book
+    parent_id TEXT, title TEXT NOT NULL,
+    depth INTEGER NOT NULL, order_index INTEGER NOT NULL,
+    blocks_json TEXT NOT NULL,
+    search_text TEXT NOT NULL DEFAULT ''
+);
+
+CREATE VIRTUAL TABLE commentary_front_matter_fts USING fts5(
+    title, search_text,
+    content='commentary_front_matter', content_rowid='rowid'
 );`}</code>
       </pre>
 
@@ -373,6 +410,34 @@ CREATE VIRTUAL TABLE book_sections_fts USING fts5(
 );`}</code>
       </pre>
 
+      <h3>Media files in a shared book or commentary</h3>
+      <p>
+        A book or commentary in a library holds media references only, and its files sync
+        separately. A <code>.lamp</code> being shared may carry the files too, in a{' '}
+        <code>module_media</code> table, one row per file:
+      </p>
+      <pre>
+        <code>{`CREATE TABLE module_media (
+    path TEXT NOT NULL PRIMARY KEY,     -- where sync keeps it, in the module's media folder
+    size INTEGER NOT NULL,              -- equal to length(bytes)
+    sha256 TEXT NOT NULL,               -- lowercase hex
+    bytes BLOB NOT NULL
+);`}</code>
+      </pre>
+      <p>
+        On import, Lamp checks the table whole and refuses the file if any row fails: each path
+        must be one of the module’s own media entries, and the limits are 512 MiB a file, 4 GiB in
+        all and 20,000 files. It then places each file where sync would put it, never over a file
+        already there, and stores the module without the table. On any other kind of module the
+        table is dropped and its files skipped.
+      </p>
+      <p>
+        To build one, run <code>lamp-module embed-media &lt;module.lamp&gt; &lt;media folder&gt;
+        &lt;output.lamp&gt;</code> with lamp-bible-core’s command-line tool. On a Mac, Export
+        Module… offers <strong>Include media files</strong> for a book or commentary exported as{' '}
+        <code>.lamp</code>.
+      </p>
+
       <h3>Notes and writing</h3>
       <p>
         The two editable text types, sharing a small <code>module_meta</code> table. Notes are
@@ -386,9 +451,9 @@ CREATE VIRTUAL TABLE book_sections_fts USING fts5(
         modules without media. Notes use Markdown image syntax: <code>![caption](media/&lt;id&gt;)</code>.
       </p>
       <p>
-        The <code>.lamp</code> file does not contain the image or audio files. User-added media syncs
-        separately (see <Link href="/docs/sync">Sync &amp; backup</Link>). Published notes modules
-        currently have no media delivery mechanism, so imported images remain references only.
+        A notes or writing <code>.lamp</code> does not contain its image or audio files.
+        User-added media syncs separately (see <Link href="/docs/sync">Sync &amp; backup</Link>).
+        Nothing places a published notes module’s files, so its images remain references only.
       </p>
       <pre>
         <code>{`CREATE TABLE module_meta (
@@ -544,7 +609,8 @@ CREATE TABLE quiz_questions (
               The full-text index was never filled. Finish by rebuilding it, as in{' '}
               <code>{"INSERT INTO verses_fts(verses_fts) VALUES('rebuild')"}</code>. Only{' '}
               <code>verses_fts</code> has a trigger to fill it as rows arrive; for{' '}
-              <code>commentary_units_fts</code>, <code>book_sections_fts</code>,{' '}
+              <code>commentary_units_fts</code>, <code>commentary_front_matter_fts</code>,{' '}
+              <code>book_sections_fts</code>,{' '}
               <code>note_fts</code> and <code>devotional_entries_fts</code> the rebuild is the only
               way.
             </td>

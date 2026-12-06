@@ -19,8 +19,16 @@ export default function Page() {
       <h2>What a book is</h2>
       <p>
         A book <Link href="/docs/modules">module</Link> has front matter, parts, chapters,
-        sections and appendices. It can include headings, quotations, lists, tables, images and
-        audio, with links for scripture references and Strong’s numbers.
+        sections and appendices. It can include headings, quotations, lists, tables, figures,
+        images and audio, with links for scripture references, Strong’s numbers, commentary notes,
+        and sections of the same book or another. A link to a section opens it at the linked block,
+        and a link to a commentary opens the note.
+      </p>
+      <p>
+        A figure is drawn by its parts: its title, caption, the items it holds, and its notes.
+        Its legend, or a table’s, is shown as a colour key, and the table rows and cells it names
+        are tinted to match. A table cell can span several rows. Small capitals keep the book’s
+        typeface.
       </p>
       <p>
         No books ship with the app. You add the ones you have: a <code>.lamp</code> book module
@@ -65,7 +73,10 @@ export default function Page() {
           </li>
           <li>
             Scripture references open the passage, Strong’s numbers open the lexicon, and footnote
-            markers open their note.
+            markers open their note. A link to another book opens it over this one, and a
+            commentary link opens the note in a sheet. A link whose book isn’t installed says{' '}
+            <strong>Book Not Installed</strong> — “The book this link goes to isn’t in your
+            library.” — and one whose section is missing says <strong>Section Not Found</strong>.
           </li>
           <li>Images open full screen; audio plays in place, with a seekable waveform.</li>
           <li>Previous and next buttons at the foot of each section step through the book.</li>
@@ -100,6 +111,10 @@ export default function Page() {
           <strong>Open in Window</strong> opens the book in a separate window.{' '}
           <strong>Share Section</strong> copies a section link. Use ⌥⌘← and ⌥⌘→ to move between
           sections.
+        </p>
+        <p>
+          A link to another book opens it in Books. A commentary link opens the reader at the
+          note’s passage, with the note in the study column’s Commentary tab.
         </p>
       </Platform>
 

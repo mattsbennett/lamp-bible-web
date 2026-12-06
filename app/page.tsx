@@ -455,8 +455,8 @@ const agentParts: Array<{ title: string; body: string; icon: IconComponent }> = 
     icon: FolderIcon,
   },
   {
-    title: 'Workspace Skills',
-    body: 'Three built-in skills create slides, review claims against scripture and examine the Hebrew or Greek behind a claim. You can add your own instructions.',
+    title: 'Skills',
+    body: 'Three built-in skills create slides, review claims against scripture and examine the Hebrew or Greek behind a claim. Write your own, and choose where each one is used.',
     icon: SkillIcon,
   },
 ]
