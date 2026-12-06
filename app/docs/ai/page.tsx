@@ -1,7 +1,8 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { Platform } from '@/components/docs/Platform'
-import { DocPage, Callout, Table } from '@/components/docs/DocPage'
+import { DocPage, Callout, Figure, Table } from '@/components/docs/DocPage'
+import { PhoneChatArt, SettingsSkillsArt } from '@/components/home/art'
 
 export const metadata: Metadata = {
   title: 'AI features',
@@ -364,6 +365,9 @@ export default function Page() {
           synced to your other Macs, each with <strong>Use in</strong>, <strong>Edit…</strong> and{' '}
           <strong>Remove…</strong>, which takes it out of every writing and reader chat that uses it.
         </p>
+        <Figure whole caption="Settings → AI & Agents: where each of Lamp’s skills is used, and a skill of your own.">
+          <SettingsSkillsArt />
+        </Figure>
         <p>
           The workspace’s documents and review marks sync with the writing and reach iPhone and iPad.
           Its sources, chats, revision history and your skills sync between Macs when{' '}
@@ -601,6 +605,9 @@ export default function Page() {
         still waits, without sending the answer again. The first answer, on the Mac or any device,
         is the one taken.
       </p>
+      <Figure whole caption="A reader chat waiting on an answer: the request’s card, with each space in the command marked so none can be misread.">
+        <PhoneChatArt approval />
+      </Figure>
       <p>
         When you come back to Lamp after the connection has dropped, the phone finds the same Mac
         again and reconnects to it alone, never to another that happens to show. If it cannot, the

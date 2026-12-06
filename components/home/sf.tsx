@@ -468,6 +468,63 @@ export const sf: Record<string, (p: P) => ReactNode> = {
       <path d="M10 8.6a2.1 2.1 0 1 1 2.8 2c-.5.2-.8.6-.8 1.1v.4M12 14.4h.01" />
     </S>
   ),
+  lockShield: (p) => (
+    <S {...p}>
+      <path d="M12 2.8 4.5 5.6v5.6c0 4.6 3.1 8.4 7.5 10 4.4-1.6 7.5-5.4 7.5-10V5.6Z" />
+      <rect x="8.9" y="11.2" width="6.2" height="4.8" rx="1" fill="currentColor" stroke="none" />
+      <path d="M10.2 11.2V9.8a1.8 1.8 0 0 1 3.6 0v1.4" strokeWidth={1.6} />
+    </S>
+  ),
+  exclamationShieldFill: (p) => (
+    <S {...p}>
+      <path d="M12 2.8 4.5 5.6v5.6c0 4.6 3.1 8.4 7.5 10 4.4-1.6 7.5-5.4 7.5-10V5.6Z" fill="currentColor" stroke="none" />
+      <path d="M12 8v5M12 16.4h.01" stroke="var(--sys-on-tint, #fff)" />
+    </S>
+  ),
+  docTextMagnifyingglass: (p) => (
+    <S {...p}>
+      <path d="M13 21H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7l5 5v3" />
+      <path d="M8.5 9h4M8.5 12.5h2.5" />
+      <circle cx="16" cy="16.5" r="2.8" />
+      <path d="m18 18.6 2.4 2.4" />
+    </S>
+  ),
+  photo: (p) => (
+    <S {...p}>
+      <rect x="3" y="5" width="18" height="14" rx="2.5" />
+      <path d="m3.5 16.5 5-5 4 4 2.5-2.5 5.5 5" />
+      <circle cx="15.5" cy="9.5" r="1.4" fill="currentColor" stroke="none" />
+    </S>
+  ),
+  playRectangle: (p) => (
+    <S {...p}>
+      <rect x="2.5" y="5" width="19" height="14" rx="2.5" />
+      <path d="M10 9.2v5.6l4.6-2.8Z" fill="currentColor" strokeWidth={1.4} />
+    </S>
+  ),
+  xmarkCircle: (p) => (
+    <S {...p}>
+      <circle cx="12" cy="12" r="9" />
+      <path d="m9 9 6 6M15 9l-6 6" />
+    </S>
+  ),
+  handRaisedFill: (p) => (
+    <S solid {...p}>
+      <path d="M8.2 4.6a1.4 1.4 0 0 1 2.8 0V11h.6V3.4a1.4 1.4 0 0 1 2.8 0V11h.6V5a1.4 1.4 0 0 1 2.8 0v8.6c0 4.3-2.6 7.4-6.6 7.4-2.6 0-4.3-1.1-5.6-3.3L3.4 13.4a1.35 1.35 0 0 1 2.3-1.4l2.5 3.2Z" />
+    </S>
+  ),
+  stopCircle: (p) => (
+    <S {...p}>
+      <circle cx="12" cy="12" r="9" />
+      <rect x="9" y="9" width="6" height="6" rx="1" fill="currentColor" stroke="none" />
+    </S>
+  ),
+  clock: (p) => (
+    <S {...p}>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M12 7.5V12l3 2" />
+    </S>
+  ),
 }
 
 export type SymbolName = keyof typeof sf

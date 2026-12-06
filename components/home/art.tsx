@@ -15,9 +15,9 @@
 import type { CSSProperties, ReactNode } from 'react'
 import { Sym, type SymbolName } from './sf'
 import {
+  ImageSlide,
   MapSlide,
   ScriptureSlide,
-  StatementSlide,
   serifHeadings,
   slideThemes,
   StructureSlide,
@@ -283,6 +283,75 @@ export function ReaderArt() {
           <div className="absolute inset-x-0 bottom-[10px] flex justify-center gap-[6px]">
             <span className="h-[6px] w-[15px] rounded-full bg-[var(--sys-label)]" />
             <span className="h-[6px] w-[6px] rounded-full bg-[var(--sys-label2)]" />
+          </div>
+        </div>
+      </Phone>
+    </Art>
+  )
+}
+
+/**
+ * A translator's footnote as the reader marks it (ReaderMarkers): a numeral in the link colour at
+ * 0.64 of the text, semibold sans, raised; numbered 1, 2, … within its verse.
+ */
+function Fn({ n = 1 }: { n?: number }) {
+  return (
+    <span className={`ml-[1px] align-[0.5em] font-sans text-[0.64em] font-semibold leading-none ${blue}`}>{n}</span>
+  )
+}
+
+/**
+ * The reader at Psalm 23 in the BSB, with its notes as the translation gives them: the section
+ * heading, the psalm's title in italic as a superscription, each poetry line its own line with
+ * the second a step in, and a footnote marker after "shepherd" and "death". Its note on verse 1
+ * is open in the note sheet (ReaderNoteSheet): the verse as its title, the FOOTNOTE caption, and
+ * the note, whose passage is a link that previews it.
+ */
+export function ReaderNotesArt() {
+  const line = (indent: boolean, children: ReactNode) => (
+    <span className={`block -indent-[1.1em] ${indent ? 'pl-[2.2em]' : 'pl-[1.1em]'}`}>{children}</span>
+  )
+  const lines: Array<[boolean, ReactNode]> = [
+    [false, <><V n={1} />The <Lord /> is my shepherd;<Fn /></>],
+    [true, 'I shall not want.'],
+    [false, <><V n={2} />He makes me lie down in green pastures;</>],
+    [true, 'He leads me beside quiet waters.'],
+    [false, <><V n={3} />He restores my soul;</>],
+    [true, 'He guides me in the paths of righteousness'],
+    [true, 'for the sake of His name.'],
+    [false, <><V n={4} />Even though I walk through the valley of the shadow of death,<Fn /></>],
+    [true, 'I will fear no evil,'],
+  ]
+  return (
+    <Art label="iPhone reader at Psalm 23 in the BSB: the heading “The LORD Is My Shepherd”, the title “A Psalm of David” in italic, and the psalm a line at a time, with small blue footnote numbers after “shepherd” and “death”. The footnote on verse 1 is open in a sheet titled Psalm 23:1, captioned Footnote: “See Revelation 7:17”, with the reference as a link.">
+      <Phone whole height="h-[540px]">
+        <ReaderHeader translation="BSB" chapter="Psalm 23" />
+        <div className="px-[16px]">
+          <ChapterOpening book="Psalms" chapter={23} />
+          <p className={`${serif} mt-[12px] text-[13.5px] font-semibold leading-snug ${caption}`}>
+            The <Lord /> Is My Shepherd
+          </p>
+          <p className={`${serif} mt-[6px] text-[13px] italic ${caption}`}>A Psalm of David.</p>
+          <Scripture className="mt-[4px]">
+            {lines.map(([indent, text], i) => (
+              <span key={i}>{line(indent, text)}</span>
+            ))}
+          </Scripture>
+        </div>
+        <div className="absolute inset-0 bg-black/25" />
+        <div className="absolute inset-x-0 bottom-0 top-[418px] rounded-t-[22px] bg-[var(--lamp-sheet)] shadow-[0_-6px_24px_rgb(0_0_0/0.18)]">
+          <span className="mx-auto mt-[5px] block h-[4px] w-[26px] rounded-full bg-[var(--sys-gray3)]" />
+          <div className="flex items-center px-[10px] pt-[3px]">
+            <Glass round className="!h-[27px] !w-[27px]">
+              <Sym name="xmark" className="h-[10px] w-[10px]" />
+            </Glass>
+            <span className="flex-1 pr-[27px] text-center text-[12px] font-semibold">Psalm 23:1</span>
+          </div>
+          <div className="px-[16px] pt-[10px]">
+            <p className={`text-[9px] font-semibold ${label2}`}>FOOTNOTE</p>
+            <p className="mt-[8px] text-[13px]">
+              See <span className={blue}>Revelation 7:17</span>.
+            </p>
           </div>
         </div>
       </Phone>
@@ -583,9 +652,20 @@ function Spinner() {
  * on from the phone, under its Chats header; the folded row over the composer naming who answers
  * (AgentChatSetupBar), and the composer that sends the verse in view with each message.
  */
-export function PhoneChatArt() {
+/**
+ * The iPhone's Chat panel on a reader chat from the Mac. With `approval`, the turn waits on an
+ * answer, and the request's card (AgentApprovalCard) stands where the composer does: the command
+ * with its spaces marked, the folder, what Claude says, and Deny beside Allow Once.
+ */
+export function PhoneChatArt({ approval = false }: { approval?: boolean }) {
   return (
-    <Art label="iPhone reader at John 3 with the Chat panel open on a reader chat from the Mac: the question “Does ‘born again’ mean ‘from above’?”, Claude’s answer on ἄνωθεν in John 3:31 and 19:23, and a follow-up on “water” in verse 5 being thought about; a folded row naming Claude, opus and John 3:3, and a field to ask about John 3:3 with a stop button.">
+    <Art
+      label={
+        approval
+          ? 'iPhone reader at John 3 with a reader chat from the Mac waiting on an answer: a card titled “Run a command”, 1 of 2, with the command grep -rn "from above" in monospace, the folder it runs in, Claude’s reason for asking, and Deny and Allow Once buttons.'
+          : 'iPhone reader at John 3 with the Chat panel open on a reader chat from the Mac: the question “Does ‘born again’ mean ‘from above’?”, Claude’s answer on ἄνωθεν in John 3:31 and 19:23, and a follow-up on “water” in verse 5 being thought about; a folded row naming Claude, opus and John 3:3, and a field to ask about John 3:3 with a stop button.'
+      }
+    >
       <Phone height="h-[500px] lg:h-[560px]">
         <ReaderHeader translation="KJV" chapter="John 3" />
         <Scripture className="px-[16px] pt-[2px]">
@@ -643,11 +723,16 @@ export function PhoneChatArt() {
                   And “water”, in verse 5?
                 </p>
               </div>
-              <p className={`flex items-center gap-[6px] text-[9.5px] ${caption}`}>
-                <Spinner />
-                Thinking…
-              </p>
+              {!approval && (
+                <p className={`flex items-center gap-[6px] text-[9.5px] ${caption}`}>
+                  <Spinner />
+                  Thinking…
+                </p>
+              )}
             </div>
+            {approval ? (
+              <PhoneApprovalCard />
+            ) : (
             <div className="bg-[var(--sys-glass)] px-[11.5px] pt-[6px]">
               <div className="flex min-h-[20px] items-center gap-[6px]">
                 <Sym name="chevronRight" className={`h-[8px] w-[8px] ${caption}`} />
@@ -666,10 +751,48 @@ export function PhoneChatArt() {
                 </span>
               </div>
             </div>
+            )}
           </div>
         </ToolPanel>
       </Phone>
     </Art>
+  )
+}
+
+/** A turn's request waiting on the phone's answer, as AgentApprovalCard draws it. */
+function PhoneApprovalCard() {
+  // Each space drawn as a faint ·, so none can be misread.
+  const marked = (text: string) =>
+    text.split(' ').flatMap((part, i) => (i === 0 ? [part] : [<span key={i} className={label3}>·</span>, part]))
+  return (
+    <div className="mx-[9px] mb-[10px] space-y-[7px] rounded-[12px] border border-[rgb(255_149_0/0.45)] bg-[var(--sys-cell)] p-[9px]">
+      <div className="flex items-baseline gap-[6px]">
+        <Sym name="handRaisedFill" className="h-[11px] w-[11px] shrink-0 self-center text-[#FF9500]" />
+        <span className="text-[11px] font-semibold">Run a command</span>
+        <span className={`ml-auto text-[9px] tabular-nums ${caption}`}>1 of 2</span>
+        <Sym name="stopCircle" className={`h-[15px] w-[15px] shrink-0 self-center ${tint}`} />
+      </div>
+      <p className={`-mt-[4px] truncate text-[9px] ${caption}`}>Does “born again” mean “from above”?</p>
+      <p className="rounded-[7px] bg-[var(--sys-fill)] px-[7px] py-[6px] font-mono text-[9.5px] leading-[1.4]">
+        {marked('grep -rn "from above" notes/John')}
+      </p>
+      <p className={`flex items-center gap-[4px] font-mono text-[8.5px] ${label2}`}>
+        <Sym name="folder" className="h-[9px] w-[9px] shrink-0" />
+        {marked('~/Lamp/Study')}
+      </p>
+      <div className="leading-[1.35]">
+        <p className={`text-[8.5px] font-semibold ${caption}`}>Claude says</p>
+        <p className="text-[10px]">Find where your notes already discuss “from above” in John.</p>
+      </div>
+      <div className="flex gap-[7px] pt-[1px] text-[11px] font-medium">
+        <span className="flex h-[26px] flex-1 items-center justify-center rounded-full bg-[rgb(255_59_48/0.13)] text-[color:var(--sys-red)]">
+          Deny
+        </span>
+        <span className="flex h-[26px] flex-1 items-center justify-center rounded-full bg-[var(--sys-tint)] text-white">
+          Allow Once
+        </span>
+      </div>
+    </div>
   )
 }
 
@@ -1592,6 +1715,8 @@ function FormatBar() {
       {rule}
       <span className="font-bold">B</span>
       <span className="font-serif italic">I</span>
+      <span className="underline underline-offset-[1.5px]">U</span>
+      <span className="line-through">S</span>
       {rule}
       <Sym name="listBullet" className={icon} />
       <Sym name="listNumber" className={icon} />
@@ -1640,7 +1765,7 @@ export function AgentWorkspaceArt() {
   return (
     <Art
       className="@container"
-      label="Mac editor with a draft and companion-file tabs beside the assistant’s workspace, connected to Claude. The sentence the assistant rewrote is marked for review, with buttons to clear the mark or restore the original wording. The setup shows the provider and model menus, context, skills and a chat about the edit."
+      label="Mac editor with a draft and companion-file tabs beside the assistant’s workspace, connected to Claude, with Full Access and New Chat at the end of its row. The sentence the assistant rewrote is marked for review, with buttons to clear the mark or restore the original wording. The setup shows the provider and model menus, context, and three skills ticked for this writing. Claude is reading John 15 for a second request, with Stop beside it, and a message waiting behind it offers Stop and Send."
     >
       <MacWindow title="Abide in the Vine" leading={leading} toolbar={toolbar}>
         <div className="grid grid-cols-[minmax(0,1fr)] @xl:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
@@ -1686,6 +1811,9 @@ export function AgentWorkspaceArt() {
                 <Sym name="checkmarkCircleFill" className="h-[9px] w-[9px]" />
                 Connected
               </span>
+              {/* Its trailing buttons, as setupHeader has them: Full Access… and New Chat. */}
+              <Sym name="lockShield" className={`ml-auto h-[11px] w-[11px] shrink-0 ${label2}`} />
+              <Sym name="squareAndPencil" className={`h-[10px] w-[10px] shrink-0 ${label2}`} />
             </div>
             <div className={`space-y-[6px] border-b ${sep} px-[9px] py-[7px] text-[9px]`}>
               <div className="flex items-center gap-[8px]">
@@ -1740,24 +1868,51 @@ export function AgentWorkspaceArt() {
                 </p>
               </div>
               <div>
+                {/* Lamp's skills that install in a writing, in the table's order, each a checkbox
+                    with its title over its name and View; the section's menu at the end. */}
                 <p className="flex items-center gap-[4px] font-semibold">
                   <Sym name="wandStars" className="h-[11px] w-[11px]" />
-                  Workspace Skills
+                  Skills
+                  <Sym name="ellipsisCircle" className={`ml-auto h-[10px] w-[10px] ${label2}`} />
                 </p>
-                {['build-lamp-deck', 'original-languages', 'sola-scriptura'].map((skill) => (
-                  <p key={skill} className="mt-[3px] flex items-center gap-[5px] text-[9.5px] font-medium">
-                    {skill}
-                    <span className={`flex items-center gap-[2px] text-[8px] font-normal ${label2}`}>
-                      <Sym name="lockFill" className="h-[7px] w-[7px]" />
-                      Built-in
+                {[
+                  ['Build a slide deck', 'build-lamp-deck'],
+                  ['Read the Hebrew or Greek', 'original-languages'],
+                  ['Audit against scripture alone', 'sola-scriptura'],
+                ].map(([title, name]) => (
+                  <div key={name} className="mt-[4px] flex items-start gap-[5px]">
+                    <span className="mt-[1px] flex h-[10px] w-[10px] shrink-0 items-center justify-center rounded-[3px] bg-[var(--mac-accent-muted)] text-white">
+                      <Sym name="checkmark" className="h-[7px] w-[7px]" />
                     </span>
-                  </p>
+                    <span className="min-w-0 leading-[1.2]">
+                      <span className="block text-[9.5px] font-medium">{title}</span>
+                      <span className={`block text-[8px] ${label2}`}>{name}</span>
+                    </span>
+                    <Sym name="docTextMagnifyingglass" className={`ml-auto mt-[1px] h-[10px] w-[10px] shrink-0 ${label2}`} />
+                  </div>
                 ))}
               </div>
             </div>
+            {/* A turn running: the chat's own row shows only now, with what the agent is doing and
+                Stop (ChatHeaderRow), then the messages waiting behind it, each with Stop and Send. */}
+            <div className={`flex items-center gap-[6px] border-t ${sep} px-[10px] py-[5px] text-[9px] ${label2}`}>
+              <Spinner />
+              <span className="truncate">Reading John 15</span>
+              <MacCapsule className="ml-auto !h-[16px] !text-[8.5px]">
+                <span className="h-[6px] w-[6px] rounded-[1px] bg-current" />
+                Stop
+              </MacCapsule>
+            </div>
+            <div className={`border-t ${sep} px-[10px] py-[6px]`}>
+              <p className={`text-[8px] font-semibold ${label2}`}>1 message waiting</p>
+              <div className="mt-[3px] flex items-center gap-[6px] rounded-[7px] bg-[color-mix(in_srgb,var(--sys-label)_5%,transparent)] px-[7px] py-[4px] text-[9.5px]">
+                <Sym name="clock" className={`h-[8px] w-[8px] shrink-0 ${label3}`} />
+                <span className="min-w-0 flex-1 truncate">Keep the quotations in the ESV.</span>
+                <MacCapsule className="!h-[16px] shrink-0 !text-[8.5px]">Stop and Send</MacCapsule>
+                <Sym name="xmark" className={`h-[7px] w-[7px] shrink-0 ${label2}`} />
+              </div>
+            </div>
             <div className={`flex flex-1 flex-col gap-[7px] border-t ${sep} px-[10px] py-[7px] text-[10px] leading-[1.45]`}>
-              {/* The chat's own header: its identity is the setup row's, so only New Chat is left. */}
-              <Sym name="squareAndPencil" className={`-mb-[2px] ml-auto h-[10px] w-[10px] shrink-0 ${label2}`} />
               <p className="ml-auto w-fit max-w-[86%] rounded-[12px] rounded-tr-[4px] bg-[color-mix(in_srgb,var(--sys-tint)_16%,transparent)] px-[9px] py-[5px]">
                 Tighten the opening, and find where else John uses “abide”.
               </p>
@@ -1776,6 +1931,14 @@ export function AgentWorkspaceArt() {
                   </p>
                 </div>
               </div>
+              <p className="ml-auto w-fit max-w-[86%] rounded-[12px] rounded-tr-[4px] bg-[color-mix(in_srgb,var(--sys-tint)_16%,transparent)] px-[9px] py-[5px]">
+                Now draft a closing paragraph.
+              </p>
+              <span className={`flex w-fit gap-[4px] rounded-[12px] rounded-tl-[4px] border ${sep} px-[9px] py-[7px]`}>
+                {[1, 0.5, 0.5].map((o, i) => (
+                  <span key={i} className="h-[5px] w-[5px] rounded-full bg-[var(--sys-label)]" style={{ opacity: o }} />
+                ))}
+              </span>
               <div className="mt-auto flex items-center gap-[6px] rounded-[14px] border border-[color-mix(in_srgb,var(--sys-label)_13%,transparent)] py-[4px] pl-[10px] pr-[4px]">
                 <span className={label3}>Message Claude</span>
                 <span className="ml-auto flex h-[17px] w-[17px] items-center justify-center rounded-full bg-[var(--sys-fill)] text-[color:var(--sys-label2)]">
@@ -2027,7 +2190,13 @@ function sentOutSlide(n: number, id: string) {
       return <MapSlide id={id} theme={theme} headings={headings} />
     default:
       return (
-        <StatementSlide theme={theme} headings={headings} lines={['Through much', 'tribulation']} />
+        <ImageSlide
+          id={id}
+          theme={theme}
+          headings={headings}
+          title="The road to Lystra"
+          caption="Acts 14:6–7"
+        />
       )
   }
 }
@@ -2201,6 +2370,60 @@ export function SlideStudioMapArt() {
       }
     >
       {sentOutSlide(3, 'canvas-map')}
+    </SlideStudio>
+  )
+}
+
+/**
+ * Slide Studio on an Image slide whose picture plays a clip: the inspector's Slide pane on the
+ * block, which Studio names Clip, with Choose Still…, the clip's file and Remove Clip, then its
+ * description, tint and motion, and the Clip field's Starts and Start to End.
+ */
+export function SlideStudioClipArt() {
+  const field = 'pt-[2px] text-[9px] text-[color:var(--mac-secondary)]'
+  const time = (t: string) => (
+    <span className={`flex h-[16px] w-[38px] items-center rounded-[4px] border ${sep} bg-[var(--mac-control)] px-[4px] text-[8.5px] tabular-nums`}>
+      {t}
+    </span>
+  )
+  return (
+    <SlideStudio
+      label="Mac Slide Studio on an Image slide titled “The road to Lystra”, its picture a clip’s still. The inspector names the block Clip, with Choose Still…, the clip lystra.mp4 and a button to remove it, a description, tint and motion, and the clip starting on a click, from 0:12 to 1:05."
+      selected={4}
+      notes={
+        <StudioNotes begins="Watch the road">
+          <span className="underline decoration-[color:var(--sys-tint)]">Watch the road</span> they walked from Iconium.
+        </StudioNotes>
+      }
+      inspector={
+        <div className="space-y-[6px] px-[11px] pb-[10px] pt-[8px]">
+          <BlockRole>Clip</BlockRole>
+          <MacButton className="w-fit !h-[17px] !text-[8.5px]">
+            <Sym name="photo" className="h-[9px] w-[9px]" />
+            Choose Still…
+          </MacButton>
+          <p className={`flex items-center gap-[4px] text-[9px] ${label2}`}>
+            <Sym name="playRectangle" className="h-[10px] w-[10px] shrink-0" />
+            lystra.mp4
+            <Sym name="xmarkCircle" className="h-[9px] w-[9px] shrink-0" />
+          </p>
+          <p className={field}>Description</p>
+          <BlockText>The road from Iconium to Lystra at evening</BlockText>
+          <p className={field}>Tint</p>
+          <InspectorSegmented items={['None', 'Duotone', 'Muted']} selected={0} />
+          <p className={field}>Motion</p>
+          <InspectorSegmented items={['None', 'Drift']} selected={0} />
+          <p className={field}>Clip</p>
+          <InspectorSegmented items={['On Click', 'When the Slide Appears']} selected={0} />
+          <p className="flex items-center gap-[5px] text-[8.5px]">
+            {time('0:12')}
+            <span className={label2}>to</span>
+            {time('1:05')}
+          </p>
+        </div>
+      }
+    >
+      {sentOutSlide(4, 'canvas-clip')}
     </SlideStudio>
   )
 }
@@ -2623,8 +2846,120 @@ export function MacAnalysisArt() {
 }
 
 /** Settings → AI & Agents on the Mac, at Use Lamp in Other Apps. */
-export function ExternalAppsArt() {
-  const sidebar: Array<{ section: string; items: Array<{ icon: ReactNode; label: string; on?: boolean }> }> = [
+/** The Mac Settings window on AI & Agents: its sidebar, and the pane's sections as children. */
+function MacSettingsWindow({ children }: { children: ReactNode }) {
+  return (
+    <div className="app-ui @container overflow-hidden rounded-[12px] border border-[color:var(--mac-card-edge)] bg-[var(--mac-window)] art-shadow">
+      <div className="grid grid-cols-[minmax(0,1fr)] @lg:grid-cols-[112px_minmax(0,1fr)]">
+        <div className="hidden bg-[var(--mac-sidebar)] px-[6px] pb-[10px] pt-[9px] @lg:block">
+          <TrafficLights />
+          <div className="mt-[12px] space-y-[8px]">
+            {settingsSidebar.map((group) => (
+              <div key={group.section}>
+                <p className={`px-[6px] pb-[2px] text-[8px] font-semibold ${label2}`}>{group.section}</p>
+                {group.items.map((item) => (
+                  <p
+                    key={item.label}
+                    className={`flex items-center gap-[5px] rounded-[6px] px-[6px] py-[3px] text-[9.5px] ${
+                      item.on ? 'bg-[var(--sys-tint)] font-medium text-white' : ''
+                    }`}
+                  >
+                    <span className={`h-[10px] w-[10px] shrink-0 ${item.on ? '' : tint}`}>{item.icon}</span>
+                    {item.label}
+                  </p>
+                ))}
+              </div>
+            ))}
+          </div>
+        </div>
+        <div>
+          <div className={`flex items-center gap-[8px] border-b ${sep} px-[10px] py-[7px]`}>
+            <span className="@lg:hidden">
+              <TrafficLights />
+            </span>
+            <p className={`text-[11px] font-semibold ${label2}`}>AI & Agents</p>
+          </div>
+          <div className="px-[12px] py-[10px] text-[9.5px]">{children}</div>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+/**
+ * Settings → AI & Agents → Skills and Your Skills (SkillsSettingsSection): where each of Lamp's
+ * skills is used, the deck skill offering only Writings or Off since a reader chat is never given
+ * it, and a skill of the reader's own with its Use in, Edit… and Remove….
+ */
+export function SettingsSkillsArt() {
+  const note = `px-[2px] pt-[4px] text-[8.5px] leading-[1.4] ${label2}`
+  const rows = 'divide-y divide-[color:var(--sys-sep)] rounded-[9px] bg-[var(--mac-card)] [&>*]:px-[9px] [&>*]:py-[5px]'
+  const lamp: Array<[title: string, name: string, use: string]> = [
+    ['Build a slide deck', 'build-lamp-deck', 'Writings'],
+    ['Read the Hebrew or Greek', 'original-languages', 'Writings and reader chats'],
+    ['Audit against scripture alone', 'sola-scriptura', 'Writings only'],
+  ]
+  return (
+    <Art
+      className="@container"
+      label="Mac Settings, AI & Agents: under Skills, Lamp’s three skills with a Use in menu and View — the deck skill used in writings, Read the Hebrew or Greek in writings and reader chats, and Audit against scripture alone in writings only. Under Your Skills, a skill of your own with Use in, Edit… and Remove…, and New Skill…."
+    >
+      <MacSettingsWindow>
+        <p className="mb-[4px] px-[2px] text-[10px] font-semibold">Skills</p>
+        <div className={rows}>
+          {lamp.map(([title, name, use]) => (
+            <div key={name} className="flex items-center justify-between gap-2">
+              <span className="min-w-0 leading-tight">
+                {title}
+                <span className={`block truncate text-[8px] ${label2}`}>{name}</span>
+              </span>
+              <span className="flex shrink-0 items-center gap-[6px]">
+                <MacPopUp>
+                  {use}
+                </MacPopUp>
+                <MacButton>View</MacButton>
+              </span>
+            </div>
+          ))}
+        </div>
+        <p className={note}>
+          Off takes a skill away from every writing, reader chat and connected app. Writings only keeps it out of
+          reader chats. Lamp’s own copy is never changed, and turning it back on gives it back as it ships.
+        </p>
+        <p className="mb-[4px] mt-[10px] px-[2px] text-[10px] font-semibold">Your Skills</p>
+        <div className={rows}>
+          <div className="flex items-center justify-between gap-2">
+            <span className="min-w-0 leading-tight">
+              sermon-outline
+              <span className={`block text-[8px] ${label2}`}>
+                Turns a draft into three points, each with its key passage.
+              </span>
+            </span>
+            <span className="flex shrink-0 items-center gap-[6px]">
+              <MacPopUp>
+                Writings only
+              </MacPopUp>
+              <MacButton>Edit…</MacButton>
+              <MacButton className="text-[color:var(--sys-red)]">Remove…</MacButton>
+            </span>
+          </div>
+          <div className="flex justify-end">
+            <MacButton>
+              <Sym name="plus" className="h-[8px] w-[8px]" />
+              New Skill…
+            </MacButton>
+          </div>
+        </div>
+        <p className={note}>
+          Kept in your library and synced to your other Macs. A writing uses one once you add it under that
+          writing’s Skills; a reader chat, once you choose it for reader chats here.
+        </p>
+      </MacSettingsWindow>
+    </Art>
+  )
+}
+
+const settingsSidebar: Array<{ section: string; items: Array<{ icon: ReactNode; label: string; on?: boolean }> }> = [
     {
       section: 'Reading',
       items: [
@@ -2650,7 +2985,9 @@ export function ExternalAppsArt() {
         { icon: <Sym name="arrowDownCircle" className="h-full w-full" />, label: 'Updates' },
       ],
     },
-  ]
+]
+
+export function ExternalAppsArt() {
   const pasteable = [
     { name: 'opencode', path: '~/.config/opencode/opencode.json' },
     { name: 'Codex', path: '~/.codex/config.toml' },
@@ -2676,73 +3013,40 @@ export function ExternalAppsArt() {
       className="@container"
       label="Mac AI settings with external-app permissions for library access, draft edits and reading plans, plus setup controls for Claude Desktop, OpenCode, Codex and Cursor."
     >
-      <div className="app-ui @container overflow-hidden rounded-[12px] border border-[color:var(--mac-card-edge)] bg-[var(--mac-window)] art-shadow">
-        <div className="grid grid-cols-[minmax(0,1fr)] @lg:grid-cols-[112px_minmax(0,1fr)]">
-          <div className="hidden bg-[var(--mac-sidebar)] px-[6px] pb-[10px] pt-[9px] @lg:block">
-            <TrafficLights />
-            <div className="mt-[12px] space-y-[8px]">
-              {sidebar.map((group) => (
-                <div key={group.section}>
-                  <p className={`px-[6px] pb-[2px] text-[8px] font-semibold ${label2}`}>{group.section}</p>
-                  {group.items.map((item) => (
-                    <p
-                      key={item.label}
-                      className={`flex items-center gap-[5px] rounded-[6px] px-[6px] py-[3px] text-[9.5px] ${
-                        item.on ? 'bg-[var(--sys-tint)] font-medium text-white' : ''
-                      }`}
-                    >
-                      <span className={`h-[10px] w-[10px] shrink-0 ${item.on ? '' : tint}`}>{item.icon}</span>
-                      {item.label}
-                    </p>
-                  ))}
-                </div>
-              ))}
-            </div>
-          </div>
-          <div>
-            <div className={`flex items-center gap-[8px] border-b ${sep} px-[10px] py-[7px]`}>
-              <span className="@lg:hidden">
-                <TrafficLights />
-              </span>
-              <p className={`text-[11px] font-semibold ${label2}`}>AI & Agents</p>
-            </div>
-            <div className="px-[12px] py-[10px] text-[9.5px]">
-              <p className="mb-[4px] px-[2px] text-[10px] font-semibold">Use Lamp in Other Apps</p>
-              <div className="divide-y divide-[color:var(--sys-sep)] rounded-[9px] bg-[var(--mac-card)] [&>*]:px-[9px] [&>*]:py-[5px]">
-                {switches.map((s) => (
-                  <div key={s.name}>
-                    <div className="flex items-center justify-between gap-2">
-                      {s.name}
-                      <MacSwitch on />
-                    </div>
-                    <p className={`mt-[2px] ${note}`}>{s.note}</p>
-                  </div>
-                ))}
-                <div className="flex items-center justify-between gap-2">
-                  Claude Desktop
-                  <MacButton>
-                    <Sym name="squareAndArrowDown" className="h-[9px] w-[9px]" />
-                    Add to Claude Desktop…
-                  </MacButton>
-                </div>
-                {pasteable.map((app) => (
-                  <div key={app.name} className="flex items-center justify-between gap-2">
-                    <span className="min-w-0 leading-tight">
-                      {app.name}
-                      <span className={`block truncate text-[8px] ${label2}`}>{app.path}</span>
-                    </span>
-                    <MacButton>
-                      <Sym name="docOnDoc" className="h-[9px] w-[9px]" />
-                      Copy
-                    </MacButton>
-                  </div>
-                ))}
-                <p className={note}>Paste each one into that app’s own configuration file yourself.</p>
+      <MacSettingsWindow>
+        <p className="mb-[4px] px-[2px] text-[10px] font-semibold">Use Lamp in Other Apps</p>
+        <div className="divide-y divide-[color:var(--sys-sep)] rounded-[9px] bg-[var(--mac-card)] [&>*]:px-[9px] [&>*]:py-[5px]">
+          {switches.map((s) => (
+            <div key={s.name}>
+              <div className="flex items-center justify-between gap-2">
+                {s.name}
+                <MacSwitch on />
               </div>
+              <p className={`mt-[2px] ${note}`}>{s.note}</p>
             </div>
+          ))}
+          <div className="flex items-center justify-between gap-2">
+            Claude Desktop
+            <MacButton>
+              <Sym name="squareAndArrowDown" className="h-[9px] w-[9px]" />
+              Add to Claude Desktop…
+            </MacButton>
           </div>
+          {pasteable.map((app) => (
+            <div key={app.name} className="flex items-center justify-between gap-2">
+              <span className="min-w-0 leading-tight">
+                {app.name}
+                <span className={`block truncate text-[8px] ${label2}`}>{app.path}</span>
+              </span>
+              <MacButton>
+                <Sym name="docOnDoc" className="h-[9px] w-[9px]" />
+                Copy
+              </MacButton>
+            </div>
+          ))}
+          <p className={note}>Paste each one into that app’s own configuration file yourself.</p>
         </div>
-      </div>
+      </MacSettingsWindow>
     </Art>
   )
 }

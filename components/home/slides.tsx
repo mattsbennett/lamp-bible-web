@@ -395,3 +395,63 @@ export function StructureSlide({
     </Slide>
   )
 }
+
+/**
+ * An Image slide (the canvas's `.image` layout): its title at 48 units, bold, at the top; the
+ * picture fitted to the room under it with corners of 18; its caption at 22, centred, beneath.
+ * The picture here is a clip's still, drawn as a road through hills at evening.
+ */
+export function ImageSlide({
+  id,
+  theme,
+  headings,
+  title,
+  caption,
+}: {
+  id: string
+  theme: SlideTheme
+  headings?: string
+  title: string
+  caption: string
+}) {
+  // The room between the title and the caption, 634 units tall; the still is 16:9 within it.
+  const [w, h] = [1127, 634]
+  const x = (1600 - w) / 2
+  return (
+    <Slide theme={theme} headings={headings}>
+      <text x="96" y="101" fontSize="48" fontWeight="700" fill={theme.ink} dominantBaseline="central" style={headingFace}>
+        {title}
+      </text>
+      <defs>
+        <clipPath id={`${id}-still`}>
+          <rect x={x} y="145" width={w} height={h} rx="18" />
+        </clipPath>
+        <linearGradient id={`${id}-sky`} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#C9875A" />
+          <stop offset="0.55" stopColor="#E8B77E" />
+          <stop offset="1" stopColor="#F3D9AE" />
+        </linearGradient>
+      </defs>
+      <g clipPath={`url(#${id}-still)`}>
+        <rect x={x} y="145" width={w} height={h} fill={`url(#${id}-sky)`} />
+        <circle cx={x + w * 0.7} cy="470" r="46" fill="#FBEBC8" opacity="0.9" />
+        <path
+          d={`M${x} 520 C ${x + 180} 470, ${x + 330} 455, ${x + 520} 500 S ${x + 860} 440, ${x + w} 480 V 779 H ${x} Z`}
+          fill="#9C7F63"
+        />
+        <path
+          d={`M${x} 600 C ${x + 240} 560, ${x + 420} 590, ${x + 640} 570 S ${x + 980} 600, ${x + w} 560 V 779 H ${x} Z`}
+          fill="#6F5A44"
+        />
+        <path
+          d={`M${x + 470} 779 C ${x + 520} 700, ${x + 600} 640, ${x + 690} 600 L ${x + 706} 602 C ${x + 640} 650, ${x + 610} 710, ${x + 640} 779 Z`}
+          fill="#D9B98E"
+          opacity="0.85"
+        />
+      </g>
+      <text x="800" y="815" fontSize="22" fill={theme.ink} textAnchor="middle" dominantBaseline="central">
+        {caption}
+      </text>
+    </Slide>
+  )
+}

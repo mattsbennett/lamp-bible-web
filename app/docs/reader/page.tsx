@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { DocPage, Callout, Figure, Table } from '@/components/docs/DocPage'
 import { Platform } from '@/components/docs/Platform'
-import { ReaderArt } from '@/components/home/art'
+import { ReaderArt, ReaderNotesArt } from '@/components/home/art'
 
 export const metadata: Metadata = {
   title: 'The reader',
@@ -39,6 +39,9 @@ export default function Page() {
         small number in the link colour, a cross-reference by its printed label, or a dagger (†),
         in italic. Click or tap a marker to read its note.
       </p>
+      <Figure whole caption="Psalm 23 in the BSB, with its title in italic and each line of the psalm on its own line. Tapping the footnote after “shepherd” opens it; its passage previews when tapped.">
+        <ReaderNotesArt />
+      </Figure>
 
       <h2>Translations</h2>
       <p>

@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { Platform } from '@/components/docs/Platform'
 import { DocPage, Callout, Figure, Table } from '@/components/docs/DocPage'
-import { SlideFiguresArt, SlideStudioMapArt, SlideStudioThemesArt } from '@/components/home/art'
+import { SlideFiguresArt, SlideStudioClipArt, SlideStudioMapArt, SlideStudioThemesArt } from '@/components/home/art'
 
 export const metadata: Metadata = {
   title: 'Slides & presenting',
@@ -152,6 +152,9 @@ export default function Page() {
           drifting picture read wherever it moves, and over a video they are coloured for the
           range of light and dark it passes through.
         </p>
+        <Figure whole caption="A clip on an Image slide: its still in Slide Studio, set to start on a click and play from 0:12 to 1:05.">
+          <SlideStudioClipArt />
+        </Figure>
 
         <p>
           To chart a Strong’s number, enter the number and translation. Optionally limit the books
