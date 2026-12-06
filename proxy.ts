@@ -41,6 +41,6 @@ export function proxy(request: NextRequest) {
 }
 
 export const config = {
-  // Everything but the build's own files and the images the coming-soon page shows.
-  matcher: ['/((?!_next/|_vercel/|favicon\\.ico$|lampicon\\.png$|appstore\\.svg$).*)'],
+  // Everything but the build's own files and images, which the pages left open show too.
+  matcher: ['/((?!_next/|_vercel/|.*\\.(?:ico|png|svg|jpg|jpeg|webp)$).*)'],
 }
