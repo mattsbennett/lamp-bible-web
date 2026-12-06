@@ -29,6 +29,7 @@ import {
   TerminalIcon,
   WindowsIcon,
 } from '@/components/home/icons'
+import { EmailLink } from '@/components/EmailLink'
 
 export const metadata: Metadata = {
   title: 'Documentation',
@@ -161,7 +162,7 @@ export default function DocsIndex() {
           <h2 className="font-serif text-xl tracking-tight">Still need help?</h2>
           <p className="mt-1.5 text-sm leading-relaxed text-muted">
             Check the FAQ, or tell us what went wrong and we’ll take a look. You can also write to{' '}
-            {site.email}.
+            <EmailLink className="text-accent hover:underline" />.
           </p>
         </div>
         <div className="flex shrink-0 flex-wrap gap-3">

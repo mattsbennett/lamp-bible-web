@@ -1,6 +1,7 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { downloadPaths, hasMacDownload, macLabel, site } from '@/lib/site'
+import { EmailLink } from '@/components/EmailLink'
 
 export function SiteFooter() {
   return (
@@ -48,7 +49,7 @@ export function SiteFooter() {
       </div>
 
       <div className="border-t border-line px-5 py-6 text-center text-xs text-faint sm:px-8">
-        © {new Date().getFullYear()} {site.name}. Contact: {site.email}
+        © {new Date().getFullYear()} {site.name}. Contact: <EmailLink className="hover:text-ink" />
       </div>
     </footer>
   )

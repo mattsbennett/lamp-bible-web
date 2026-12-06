@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { DocPage } from '@/components/docs/DocPage'
 import { downloadPaths, isMacBeta, macRelease, site } from '@/lib/site'
+import { EmailLink } from '@/components/EmailLink'
 
 export const metadata: Metadata = {
   title: 'FAQ',
@@ -111,7 +112,7 @@ export default function Page() {
         <a href={site.issuesUrl} target="_blank" rel="noopener noreferrer">
           issue tracker
         </a>
-        , or email {site.email}.
+        , or email <EmailLink />.
       </p>
     </DocPage>
   )

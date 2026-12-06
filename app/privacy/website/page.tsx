@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { SiteHeader } from '@/components/SiteHeader'
 import { SiteFooter } from '@/components/SiteFooter'
 import { site } from '@/lib/site'
+import { EmailLink } from '@/components/EmailLink'
 
 export const metadata: Metadata = {
   title: 'Website privacy',
@@ -68,7 +69,7 @@ export default function WebsitePrivacy() {
 
           <h2>Contact and changes</h2>
           <p>
-            Questions or privacy requests can be sent to {site.email}. Changes will be published
+            Questions or privacy requests can be sent to <EmailLink />. Changes will be published
             here with a revised date.
           </p>
         </div>

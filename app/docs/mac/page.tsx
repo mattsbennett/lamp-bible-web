@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { DocPage, Callout, Table } from '@/components/docs/DocPage'
 import { downloadPaths, isMacBeta, macRelease, site } from '@/lib/site'
+import { EmailLink } from '@/components/EmailLink'
 
 export const metadata: Metadata = {
   title: 'Get started on Mac',
@@ -34,7 +35,7 @@ export default function Page() {
             <a href={site.issuesUrl} target="_blank" rel="noopener noreferrer">
               open an issue
             </a>{' '}
-            or email {site.email}.
+            or email <EmailLink />.
           </p>
         </Callout>
       )}

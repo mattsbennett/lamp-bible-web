@@ -65,6 +65,7 @@ import {
   WindowsIcon,
 } from '@/components/home/icons'
 import { hasMacDownload, isMacBeta, macLabel, macRelease, site } from '@/lib/site'
+import { EmailLink } from '@/components/EmailLink'
 
 type Feature = {
   title: string
@@ -950,7 +951,7 @@ function Download() {
           >
             Open an issue
           </a>{' '}
-          or email {site.email}.
+          or email <EmailLink className="text-accent hover:underline" />.
         </p>
       </div>
     </section>

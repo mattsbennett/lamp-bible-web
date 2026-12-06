@@ -6,6 +6,7 @@ import { SiteFooter } from '@/components/SiteFooter'
 import { AutoDownload } from '@/components/download/AutoDownload'
 import { downloadPaths, hasMacDownload, isMacBeta, macDownloadSize, macRelease, site } from '@/lib/site'
 import { formatReleaseDate } from '@/lib/format'
+import { EmailLink } from '@/components/EmailLink'
 
 export const metadata: Metadata = {
   title: isMacBeta ? 'Download the Mac beta' : 'Download for Mac',
@@ -71,7 +72,7 @@ export default function MacDownloadPage() {
                 {site.name} for Mac is in beta and may contain bugs. Allow automatic update checks or
                 choose <strong>{site.name} → Check for Updates…</strong> to check manually. To report a problem,{' '}
                 <a href={site.issuesUrl} target="_blank" rel="noopener noreferrer">open an issue</a>{' '}
-                or email {site.email}.
+                or email <EmailLink />.
               </p>
             </div>
           </section>
