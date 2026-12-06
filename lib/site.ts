@@ -10,7 +10,7 @@ export const site = {
   websitePrivacyUrl: 'https://lampbible.com/privacy/website',
   contentLicencesUrl: 'https://lampbible.com/content-licences',
   softwareLicencesUrl: 'https://lampbible.com/software-licences',
-  email: 'lampbibleapp[at]gmail[dot]com',
+  email: 'hello[at]lampbible[dot]com',
 } as const
 
 export type MacRelease = {
