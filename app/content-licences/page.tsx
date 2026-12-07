@@ -77,12 +77,11 @@ export default function ContentLicences() {
         </div>
 
         <div className="doc mt-10">
-          <Callout title="Public domain is not the only category">
+          <Callout title="Licences vary by work">
             <p>
-              Some bundled works are public domain; others are distributed under an open or
-              permission-based licence. The terms and source record for each work control. Lamp
-              Bible&apos;s software and module format do not change the rights in the underlying
-              content.
+              Some bundled works are in the public domain; others are distributed under an open or
+              permission-based licence. Each work remains governed by its own licence terms, which
+              Lamp Bible&apos;s software and module format do not change.
             </p>
             <p className="flex flex-wrap gap-x-4 gap-y-1">
               {Object.values(kinds).map((kind) => (
