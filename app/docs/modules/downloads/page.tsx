@@ -111,8 +111,7 @@ export default function Page() {
         <strong>Bible dictionaries:</strong>{' '}the Open Bible Dictionary (Lamp edition), adapted from
         Tyndale&apos;s; Bible Teaching, 50 articles written for Lamp; and three UBS handbooks,
         Animals, Plants and Trees, and Human-made Things in the Bible, adapted. Their content tables
-        are those in <code>dictionary.sql</code>, plus a table of articles,{' '}
-        <code>dictionary_articles</code>, which the release notes describe. Some Open Bible
+        are those in <code>dictionary.sql</code>, articles included. Some Open Bible
         Dictionary entries point to Bible Teaching, so import the two together.
       </p>
       <DownloadList
@@ -164,7 +163,8 @@ export default function Page() {
         The schemas every module source document validates against. They share common definitions
         for annotations, verse references, metadata and media. Examples are included alongside
         them: three commentaries (a full 2.2 one, a minimal one and a 2.3 one with blocks, media,
-        front matter and links), a 3.0 lexicon with nested senses, and a made-up translation with
+        front matter and links), a 3.0 lexicon with nested senses, a 3.1 dictionary of articles, and
+        a made-up translation with
         each heading kind, poetry lines, cross-references and a styled footnote.
       </p>
       <DownloadList files={schemaFiles} />

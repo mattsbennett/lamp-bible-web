@@ -155,7 +155,14 @@ export default function Page() {
             <td>
               <code>strongs</code>
             </td>
-            <td>Strong’s number, optional lemma and morphology code</td>
+            <td>
+              Strong’s number, optional lemma and morphology code. In a translation, optionally the
+              word’s English in that verse (<code>gloss</code>) and the lettered Strong’s number
+              that says which sub-meaning or person is meant (<code>subKey</code>, such as{' '}
+              <code>H1254A</code>), while <code>strongs</code> stays the plain number lexicons are
+              looked up by. For a word with several numbers, <code>subKey</code> lists them comma by
+              comma in the same order as <code>strongs</code>, or a word can’t open its sense
+            </td>
           </tr>
           <tr>
             <td>
@@ -190,7 +197,7 @@ export default function Page() {
             </td>
             <td>
               An external URL, or a <code>target</code>: a place in an installed commentary or
-              book
+              book, or a dictionary entry
             </td>
           </tr>
           <tr>
@@ -217,10 +224,16 @@ export default function Page() {
               “ORD” in “LORD”
             </td>
           </tr>
+          <tr>
+            <td>
+              <code>superscript</code>
+            </td>
+            <td>In a book, commentary or dictionary article, characters the source prints raised</td>
+          </tr>
         </tbody>
       </Table>
 
-      <h3>Links into a commentary or book</h3>
+      <h3>Links into a commentary, book or dictionary</h3>
       <p>
         A <code>link</code> annotation (in a book, 2.3 commentary or translation footnote) or a{' '}
         <code>scripture</code> annotation (in a book or 2.3 commentary) can specify{' '}
@@ -239,9 +252,16 @@ export default function Page() {
         <li>
           A book section: <code>{'{ kind: "book", module, section, anchor? }'}</code>.
         </li>
+        <li>
+          A dictionary entry: <code>{'{ kind: "dictionary", module, entry, anchor? }'}</code>,
+          where <code>entry</code> is the entry’s key and <code>anchor</code> a block in its
+          article. Only a <code>link</code> can name one; a <code>scripture</code> annotation
+          targets only a commentary passage, and a translation’s footnote can’t name an entry.
+        </li>
       </ul>
       <p>
-        Include <code>kind</code> (<code>commentary</code> or <code>book</code>) and{' '}
+        Include <code>kind</code> (<code>commentary</code>, <code>book</code> or{' '}
+        <code>dictionary</code>) and{' '}
         <code>module</code> when linking to another module; omitting them targets the current
         module. Because translations cannot be link targets, footnote links must always specify
         both. Optional <code>anchor</code> jumps to a block’s <code>id</code>. If the target module
@@ -262,10 +282,11 @@ export default function Page() {
       <h2>The schemas</h2>
       <p>
         Each module type has a JSON Schema, all sharing common definitions for annotations,
-        references and metadata; the notes, writing, book and commentary schemas also describe
-        media the same way. Every one is downloadable here, along with a worked sample module that
-        validates against it. The examples beside them show a 2.3 commentary, a 3.0 lexicon and a
-        translation with each heading kind, poetry lines, cross-references and a styled footnote.
+        references and metadata; the notes, writing, book, commentary and 3.1 lexicon schemas also
+        describe media the same way. Every one is downloadable here, along with a worked sample module that
+        validates against it. The examples beside them show a 2.3 commentary, a 3.0 lexicon, a 3.1
+        dictionary of articles, and a translation with each heading kind, poetry lines,
+        cross-references and a styled footnote.
       </p>
 
       <DownloadList files={schemaFiles} />
@@ -295,7 +316,7 @@ export default function Page() {
             <td>
               Entries keyed by identifier, with lemma, transliteration, pronunciation, and senses
               carrying definition, gloss, usage and references. Version 3.0, below, nests senses
-              as the source prints them. A Greek entry may also list the Hebrew words the
+              as the source prints them, and 3.1 lets an entry hold an article. A Greek entry may also list the Hebrew words the
               Septuagint renders with it.
             </td>
           </tr>
@@ -333,7 +354,9 @@ export default function Page() {
             </td>
             <td>
               A long-form publication: metadata, then sections — front matter, parts, chapters,
-              appendices — nesting to any depth, each holding content blocks. A{' '}
+              appendices — nesting to any depth, each holding content blocks. A list item may
+              carry the label its source prints, such as <code>1.2.</code> or <code>(a)</code>, kept out
+              of its content, as in a commentary or dictionary article. A{' '}
               <code>figure</code> block holds a map, chart or diagram with its title, subtitle,
               caption, children, notes and legend. A table cell may span rows and columns, and rows
               and cells may carry labels that a legend names. Footnotes and media are defined once
@@ -346,7 +369,8 @@ export default function Page() {
             </td>
             <td>
               A simplified commentary: one file per book, chapters with an introduction and verse
-              notes keyed by <code>sv</code>/<code>ev</code>.
+              notes keyed by <code>sv</code>/<code>ev</code>. Set <code>meta.isEditable</code> to{' '}
+              <code>false</code> for a read-only module.
             </td>
           </tr>
           <tr>
@@ -355,7 +379,8 @@ export default function Page() {
             </td>
             <td>
               Writing: metadata, summary, and content either as a flat block array or as
-              introduction/sections/conclusion, plus footnotes.
+              introduction/sections/conclusion, plus footnotes. Set <code>meta.isEditable</code>{' '}
+              to <code>false</code> for a read-only module.
             </td>
           </tr>
           <tr>
@@ -483,11 +508,58 @@ export default function Page() {
           Strong’s-style keys inside a <code>headword</code> dictionary and keys differing only by
           case are rejected.
         </li>
+        <li>
+          A sense may list <code>subMeanings</code>: the lettered Strong’s numbers it stands for
+          (such as <code>G2424I</code>), as a translation word’s <code>subKey</code> names them,
+          so that a tagged word opens its own sense.
+        </li>
       </ul>
       <p>
-        Unknown newer versions (including 3.1) are rejected. Versions 2.1 and earlier remain
-        supported (treating the two key faults as warnings and skipping strict nested-sense checks).
-        See <code>lexicon_example.json</code> for a complete 3.0 example.
+        Other versions of 3 or above, apart from 3.1, are rejected. Versions 2.1 and earlier
+        remain supported (treating the two key faults as warnings and skipping strict nested-sense
+        checks). See <code>lexicon_example.json</code> for a complete 3.0 example.
+      </p>
+
+      <h3>Lexicon schema 3.1: articles</h3>
+      <p>
+        Version 3.1 (<code>{'"schemaVersion": "3.1"'}</code>) is 3.0 with articles: an entry may
+        hold a headword’s body as a Bible dictionary prints it. It is read whole, as 3.0 is.
+      </p>
+      <ul>
+        <li>
+          <code>blocks</code> holds the article, as the book schema’s blocks in print order: at least
+          one, each object closed, with annotation offsets counting code points. Each block{' '}
+          <code>id</code> may appear once in its entry. An article cites no footnotes, since it has
+          nowhere to keep them.
+        </li>
+        <li>
+          <code>division</code>, allowed only with <code>blocks</code>, names the printed division
+          the article is listed under, such as a letter.
+        </li>
+        <li>
+          An entry holds <code>senses</code>, <code>blocks</code> or both. An article needs a
+          non-empty <code>lemma</code>. A word entry keeps its senses for summaries and popovers,
+          with its article beside them.
+        </li>
+        <li>
+          A link in an article can name an entry by its key,{' '}
+          <code>{'{ "kind": "dictionary", "entry": "temple", "anchor": "temple-courts" }'}</code>,
+          in this lexicon (<code>kind</code> may then be left out) or, with <code>module</code>,
+          another. A link to a key this lexicon doesn’t hold, or to an anchor its article lacks, is
+          reported as a warning.
+        </li>
+        <li>
+          A top-level <code>media</code> list names the pictures and recordings that{' '}
+          <code>image</code> and <code>audio</code> blocks and <code>media</code> annotations use
+          by <code>mediaId</code>, under the same naming rules as a commentary’s.
+        </li>
+      </ul>
+      <p>
+        Each article is stored as its own row in <code>dictionary_articles</code>, with its own
+        search index, so a Strong’s lookup or a search of senses never scans an article. A 3.0
+        lexicon refuses <code>blocks</code> and <code>division</code>; 2.x keeps them with the
+        entry’s other fields, and <code>lamp-module inspect</code> warns that articles need 3.1.
+        See <code>lexicon_article_example.json</code> for an example.
       </p>
 
       <h3>A book’s genre</h3>
@@ -698,7 +770,7 @@ export default function Page() {
 
       <h2>Media</h2>
       <p>
-        Notes, writing, books and 2.3 commentaries list media once in the top-level{' '}
+        Notes, writing, books, 2.3 commentaries and 3.1 lexicons list media once in the top-level{' '}
         <code>media</code> array and reference items by ID. Markdown exports store files in a
         neighbouring <code>media/</code> folder with UUID-prefixed names. Shared writing packages
         include media in the ZIP. A compiled <code>.lamp</code> holds the references, and the files

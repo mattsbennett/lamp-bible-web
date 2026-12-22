@@ -38,3 +38,21 @@ CREATE TABLE dictionary_entries (
 CREATE INDEX idx_dict_module ON dictionary_entries(module_id);
 CREATE INDEX idx_dict_key ON dictionary_entries(key);
 CREATE INDEX idx_dict_lemma ON dictionary_entries(lemma);
+
+CREATE TABLE dictionary_articles (
+    id TEXT PRIMARY KEY,
+    module_id TEXT NOT NULL,
+    key TEXT NOT NULL,
+    title TEXT NOT NULL,
+    division TEXT,
+    order_index INTEGER NOT NULL,
+    blocks_json TEXT NOT NULL,
+    search_text TEXT NOT NULL DEFAULT '',
+    media_json TEXT
+);
+CREATE INDEX idx_dict_article_key ON dictionary_articles(module_id, key);
+CREATE INDEX idx_dict_article_order ON dictionary_articles(module_id, division, order_index);
+CREATE VIRTUAL TABLE dictionary_articles_fts USING fts5(
+    title, search_text,
+    content='dictionary_articles', content_rowid='rowid'
+);

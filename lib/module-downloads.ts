@@ -76,7 +76,7 @@ const TYPES: Array<
     sampleContents:
       'Three public-domain Strong’s entries — two Hebrew, one Greek — each with numbered senses, glosses, transliteration and part of speech.',
     sampleId: 'sample-lexicon',
-    schemaFiles: ['lexicon_schema.json', 'lexicon_mapping_schema.json', 'lexicon_example.json'],
+    schemaFiles: ['lexicon_schema.json', 'lexicon_mapping_schema.json', 'lexicon_example.json', 'lexicon_article_example.json'],
   },
   {
     id: 'commentary',

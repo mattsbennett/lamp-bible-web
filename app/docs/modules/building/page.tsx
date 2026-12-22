@@ -271,7 +271,10 @@ END;`}</code>
         <code>short_definition</code> becomes <code>shortDefinition</code>, <code>part_of_speech</code>{' '}
         becomes <code>partOfSpeech</code>, and <code>translation_usages</code> becomes <code>translationUsages</code>.
         A 3.0 lexicon’s outline stays in <code>senses_json</code>: each sense keeps its{' '}
-        <code>label</code> and the <code>senses</code> under it, and the tables are unchanged.
+        <code>label</code> and the <code>senses</code> under it. A 3.1 lexicon’s articles each get a
+        row in <code>dictionary_articles</code>, with the blocks as written and their words for
+        search; the entry’s own <code>search_text</code> leaves the article out. Every dictionary
+        has the table, empty where there are no articles.
       </p>
       <pre>
         <code>{`CREATE TABLE module_metadata (
@@ -289,6 +292,21 @@ CREATE TABLE dictionary_entries (
     transliteration TEXT, pronunciation TEXT,
     senses_json TEXT, metadata_json TEXT,
     search_text TEXT                    -- definitions and glosses, outline order, joined by ' • '
+);
+
+CREATE TABLE dictionary_articles (
+    id TEXT PRIMARY KEY,
+    module_id TEXT NOT NULL,
+    key TEXT NOT NULL,                  -- the entry's key in dictionary_entries
+    title TEXT NOT NULL, division TEXT,
+    order_index INTEGER NOT NULL,       -- print order within its division
+    blocks_json TEXT NOT NULL,          -- the article's blocks, as written
+    search_text TEXT NOT NULL DEFAULT '',
+    media_json TEXT                     -- the media the article names; NULL for none
+);
+
+CREATE VIRTUAL TABLE dictionary_articles_fts USING fts5(
+    title, search_text, content='dictionary_articles', content_rowid='rowid'
 );`}</code>
       </pre>
 
@@ -428,7 +446,10 @@ CREATE VIRTUAL TABLE book_sections_fts USING fts5(
 
       <h3>Notes and writing</h3>
       <p>
-        The two editable text types, sharing a small <code>module_meta</code> table. Notes are
+        The two editable text types, sharing a small <code>module_meta</code> table. A module
+        compiled with <code>meta.isEditable</code> set to <code>false</code> has{' '}
+        <code>is_editable = 0</code> and imports read-only, unless the library already holds that
+        ID as an editable module, in which case sync merges it into the editable one. Notes are
         keyed to a verse and cover one book per file; a chapter introduction is a note on verse 0.
         A writing module, type <code>devotional</code> in the format, is a single document, which
         may be dated or placed in a series.
@@ -598,7 +619,7 @@ CREATE TABLE quiz_questions (
               <code>{"INSERT INTO verses_fts(verses_fts) VALUES('rebuild')"}</code>. Only{' '}
               <code>verses_fts</code> has a trigger to fill it as rows arrive; for{' '}
               <code>commentary_units_fts</code>, <code>commentary_front_matter_fts</code>,{' '}
-              <code>book_sections_fts</code>,{' '}
+              <code>book_sections_fts</code>, <code>dictionary_articles_fts</code>,{' '}
               <code>note_fts</code> and <code>devotional_entries_fts</code> the rebuild is the only
               way.
             </td>
