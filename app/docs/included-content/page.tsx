@@ -181,15 +181,15 @@ export default function Page() {
           </tr>
           <tr>
             <td>Brown-Driver-Briggs, unabridged</td>
-            <td>Hebrew</td>
-            <td>10,000</td>
+            <td>Hebrew and Aramaic</td>
+            <td>11,500</td>
             <td>Public domain</td>
           </tr>
           <tr>
-            <td>Dodson Greek Lexicon</td>
+            <td>UBS Dictionary of the Greek New Testament (adapted)</td>
             <td>Greek</td>
-            <td>5,400</td>
-            <td>Public domain</td>
+            <td>5,500</td>
+            <td>CC BY-SA 4.0</td>
           </tr>
         </tbody>
       </Table>
@@ -201,10 +201,11 @@ export default function Page() {
         <Link href="/docs/lexicons">Lexicons</Link>.
       </p>
       <p>
-        TBESG is the one lexicon under an attribution licence: STEPBible publishes it under CC BY
-        4.0, as it does <code>TAHOT</code>, <code>TAGNT</code> and the data the Septuagint’s tags
-        come from. Its attribution and the mapping’s, and the changes Lamp Bible made to the data,
-        are under <Link href="/content-licences">Content licences</Link>.
+        STEPBible publishes TBESG under CC BY 4.0, as it does <code>TAHOT</code>, <code>TAGNT</code>{' '}
+        and the data the Septuagint’s tags come from. Lamp Bible’s adapted edition of the UBS
+        dictionary is available under CC BY-SA 4.0. See{' '}
+        <Link href="/content-licences#lexicons">Content licences</Link> for the credits, changes
+        and a separate download of the UBS dictionary.
       </p>
 
       <h2>Cross-references</h2>

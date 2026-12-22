@@ -61,7 +61,7 @@ export const docsNav: DocSection[] = [
       {
         title: 'Lexicons',
         href: '/docs/lexicons',
-        summary: 'Strong’s, BDB, TBESG and Dodson lookups from any tagged word, and how to order them.',
+        summary: 'Strong’s, BDB, TBESG and UBS Greek lookups from any tagged word, and how to order them.',
       },
     ],
   },

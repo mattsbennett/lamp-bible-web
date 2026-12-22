@@ -58,9 +58,10 @@ export default function Page() {
 
       <h2 id="full-modules">Full modules</h2>
       <p>
-        Two complete modules are free to download as standalone <code>.lamp</code> files, from the
-        same{' '}
+        Seven complete modules that Lamp ships with are free to download as standalone{' '}
+        <code>.lamp</code> files, from the same{' '}
         <a href="https://github.com/mattsbennett/lamp-bible-web/releases/tag/tske-1.2">release</a>.
+        Each is the same edition the apps include.
       </p>
       <p>
         <strong>Treasury of Scripture Knowledge, Enhanced</strong> (v1.2): the commentary series
@@ -86,7 +87,7 @@ export default function Page() {
       <p>
         <strong>UBS Dictionary of the Greek New Testament</strong>{' '}(adapted by Lamp Bible): a Greek
         lexicon keyed by Strong&apos;s numbers, with Louw and Nida&apos;s meanings, their semantic
-        domains, verses and translators&apos; notes. Its tables are those in{' '}
+        domains, verses and translators&apos; notes. Its content tables are those in{' '}
         <code>dictionary.sql</code> below.
       </p>
       <DownloadList
@@ -105,6 +106,57 @@ export default function Page() {
         by the United Bible Societies. See{' '}
         <Link href="/content-licences#lexicons">Content licences</Link> for the full attribution
         and what was changed.
+      </p>
+      <p>
+        <strong>Bible dictionaries:</strong>{' '}the Open Bible Dictionary (Lamp edition), adapted from
+        Tyndale&apos;s; Bible Teaching, 50 articles written for Lamp; and three UBS handbooks,
+        Animals, Plants and Trees, and Human-made Things in the Bible, adapted. Their content tables
+        are those in <code>dictionary.sql</code>, plus a table of articles,{' '}
+        <code>dictionary_articles</code>, which the release notes describe. Some Open Bible
+        Dictionary entries point to Bible Teaching, so import the two together.
+      </p>
+      <DownloadList
+        files={[
+          {
+            label: 'open_bible_dictionary.lamp',
+            href: 'https://github.com/mattsbennett/lamp-bible-web/releases/download/tske-1.2/open_bible_dictionary.lamp',
+            size: '9.1 MB',
+          },
+          {
+            label: 'open_bible_dictionary-CHANGES.txt',
+            href: 'https://github.com/mattsbennett/lamp-bible-web/releases/download/tske-1.2/open_bible_dictionary-CHANGES.txt',
+            size: '25 KB',
+          },
+          {
+            label: 'bible_teaching.lamp',
+            href: 'https://github.com/mattsbennett/lamp-bible-web/releases/download/tske-1.2/bible_teaching.lamp',
+            size: '758 KB',
+          },
+          {
+            label: 'ubs_fauna.lamp',
+            href: 'https://github.com/mattsbennett/lamp-bible-web/releases/download/tske-1.2/ubs_fauna.lamp',
+            size: '568 KB',
+          },
+          {
+            label: 'ubs_flora.lamp',
+            href: 'https://github.com/mattsbennett/lamp-bible-web/releases/download/tske-1.2/ubs_flora.lamp',
+            size: '550 KB',
+          },
+          {
+            label: 'ubs_realia.lamp',
+            href: 'https://github.com/mattsbennett/lamp-bible-web/releases/download/tske-1.2/ubs_realia.lamp',
+            size: '1.2 MB',
+          },
+        ]}
+      />
+      <p className="text-muted">
+        Tyndale Open Bible Dictionary Copyright (C) 2023 by Tyndale House Publishers, adapted; the
+        three handbooks © United Bible Societies, 2025, adapted; Bible Teaching written for Lamp
+        Bible. All are licensed under{' '}
+        <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, and the adapted
+        editions are not endorsed by Tyndale House Publishers or the United Bible Societies. See{' '}
+        <Link href="/content-licences#bible-dictionaries">Content licences</Link> for the full
+        attributions and what was changed.
       </p>
 
       <h2>JSON Schemas</h2>

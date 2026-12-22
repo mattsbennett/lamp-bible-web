@@ -6,7 +6,7 @@ import { DocPage, Callout, Table } from '@/components/docs/DocPage'
 export const metadata: Metadata = {
   title: 'Lexicons',
   description:
-    'Strong’s Hebrew and Greek, Brown-Driver-Briggs, STEPBible’s TBESG and Dodson lookups from any tagged word, plus how to order and hide lexicons.',
+    'Strong’s Hebrew and Greek, Brown-Driver-Briggs, STEPBible’s TBESG and UBS Greek lookups from any tagged word, plus how to order and hide lexicons.',
 }
 
 export default function Page() {
@@ -44,22 +44,24 @@ export default function Page() {
           </tr>
           <tr>
             <td>Brown-Driver-Briggs (unabridged)</td>
-            <td>Hebrew</td>
-            <td>~10,000</td>
+            <td>Hebrew and Aramaic</td>
+            <td>~11,500</td>
           </tr>
           <tr>
-            <td>Dodson Greek Lexicon</td>
+            <td>UBS Dictionary of the Greek New Testament (adapted)</td>
             <td>Greek</td>
-            <td>~5,400</td>
+            <td>~5,500</td>
           </tr>
         </tbody>
       </Table>
 
       <p>
-        All five lexicons are included. Strong’s, BDB and Dodson use public-domain sources.
+        All five lexicons are included. Strong’s and BDB use public-domain sources.
         STEPBible publishes TBESG under CC BY 4.0, with definitions mostly from Abbott-Smith’s{' '}
         <em>Manual Greek Lexicon of the New Testament</em>. It covers both New Testament and
-        Septuagint Greek. See <Link href="/content-licences">Content licences</Link> for sources and terms.
+        Septuagint Greek. Lamp Bible’s adapted UBS Greek dictionary gives definitions and
+        translators’ notes under CC BY-SA 4.0.
+        See <Link href="/content-licences">Content licences</Link> for sources and terms.
       </p>
       <p>
         A mapping table links Hebrew Strong’s numbers to BDB entries. One number may link to
@@ -122,8 +124,9 @@ export default function Page() {
         <p>
           Hebrew and Greek each have their own lexicon order, set in Settings → Translations &amp;
           Lexicons.
-          The default puts Strong’s first, followed by BDB for Hebrew, and by TBESG and then Dodson for Greek. Drag them
-          to put your preferred dictionary first. Swipe to hide a lexicon from lookups; it stays
+          Strong’s comes first by default in both languages. BDB follows for Hebrew.
+          For Greek, TBESG comes next, then the UBS dictionary. Drag the lexicons to put
+          your preferred dictionary first. Swipe to hide a lexicon from lookups; it stays
           installed and searchable.
         </p>
       </Platform>
@@ -155,7 +158,8 @@ export default function Page() {
 
       <Callout tone="warn" title="Licensing">
         <p>
-          The bundled lexicons are public domain, except TBESG (CC BY 4.0). Only convert or share
+          Strong’s and BDB are in the public domain. TBESG is licensed under CC BY 4.0 and
+          the adapted UBS dictionary under CC BY-SA 4.0. Only convert or share
           additional lexicons you have the rights to use. See{' '}
           <Link href="/content-licences#user-created-modules">Content licences</Link>.
         </p>

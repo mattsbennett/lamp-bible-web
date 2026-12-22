@@ -17,6 +17,7 @@ const externalProps = { target: '_blank', rel: 'noopener noreferrer' } as const
 const sections = [
   { id: 'translations', title: 'Translations' },
   { id: 'lexicons', title: 'Lexicons' },
+  { id: 'bible-dictionaries', title: 'Bible dictionaries' },
   { id: 'cross-references', title: 'Cross-references' },
   { id: 'reading-plans-and-quizzes', title: 'Reading plans and quizzes' },
   { id: 'user-created-modules', title: 'User-created modules' },
@@ -69,7 +70,7 @@ export default function ContentLicences() {
           <p className="mt-3 max-w-3xl text-lg leading-relaxed text-muted">
             The exact sources and distribution terms for the library bundled with Lamp Bible.
           </p>
-          <p className="mt-3 text-sm text-faint">Last reviewed November 14, 2026.</p>
+          <p className="mt-3 text-sm text-faint">Last reviewed December 22, 2026.</p>
         </header>
 
         <div className="mt-8 xl:hidden">
@@ -346,13 +347,20 @@ export default function ContentLicences() {
               <tr>
                 <td>Brown–Driver–Briggs Hebrew Lexicon</td>
                 <td>
-                  <a href="https://github.com/eliranwong/unabridged-BDB-Hebrew-lexicon" {...externalProps}>
-                    Unabridged BDB Hebrew Lexicon dataset
-                  </a>
+                  BibleAquifer’s{' '}
+                  <a href="https://github.com/BibleAquifer/BDBHebrewLexicon" {...externalProps}>Hebrew</a>{' '}
+                  (<code>977f7445a398</code>) and{' '}
+                  <a href="https://github.com/BibleAquifer/BDBAramaicLexicon" {...externalProps}>Aramaic</a>{' '}
+                  (<code>ac639121a4d4</code>) editions, both v2026-11-20.{' '}
+                  <a href="https://github.com/mattsbennett/lamp-bdb-lexicon" {...externalProps}>Lamp’s edition</a>{' '}
+                  corrects the text against the 1906 print and adds head glosses, parts of speech and sense outlines.
                 </td>
                 <td>
                   <Rights kind="public">Public domain</Rights>
-                  <Note>The work and the dataset</Note>
+                  <Note>
+                    BibleAquifer’s text is dedicated to the public domain under{' '}
+                    <a href="https://creativecommons.org/publicdomain/zero/1.0/" {...externalProps}>CC0 1.0</a>.
+                  </Note>
                 </td>
               </tr>
               <tr>
@@ -360,6 +368,18 @@ export default function ContentLicences() {
                 <td>
                   Open Scriptures Hebrew Lexicon, Lexical Index, upstream commit{' '}
                   <code>21c9add13bc7</code> (September 2, 2019)
+                </td>
+                <td>
+                  <Rights kind="open">
+                    <a href="https://creativecommons.org/licenses/by/4.0/" {...externalProps}>CC BY 4.0</a>
+                  </Rights>
+                </td>
+              </tr>
+              <tr>
+                <td>STEPBible lettered Hebrew numbers to BDB mapping</td>
+                <td>
+                  STEPBible-Data TBESH (its numbers only) and the Open Scriptures Lexical Index, upstream
+                  commit <code>21c9add13bc7</code>
                 </td>
                 <td>
                   <Rights kind="open">
@@ -378,17 +398,6 @@ export default function ContentLicences() {
                 <td>
                   <Rights kind="open">
                     <a href="https://creativecommons.org/licenses/by-sa/4.0/" {...externalProps}>CC BY-SA 4.0</a>
-                  </Rights>
-                </td>
-              </tr>
-              <tr>
-                <td>Dodson Greek-English Lexicon</td>
-                <td>John Jeffrey Dodson; CrossWire distribution record</td>
-                <td>
-                  <Rights kind="public">
-                    <a href="https://www.crosswire.org/sword/copyright/ModInfoCopyright.jsp?modName=Dodson" {...externalProps}>
-                      Public domain
-                    </a>
                   </Rights>
                 </td>
               </tr>
@@ -470,8 +479,8 @@ export default function ContentLicences() {
             </a>{' '}
             repository at commit <code>b5ec693622d2</code>. It is free to download, without
             restrictions, as a standalone{' '}
-            <a href="https://github.com/mattsbennett/lamp-bible-web/releases/download/tske-1.2/ubs_greek.lamp">ubs_greek.lamp</a> module (2.4 MB); wherever the apps include it, it is the
-            same database.
+            <a href="https://github.com/mattsbennett/lamp-bible-web/releases/download/tske-1.2/ubs_greek.lamp">ubs_greek.lamp</a>{' '}
+            module (2.4 MB), the same edition the apps include.
           </p>
           <Changes>
             <p>
@@ -515,6 +524,244 @@ export default function ContentLicences() {
               headword&apos;s number, the entry is retained only when it contains the spelling in Open
               Scriptures&apos; Strong&apos;s dictionary and, for names, describes a name. That dictionary
               uses the same licence. Matching was automated; any matching errors are Lamp Bible&apos;s.
+            </p>
+          </Changes>
+
+          <h3>STEPBible lettered Hebrew numbers</h3>
+          <p>
+            The lettered-number mapping says which BDB entry a STEPBible lettered Strong&apos;s number
+            means (<code>H1254A</code> “create”, not <code>H1254B</code> “be fat”). It joins two sets
+            of numbers, both under the{' '}
+            <a href="https://creativecommons.org/licenses/by/4.0/" {...externalProps}>
+              Creative Commons Attribution 4.0 International licence
+            </a>
+            : the first two columns of STEPBible&apos;s Translators Brief lexicon of Extended Strongs
+            for Hebrew (TBESH), data created by{' '}
+            <a href="https://www.stepbible.org" {...externalProps}>STEPBible.org</a> based on work at
+            Tyndale House, Cambridge (
+            <a href="https://STEPBible.github.io/STEPBible-Data" {...externalProps}>
+              STEPBible.github.io/STEPBible-Data
+            </a>
+            ), and the augment letters of the Open Scriptures Lexical Index above. None of
+            TBESH&apos;s definitions is used.
+          </p>
+          <Changes>
+            <p>
+              The numbers are carried to the entries of Lamp&apos;s BDB by the same matching as the
+              Strong&apos;s mapping. A lettered number is mapped only to entries its plain number
+              already maps to, and only where they are fewer. A number is left out where BDB&apos;s own
+              verse citations put more of its words in another of those entries than in its own, and
+              so is a number lettered in lower case, with its upper-case twin.
+            </p>
+          </Changes>
+
+          <h2 id="bible-dictionaries">Bible dictionaries</h2>
+          <Table>
+            <thead>
+              <tr>
+                <th>Module</th>
+                <th>Source</th>
+                <th>Rights basis</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Open Bible Dictionary (Lamp edition)</td>
+                <td>Tyndale Open Bible Dictionary, 2023 edition, downloaded December 20, 2026</td>
+                <td>
+                  <Rights kind="open">
+                    <a href="https://creativecommons.org/licenses/by-sa/4.0/" {...externalProps}>CC BY-SA 4.0</a>
+                  </Rights>
+                </td>
+              </tr>
+              <tr>
+                <td>Bible Teaching</td>
+                <td>Written for Lamp Bible; Scripture quoted from the Berean Standard Bible</td>
+                <td>
+                  <Rights kind="open">
+                    <a href="https://creativecommons.org/licenses/by-sa/4.0/" {...externalProps}>CC BY-SA 4.0</a>
+                  </Rights>
+                </td>
+              </tr>
+              <tr>
+                <td>Animals in the Bible (adapted)</td>
+                <td rowSpan={3}>
+                  <a href="https://github.com/ubsicap/ubs-open-license" {...externalProps}>
+                    UBS Open License
+                  </a>{' '}
+                  repository, upstream commit <code>9ee37befafbe</code>, English text only
+                </td>
+                <td>
+                  <Rights kind="open">
+                    <a href="https://creativecommons.org/licenses/by-sa/4.0/" {...externalProps}>CC BY-SA 4.0</a>
+                  </Rights>
+                </td>
+              </tr>
+              <tr>
+                <td>Plants and Trees in the Bible (adapted)</td>
+                <td>
+                  <Rights kind="open">
+                    <a href="https://creativecommons.org/licenses/by-sa/4.0/" {...externalProps}>CC BY-SA 4.0</a>
+                  </Rights>
+                </td>
+              </tr>
+              <tr>
+                <td>Human-made Things in the Bible (adapted)</td>
+                <td>
+                  <Rights kind="open">
+                    <a href="https://creativecommons.org/licenses/by-sa/4.0/" {...externalProps}>CC BY-SA 4.0</a>
+                  </Rights>
+                </td>
+              </tr>
+            </tbody>
+          </Table>
+          <p>
+            CC BY-SA 4.0 forbids technical measures that restrict reuse, so each of these is also free
+            to download, without restrictions, from the{' '}
+            <a href="https://github.com/mattsbennett/lamp-bible-web/releases/tag/tske-1.2" {...externalProps}>
+              standalone downloads
+            </a>
+            . Each download is the same edition the apps include.
+          </p>
+
+          <h3>Open Bible Dictionary (Lamp edition)</h3>
+          <p>
+            Tyndale Open Bible Dictionary Copyright (C) 2023 by Tyndale House Publishers.
+          </p>
+          <p>
+            This work is licensed under the Creative Commons Attribution-ShareAlike 4.0 International
+            License. To view a copy of this license, visit{' '}
+            <a href="http://creativecommons.org/licenses/by-sa/4.0/" {...externalProps}>
+              http://creativecommons.org/licenses/by-sa/4.0/
+            </a>{' '}
+            or send a letter to Creative Commons, PO Box 1866, Mountain View, CA 94042, USA.
+          </p>
+          <p>
+            Adapted from Tyndale Open Bible Dictionary. The original work by Tyndale House Publishers
+            is available for free at{' '}
+            <a href="http://www.tyndaleopenresources.com" {...externalProps}>
+              http://www.tyndaleopenresources.com
+            </a>
+            . This edition is not endorsed by Tyndale House Publishers.
+          </p>
+          <p>
+            Lamp Bible&apos;s <code>open_bible_dictionary</code>{' '}is made from the{' '}
+            <a
+              href="https://tyndaleopenresources.com/wp-content/themes/tyndale-openresources/files/TyndaleOpenBibleDictionary.zip"
+              {...externalProps}
+            >
+              original ZIP
+            </a>
+            , downloaded on December 20, 2026, and its adapted edition is licensed under the same
+            licence. Download it as{' '}
+            <a href="https://github.com/mattsbennett/lamp-bible-web/releases/download/tske-1.2/open_bible_dictionary.lamp">
+              open_bible_dictionary.lamp
+            </a>{' '}
+            (9.1 MB).
+          </p>
+          <Changes>
+            <p>
+              The rule is “describe, don&apos;t teach”: doctrinal teaching in the dictionary&apos;s own
+              voice is left out. The maps, the pictures and the introduction are left out too. The
+              photographs were never part of the open release.
+            </p>
+            <p>
+              Lamp Bible wrote entries to replace articles it left out, and passages in the places of
+              cuts, quoting the Berean Standard Bible, and reworded the definitions of{' '}
+              <em>Charismata</em> and <em>Medium</em>. These are under the same licence. Each entry
+              Lamp wrote carries a note that it isn&apos;t part of Tyndale&apos;s dictionary, and every
+              changed article carries an edition note. Many of these entries point to Bible Teaching,
+              below.
+            </p>
+            <p>
+              Every change is listed, by its place and kind, in{' '}
+              <a href="https://github.com/mattsbennett/lamp-bible-web/releases/download/tske-1.2/open_bible_dictionary-CHANGES.txt">
+                open_bible_dictionary-CHANGES.txt
+              </a>
+              .
+            </p>
+          </Changes>
+
+          <h3>Bible Teaching</h3>
+          <p>
+            Bible Teaching, written for Lamp Bible, is licensed under the Creative Commons
+            Attribution-ShareAlike 4.0 International License (
+            <a href="https://creativecommons.org/licenses/by-sa/4.0/" {...externalProps}>
+              https://creativecommons.org/licenses/by-sa/4.0/
+            </a>
+            ). Scripture is quoted from the Berean Standard Bible, which is in the public domain.
+          </p>
+          <p>
+            Its 50 articles are on what the Bible teaches. Download it as{' '}
+            <a href="https://github.com/mattsbennett/lamp-bible-web/releases/download/tske-1.2/bible_teaching.lamp">
+              bible_teaching.lamp
+            </a>{' '}
+            (758 KB).
+          </p>
+
+          <h3>UBS handbooks: Animals, Plants and Trees, and Human-made Things</h3>
+          <p>
+            Animals in the Bible © United Bible Societies, 2025. Adapted from: All Creatures Great
+            and Small: Living Things in the Bible, by Edward R. Hope © 2005 United Bible Societies.
+          </p>
+          <p>
+            Plants and Trees in the Bible © United Bible Societies, 2025. Adapted from: Each
+            According to its Kind: Plants and Trees in the Bible, by Robert Koops © 2012 United Bible
+            Societies.
+          </p>
+          <p>
+            Human-made Things in the Bible © United Bible Societies, 2025. Adapted from: The Works of
+            Their Hands: Man-made Things in the Bible, by Ray Pritz © 2009 United Bible Societies.
+          </p>
+          <p>
+            This work is licensed under a Creative Commons Attribution-ShareAlike 4.0 International
+            License (
+            <a href="https://creativecommons.org/licenses/by-sa/4.0/" {...externalProps}>
+              https://creativecommons.org/licenses/by-sa/4.0/
+            </a>
+            ).
+          </p>
+          <p>
+            Lamp Bible&apos;s <code>ubs_fauna</code>, <code>ubs_flora</code> and{' '}
+            <code>ubs_realia</code>{' '}are adapted editions, licensed under the same licence. They are
+            not endorsed by the United Bible Societies. They were made from{' '}
+            <code>FAUNA_1.1_en.xml</code>, <code>FLORA_1.1_en.xml</code> and{' '}
+            <code>REALIA_1.1_en.xml</code>{' '}in the{' '}
+            <a
+              href="https://github.com/ubsicap/ubs-open-license/tree/9ee37befafbe3d9f0d275d8df1533a3ad6f82fb4/flora-fauna-realia/XML"
+              {...externalProps}
+            >
+              ubsicap/ubs-open-license
+            </a>{' '}
+            repository at commit <code>9ee37befafbe</code>. UBS offers the pictures separately, with
+            their own credits; Lamp Bible does not include them. Download{' '}
+            <a href="https://github.com/mattsbennett/lamp-bible-web/releases/download/tske-1.2/ubs_fauna.lamp">
+              ubs_fauna.lamp
+            </a>{' '}
+            (568 KB),{' '}
+            <a href="https://github.com/mattsbennett/lamp-bible-web/releases/download/tske-1.2/ubs_flora.lamp">
+              ubs_flora.lamp
+            </a>{' '}
+            (550 KB) or{' '}
+            <a href="https://github.com/mattsbennett/lamp-bible-web/releases/download/tske-1.2/ubs_realia.lamp">
+              ubs_realia.lamp
+            </a>{' '}
+            (1.2 MB).
+          </p>
+          <Changes>
+            <p>
+              The pictures are left out, repeated verses are combined, and Scripture is linked in
+              Lamp&apos;s English verse numbering; deuterocanonical references stay as text. Two printed
+              references are corrected from the entry&apos;s own word lists. Five sentences are
+              reworded so that they describe an interpretation or a biblical image rather than teach
+              it.
+            </p>
+            <p>
+              Every change, with the original and new wording, is listed in the{' '}
+              <a href="https://github.com/mattsbennett/lamp-bible-web/releases/tag/tske-1.2" {...externalProps}>
+                release notes
+              </a>{' '}
+              of the standalone downloads.
             </p>
           </Changes>
 
