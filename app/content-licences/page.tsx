@@ -215,7 +215,8 @@ export default function ContentLicences() {
             , and Lamp Bible keeps the archive and its conversion script as a provenance record. Full
             contributor provenance and the original OSIS source are linked from the{' '}
             <a href="https://wiki.crosswire.org/CrossWire_KJV" {...externalProps}>CrossWire KJV project</a>.
-            Lamp Bible does not offer <code>KJV</code> as a standalone website download.
+            Lamp Bible also offers <code>KJV</code>{' '}as a separate download, except in the United
+            Kingdom, the Isle of Man, Jersey and Guernsey.
           </p>
 
           <h3>STEPBible Translators Amalgamated Hebrew OT and Greek NT</h3>
