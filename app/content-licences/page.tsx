@@ -621,7 +621,8 @@ export default function ContentLicences() {
             <a href="https://github.com/mattsbennett/lamp-bible-web/releases/tag/tske-1.2" {...externalProps}>
               standalone downloads
             </a>
-            . Each download is the same edition the apps include.
+            . Each download is the same edition the apps include. The three UBS handbooks can also be
+            downloaded with pictures, which keep their own licences (see below).
           </p>
 
           <h3>Open Bible Dictionary (Lamp edition)</h3>
@@ -733,8 +734,8 @@ export default function ContentLicences() {
             >
               ubsicap/ubs-open-license
             </a>{' '}
-            repository at commit <code>9ee37befafbe</code>. UBS offers the pictures separately, with
-            their own credits; Lamp Bible does not include them. Download{' '}
+            repository at commit <code>9ee37befafbe</code>. The editions the apps include have no
+            pictures. Download{' '}
             <a href="https://github.com/mattsbennett/lamp-bible-web/releases/download/tske-1.2/ubs_fauna.lamp">
               ubs_fauna.lamp
             </a>{' '}
@@ -748,9 +749,48 @@ export default function ContentLicences() {
             </a>{' '}
             (1.2 MB).
           </p>
+          <p>
+            Editions with 633 of UBS&apos;s pictures are separate downloads, with the same text:{' '}
+            <a href="https://github.com/mattsbennett/lamp-bible-web/releases/download/tske-1.2/ubs_fauna-with-pictures.lamp">
+              ubs_fauna-with-pictures.lamp
+            </a>{' '}
+            (64 MB),{' '}
+            <a href="https://github.com/mattsbennett/lamp-bible-web/releases/download/tske-1.2/ubs_flora-with-pictures.lamp">
+              ubs_flora-with-pictures.lamp
+            </a>{' '}
+            (104 MB) and{' '}
+            <a href="https://github.com/mattsbennett/lamp-bible-web/releases/download/tske-1.2/ubs_realia-with-pictures.lamp">
+              ubs_realia-with-pictures.lamp
+            </a>{' '}
+            (109 MB). The pictures come from UBS&apos;s own archives,{' '}
+            <a href="https://d22edu6iq8vokk.cloudfront.net/collections/Fauna.zip" {...externalProps}>
+              Fauna.zip
+            </a>
+            ,{' '}
+            <a href="https://d22edu6iq8vokk.cloudfront.net/collections/Flora.zip" {...externalProps}>
+              Flora.zip
+            </a>{' '}
+            and{' '}
+            <a href="https://d22edu6iq8vokk.cloudfront.net/collections/Realia.zip" {...externalProps}>
+              Realia.zip
+            </a>
+            . Each keeps its own licence, not the handbook&apos;s: public domain, or an open licence
+            (nearly all Creative Commons) that allows adapted copies. Its caption gives the author,
+            the licence with a link to its terms, and where UBS had it from, and{' '}
+            <a href="https://github.com/mattsbennett/lamp-bible-web/releases/download/tske-1.2/ubs-picture-credits.txt">
+              ubs-picture-credits.txt
+            </a>{' '}
+            (93 KB) lists them all.
+          </p>
           <Changes>
             <p>
-              The pictures are left out, repeated verses are combined, and Scripture is linked in
+              The editions the apps include have no pictures. The editions with pictures leave out
+              121 of UBS&apos;s: 79 made with AI, one a duplicate, one a modern cross, and 40 whose
+              licence doesn&apos;t allow this use or whose source or licence couldn&apos;t be
+              confirmed. Pictures over 2,560 pixels are reduced, and all are saved as JPEG XL.
+            </p>
+            <p>
+              In every edition, repeated verses are combined, and Scripture is linked in
               Lamp&apos;s English verse numbering; deuterocanonical references stay as text. Two printed
               references are corrected from the entry&apos;s own word lists. Five sentences are
               reworded so that they describe an interpretation or a biblical image rather than teach

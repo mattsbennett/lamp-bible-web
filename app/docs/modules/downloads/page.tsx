@@ -61,7 +61,8 @@ export default function Page() {
         Seven complete modules that Lamp ships with are free to download as standalone{' '}
         <code>.lamp</code> files, from the same{' '}
         <a href="https://github.com/mattsbennett/lamp-bible-web/releases/tag/tske-1.2">release</a>.
-        Each is the same edition the apps include.
+        Each is the same edition the apps include. The three UBS handbooks can also be downloaded
+        with pictures.
       </p>
       <p>
         <strong>Treasury of Scripture Knowledge, Enhanced</strong> (v1.2): the commentary series
@@ -148,12 +149,45 @@ export default function Page() {
           },
         ]}
       />
+      <p>
+        <strong>The UBS handbooks with pictures:</strong>{' '}the same text as the three above, with
+        633 of UBS&apos;s pictures. Import one in place of the edition without pictures. Each
+        picture keeps its own licence, given in its caption and listed in{' '}
+        <code>ubs-picture-credits.txt</code>. Versions of Lamp Bible released before December 23,
+        2026 import the text and leave the pictures out. The pictures are in the{' '}
+        <code>module_media</code>{' '}table.
+      </p>
+      <DownloadList
+        files={[
+          {
+            label: 'ubs_fauna-with-pictures.lamp',
+            href: 'https://github.com/mattsbennett/lamp-bible-web/releases/download/tske-1.2/ubs_fauna-with-pictures.lamp',
+            size: '64 MB',
+          },
+          {
+            label: 'ubs_flora-with-pictures.lamp',
+            href: 'https://github.com/mattsbennett/lamp-bible-web/releases/download/tske-1.2/ubs_flora-with-pictures.lamp',
+            size: '104 MB',
+          },
+          {
+            label: 'ubs_realia-with-pictures.lamp',
+            href: 'https://github.com/mattsbennett/lamp-bible-web/releases/download/tske-1.2/ubs_realia-with-pictures.lamp',
+            size: '109 MB',
+          },
+          {
+            label: 'ubs-picture-credits.txt',
+            href: 'https://github.com/mattsbennett/lamp-bible-web/releases/download/tske-1.2/ubs-picture-credits.txt',
+            size: '93 KB',
+          },
+        ]}
+      />
       <p className="text-muted">
         Tyndale Open Bible Dictionary Copyright (C) 2023 by Tyndale House Publishers, adapted; the
         three handbooks © United Bible Societies, 2025, adapted; Bible Teaching written for Lamp
         Bible. All are licensed under{' '}
-        <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, and the adapted
-        editions are not endorsed by Tyndale House Publishers or the United Bible Societies. See{' '}
+        <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, apart from the
+        pictures, and the adapted editions are not endorsed by Tyndale House Publishers or the United
+        Bible Societies. See{' '}
         <Link href="/content-licences#bible-dictionaries">Content licences</Link> for the full
         attributions and what was changed.
       </p>
