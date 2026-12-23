@@ -30,9 +30,8 @@ export default function Page() {
         SQLite browser.
       </p>
       <p>
-        Each file is named after the module it holds. Keep the name if you pass one on: on iPhone
-        and iPad the app reads the module’s identifier from it, and refuses a file whose name and
-        contents disagree.
+        Each file is named after the module it holds. The apps read the module’s identifier from
+        inside the file, so a renamed copy still installs as the same module.
       </p>
 
       <Callout title="What is in them">

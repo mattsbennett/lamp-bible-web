@@ -148,7 +148,7 @@ export default function Page() {
           The <Link href="/docs/books">Books</Link> library imports <code>.lamp</code> files and
           compiles book JSON on the device. Other module types require <code>.lamp</code> files;
           see <Link href="/docs/modules/building">Building a .lamp file</Link> to compile JSON. You
-          can also open modules from Files, Mail or a share sheet. If a book or commentary embeds
+          can also open modules from Files, Mail or a share sheet. If a book, commentary or dictionary embeds
           media inside the <code>.lamp</code> file, Lamp extracts it without overwriting existing
           files and shows how many files were added.
         </p>
@@ -209,7 +209,7 @@ export default function Page() {
         <ul>
           <li>
             <strong>Install Module</strong> — install one or more <code>.lamp</code> files. Embedded
-            book or commentary media is extracted without overwriting existing files, and a banner
+            book, commentary or dictionary media is extracted without overwriting existing files, and a banner
             confirms how many files were added.
           </li>
           <li>

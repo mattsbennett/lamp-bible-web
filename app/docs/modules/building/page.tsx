@@ -42,8 +42,10 @@ export default function Page() {
         will not accept. It must be a bare DEFLATE stream.
       </p>
       <p>
-        On iPhone and iPad, the filename supplies the module ID. The app rejects files with rows
-        belonging to another ID. Name a module with ID <code>MYBIBLE</code> as <code>MYBIBLE.lamp</code>.
+        The apps read the module ID from <code>module_format</code>, not the file name, and reject
+        files with rows belonging to another ID. Name a module with ID <code>MYBIBLE</code> as{' '}
+        <code>MYBIBLE.lamp</code>{' '}all the same: in a sync folder, each module’s file is named
+        after its ID.
       </p>
 
       <p>
@@ -112,8 +114,8 @@ conn.close()`}</code>
       </pre>
 
       <p>
-        The module ID goes in three places: <code>module_format</code>, the type’s own metadata
-        row, and the file name. They must all agree. The one exception is a highlight set that
+        The module ID goes in <code>module_format</code> and the type’s own metadata row, which
+        must agree, and names the file. The one exception is a highlight set that
         names itself in <code>meta.setId</code>: its <code>highlight_meta.id</code> holds that
         set ID, and every other place still holds the module ID.
       </p>
@@ -416,9 +418,9 @@ CREATE VIRTUAL TABLE book_sections_fts USING fts5(
 );`}</code>
       </pre>
 
-      <h3>Media files in a shared book or commentary</h3>
+      <h3>Media files in a shared book, commentary or dictionary</h3>
       <p>
-        A book or commentary in a library holds media references only, and its files sync
+        A book, commentary or dictionary in a library holds media references only, and its files sync
         separately. A <code>.lamp</code> being shared may carry the files too, in a{' '}
         <code>module_media</code> table, one row per file:
       </p>

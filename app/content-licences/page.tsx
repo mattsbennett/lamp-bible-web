@@ -780,7 +780,8 @@ export default function ContentLicences() {
             <a href="https://github.com/mattsbennett/lamp-bible-web/releases/download/tske-1.2/ubs-picture-credits.txt">
               ubs-picture-credits.txt
             </a>{' '}
-            (93 KB) lists them all.
+            (93 KB) lists them all. Versions of Lamp Bible released before December 23, 2026 import
+            the text and leave the pictures out.
           </p>
           <Changes>
             <p>

@@ -774,12 +774,12 @@ export default function Page() {
         <code>media</code> array and reference items by ID. Markdown exports store files in a
         neighbouring <code>media/</code> folder with UUID-prefixed names. Shared writing packages
         include media in the ZIP. A compiled <code>.lamp</code> holds the references, and the files
-        sync separately. A book or commentary <code>.lamp</code> being shared may also carry its
+        sync separately. A book, commentary or dictionary <code>.lamp</code> being shared may also carry its
         files, in a <code>module_media</code> table: see{' '}
         <Link href="/docs/modules/building">Building a .lamp file</Link>.
       </p>
       <p>
-        Image formats: JPEG, PNG, GIF, WebP and HEIC. Audio formats: M4A (recommended), MP3, WAV,
+        Image formats: JPEG, JPEG XL, PNG, GIF, WebP and HEIC. Audio formats: M4A (recommended), MP3, WAV,
         AAC and OGG.
       </p>
 
