@@ -111,3 +111,55 @@ signature for each release; the download pages and update feed use these values.
 ## Deployment
 
 Deployed on Vercel. Pushes to `main` deploy automatically.
+
+### The KJV download
+
+Lamp offers the King James Version as a separate download at `/downloads/kjv/<version>/KJV.lamp`,
+and doesn't offer it in the UK, the Isle of Man, Jersey or Guernsey. `proxy.ts` checks the
+visitor's country first, on every host, before and after launch: those four get a 451, a country
+that can't be determined gets a 403, and any other country gets the file. A version that isn't
+there, or any other spelling of the address, gets a 404. `lib/kjv-download.ts` holds the rule. Run
+`npm test` after touching it, `proxy.ts` or `next.config.js`. A deployment keeps its own address,
+so delete any that went out with a broken check.
+
+**How the file gets there.** The file is never committed. It is kept in a private Vercel Blob
+store, and `lib/kjv-releases.json` lists the versions the site serves:
+
+```json
+[{ "version": "3.1-1", "bytes": 1234, "sha256": "<64 lower-case hex digits>" }]
+```
+
+`scripts/fetch-kjv.mjs` runs before `next build` (npm's `prebuild`). In a production deploy it
+fetches `KJV-<version>.lamp` for each entry and puts it under `public/downloads/`. The deploy
+fails, and the live site stays as it was, if a file is missing or its size or SHA-256 differs.
+Previews and local builds carry no file. A build on Vercel that isn't told which environment it is
+for fails. While the list is empty the download isn't offered: nothing is fetched, and the store
+isn't needed.
+
+**Setting up the store**, once, in the Vercel dashboard:
+
+1. Open the `lamp-bible-web` project. Under **Environment Variables**, check that **Enable access
+   to System Environment Variables** is ticked: it sets the `VERCEL_ENV` the script relies on.
+2. Under **Settings › Build and Deployment**, check that the Build Command isn't overridden with
+   `next build`, which would skip the script.
+3. Open **Storage**, select **Create Database**, then **Blob**, then **Continue**, and set the
+   access to **Private**.
+4. Keep the name it offers, `lamp-bible-web-blob`. Leave **Add a read-write token env var to this
+   connection** unticked and the **Custom Environment Variable Prefix** as it is. Select
+   **Create**.
+5. Vercel connects the store to Production and Preview. On the store's **Projects** tab, open the
+   ⋯ menu next to the project, select **Update Project Connection**, and leave only Production.
+   This connection sets `BLOB_STORE_ID`, which the build uses with its own short-lived
+   `VERCEL_OIDC_TOKEN`. There is no secret to copy.
+
+**Adding a version**, the first one included:
+
+1. Get its size and SHA-256 with `stat -f %z KJV.lamp` and `shasum -a 256 KJV.lamp`.
+2. Name a copy `KJV-<version>.lamp` and upload it to the top level of the store, under **Manage
+   Blobs**. Check there that its path is exactly that name.
+3. Add an entry to `lib/kjv-releases.json` and push. Always use a new version, never a changed
+   file under an old one. Keep the old entries: released apps ask for the version they were built
+   with.
+4. Check the live site. `curl -IL https://lampbible.com/downloads/kjv/<version>/KJV.lamp` gives a
+   200 with the right `content-length` and `cache-control: private, no-store`, and a 451 from a UK
+   address. Adding `-H 'x-vercel-ip-country: GB'`, or `US` from the UK, must change neither.

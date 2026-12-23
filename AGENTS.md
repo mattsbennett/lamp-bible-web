@@ -27,6 +27,7 @@ The site documents the apps. It never defines how they behave.
 
 - Build under the build lock: `~/.claude/bin/buildlock --name <session name> -- npm run build`.
 - Lint with `npx eslint app components lib`.
+- Run `npm test` after touching `proxy.ts`, `next.config.js` or the KJV download.
 - Every push to `main` deploys production on Vercel. To check a deploy, run
   `gh api repos/mattsbennett/lamp-bible-web/commits/<sha>/status --jq .state`.
 - Pushing follows core's "Making a change" rule: push without asking once the change has been
@@ -44,6 +45,9 @@ site is served, with `noindex`, on every other host (the vercel.app address and 
   that the apps link to must be added to `openOnPublicHost`.
 - The matcher skips static images by extension. A new kind of static file served from `public/`
   must be added there, or it will redirect to `/`.
+- Never add `lamp` to that list, and keep the KJV check first in `proxy()`: Lamp doesn't offer the
+  KJV download in the UK, and this file is what refuses it, after launch too. Never commit the file.
+  See "The KJV download" in the README.
 - Launch is the owner's call. To launch, set `LAMP_LAUNCHED=1` in Vercel and redeploy.
 
 ## Owner rules
