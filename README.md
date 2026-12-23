@@ -78,8 +78,8 @@ Run `npm run check:modules` before a release; run `npm run sync:modules` when it
 `scripts/build_sample_modules.py` builds one small `.lamp` of each of the nine module types, plus
 the source JSON and the DDL, using only the Python standard library. The documentation uses it
 as a reference implementation. Each sample is named
-`<module id>.lamp`, which the iOS app requires, and carries the `module_format` row the apps read
-first.
+`<module id>.lamp`, as a sync folder names it, and carries the `module_format` row the apps read
+the ID from.
 
 The tables and rows it writes are transcribed from the module compiler in `lamp-bible-core`, the
 Swift package the apps share. That compiler is the source of truth for the format, over the

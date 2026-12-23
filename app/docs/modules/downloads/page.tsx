@@ -152,8 +152,8 @@ export default function Page() {
         <strong>The UBS handbooks with pictures:</strong>{' '}the same text as the three above, with
         633 of UBS&apos;s pictures. Import one in place of the edition without pictures. Each
         picture keeps its own licence, given in its caption and listed in{' '}
-        <code>ubs-picture-credits.txt</code>. Versions of Lamp Bible released before December 23,
-        2026 import the text and leave the pictures out. The pictures are in the{' '}
+        <code>ubs-picture-credits.txt</code>. The pictures need a version of Lamp Bible released
+        after December 22, 2026. The pictures are in the{' '}
         <code>module_media</code>{' '}table.
       </p>
       <DownloadList

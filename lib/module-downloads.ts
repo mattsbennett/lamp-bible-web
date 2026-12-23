@@ -28,7 +28,7 @@ export type ModuleTypeDownloads = {
   summary: string
   /** What the sample module actually contains. */
   sampleContents: string
-  /** The sample's module ID, which is also its file name: the apps require the two to match. */
+  /** The sample's module ID, which also names its file, as a sync folder names it. */
   sampleId: string
   sample: DownloadFile
   source: DownloadFile

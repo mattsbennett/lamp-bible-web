@@ -71,8 +71,9 @@ export default function Page() {
         <li>
           Modules you imported yourself—translations, dictionaries, commentaries, books, plans and
           quizzes (including <Link href="/docs/modules/import-bible">imported Bibles</Link>)—plus
-          reading plans you <Link href="/docs/reading-plans#making-a-plan">created</Link>. Book and
-          commentary images sync with their module and download when a device installs it.
+          reading plans you <Link href="/docs/reading-plans#making-a-plan">created</Link>. Book,
+          commentary and dictionary pictures sync with their module and download when a device
+          installs it.
         </li>
         <li>Slide decks made on a Mac, synced to iPhone and iPad for viewing.</li>
         <li>
@@ -138,6 +139,7 @@ export default function Page() {
 ├── Highlights/              one file per highlight set
 ├── Translations/            modules you imported, by type
 ├── Dictionaries/
+├── DictionaryMedia/         pictures in the dictionaries you imported
 ├── Commentaries/
 ├── CommentaryMedia/         pictures in the commentaries you imported
 ├── Books/

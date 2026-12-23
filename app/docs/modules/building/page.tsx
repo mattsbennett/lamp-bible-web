@@ -159,7 +159,7 @@ conn = sqlite3.connect(path_to_temp_file_containing(data))
 assert conn.execute('PRAGMA integrity_check').fetchone()[0] == 'ok'
 assert conn.execute(
     'SELECT module_type, module_id FROM module_format'
-).fetchall() == [('translation', 'MYBIBLE')]        # one row, matching the file name
+).fetchall() == [('translation', 'MYBIBLE')]        # one row, naming the module
 assert conn.execute('SELECT count(*) FROM verses').fetchone()[0] > 0`}</code>
       </pre>
 
@@ -198,7 +198,7 @@ assert conn.execute('SELECT count(*) FROM verses').fetchone()[0] > 0`}</code>
     format_version TEXT NOT NULL,       -- "1.0"
     module_type TEXT NOT NULL,          -- translation | dictionary | commentary | book |
                                         -- plan | quiz | notes | devotional | highlights
-    module_id TEXT NOT NULL             -- the file name, without .lamp
+    module_id TEXT NOT NULL             -- the module ID, which names the file
 );`}</code>
       </pre>
 
@@ -590,10 +590,10 @@ CREATE TABLE quiz_questions (
             </td>
           </tr>
           <tr>
-            <td>Rejected on iPhone or iPad as containing another module’s rows</td>
+            <td>Rejected as containing another module’s rows</td>
             <td>
-              The file name does not match the module ID. Name it{' '}
-              <code>&lt;module id&gt;.lamp</code>.
+              A table’s rows or the type’s metadata row give a different ID from{' '}
+              <code>module_format</code>. Use the one module ID throughout.
             </td>
           </tr>
           <tr>

@@ -16,9 +16,9 @@ Outputs, all committed to the repo:
     public/modules/samples/<type>/<module id>.json   the source document
     public/modules/sqlite/<type>.sql                 the table definitions
 
-A .lamp file must be named after the module it holds. The iPhone and iPad app
-takes the module ID from the file name and rejects a file whose rows belong to
-a different module.
+A .lamp file is named after the module it holds, as a sync folder names it.
+The apps take the module ID from its module_format row and reject a file whose
+rows belong to a different module.
 
 All sample content is either public domain (CC0 BSB verse text, Strong's glosses)
 or written for this purpose. Nothing here reproduces licensed material.
@@ -604,7 +604,7 @@ def build(kind: str, ddl: str, source: dict, populate) -> None:
         if stale.suffix in ('.json', '.lamp', '.db') and stale.stem != module_id:
             stale.unlink()
 
-    # The file name is the module ID. That is what the apps check it against.
+    # Named after the module ID, as a sync folder names it.
     (out_dir / f'{module_id}.json').write_text(
         json.dumps(source, indent=2, ensure_ascii=False) + '\n'
     )
