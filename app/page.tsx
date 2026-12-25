@@ -281,7 +281,7 @@ function Study() {
                 </div>
                 {/* Enlarged on a laptop, each as far as its smallest text needs and its rows allow,
                     and cut by the panel's foot. */}
-                <div className="mt-auto h-[17rem] overflow-hidden px-6 pt-7 lg:h-[24rem] lg:px-3 xl:h-[29rem] xl:px-[5px]">
+                <div className="mt-auto h-[17rem] overflow-hidden px-6 pt-7 lg:h-[24rem] lg:px-0 xl:h-[29rem]">
                   <div className={`mx-auto ${item.fit}`}>{item.art}</div>
                 </div>
               </li>
