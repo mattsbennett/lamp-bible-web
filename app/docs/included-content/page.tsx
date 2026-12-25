@@ -13,7 +13,7 @@ export default function Page() {
     <DocPage
       href="/docs/included-content"
       title="Bundled content"
-      intro="The offline library in the current release: ten translations, five lexicons, five Bible dictionaries, two cross-reference sets, three reading plans and a quiz module. The King James Version is a free download."
+      intro="The offline library in the current release: ten translations, five lexicons, five Bible dictionaries, two cross-reference sets, three reading plans and a quiz module. The King James Version is a free download where Lamp offers it."
     >
       <h2>Translations</h2>
       <p>
