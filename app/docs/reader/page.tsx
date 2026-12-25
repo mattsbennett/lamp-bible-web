@@ -46,6 +46,11 @@ export default function Page() {
         texts such as Brenton’s Septuagint, and Strong’s-tagged translations are marked.
       </p>
       <p>
+        The King James Version is a free download: find it under{' '}
+        <strong>Available to Download</strong> in the Library’s Bibles. Lamp doesn’t offer it in
+        the United Kingdom, the Isle of Man, Jersey or Guernsey.
+      </p>
+      <p>
         The book picker lists only books included in the active translation. Switching translations
         keeps your current passage where possible, or falls back to the first book in the same
         testament. If a link, search result or plan reading points to a book missing from your

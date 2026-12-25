@@ -26,8 +26,9 @@ export default function Page() {
 
       <Callout title="Included content">
         <p>
-          Eleven translations, five lexicons, two cross-reference sets, three public-domain reading
-          plans and a quiz module are included in the install. See{' '}
+          Ten translations, five lexicons, five Bible dictionaries, two cross-reference sets, three
+          public-domain reading plans and a quiz module are included in the install, and the King
+          James Version is a free download. See{' '}
           <Link href="/docs/included-content">Bundled content</Link> for the full list and rights
           status.
         </p>
@@ -99,10 +100,10 @@ export default function Page() {
         Lexicons.
       </p>
       <p>
-        The Berean Standard Bible and the King James Version carry Strong’s numbers on individual
-        words, as do <code>TAHOT</code> and <code>TAGNT</code>, the Hebrew and Greek texts, and{' '}
-        <code>LXX</code>, the Greek Septuagint. In those translations you can tap a word to open its
-        lexicon entry. Other translations have no word-level lookups.
+        The Berean Standard Bible carries Strong’s numbers on individual words, as do{' '}
+        <code>TAHOT</code> and <code>TAGNT</code>, the Hebrew and Greek texts, <code>LXX</code>, the
+        Greek Septuagint, and the King James Version, a free download. In those translations you
+        can tap a word to open its lexicon entry. Other translations have no word-level lookups.
       </p>
       <p>
         If you never use some of the bundled translations, hide them in the same settings screen

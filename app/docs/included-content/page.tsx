@@ -5,7 +5,7 @@ import { DocPage, Callout, Table } from '@/components/docs/DocPage'
 export const metadata: Metadata = {
   title: 'Bundled content',
   description:
-    'The translations, lexicons, cross-references and reading plans in Lamp Bible, and the rights basis for each.',
+    'The translations, lexicons, Bible dictionaries, cross-references and reading plans in Lamp Bible, and the rights basis for each.',
 }
 
 export default function Page() {
@@ -13,12 +13,12 @@ export default function Page() {
     <DocPage
       href="/docs/included-content"
       title="Bundled content"
-      intro="The offline library in the current release: eleven translations, five lexicons, two cross-reference sets, three reading plans and a quiz module."
+      intro="The offline library in the current release: ten translations, five lexicons, five Bible dictionaries, two cross-reference sets, three reading plans and a quiz module. The King James Version is a free download."
     >
       <h2>Translations</h2>
       <p>
         Rights vary by translation. Strong’s-tagged texts support word-level lexicon lookups:
-        BSB, KJV, the Hebrew <code>TAHOT</code>, Greek <code>TAGNT</code> and Greek Septuagint{' '}
+        BSB, the Hebrew <code>TAHOT</code>, Greek <code>TAGNT</code> and Greek Septuagint{' '}
         <code>LXX</code>. The Hebrew and Greek texts also include morphology.
       </p>
       <p>
@@ -45,14 +45,6 @@ export default function Page() {
             <td>Berean Standard Bible</td>
             <td>Yes</td>
             <td>CC0 1.0</td>
-          </tr>
-          <tr>
-            <td>
-              <code>KJV</code>
-            </td>
-            <td>CrossWire King James Version v3.1</td>
-            <td>Yes</td>
-            <td>Any-purpose grant/GPL source record</td>
           </tr>
           <tr>
             <td>
@@ -149,6 +141,14 @@ export default function Page() {
         licences</Link> for sources, versions, notices and links to the governing terms.
       </p>
 
+      <h3 id="king-james-version">The King James Version</h3>
+      <p>
+        The King James Version, with Strong’s numbers and morphology, is a free download under{' '}
+        <strong>Available to Download</strong> in the Library’s Bibles, except in the United
+        Kingdom, the Isle of Man, Jersey and Guernsey, where Lamp doesn’t offer it. See{' '}
+        <Link href="/content-licences#king-james-version">Content licences</Link> for its notice.
+      </p>
+
       <h2>Lexicons</h2>
 
       <Table>
@@ -206,6 +206,50 @@ export default function Page() {
         dictionary is available under CC BY-SA 4.0. See{' '}
         <Link href="/content-licences#lexicons">Content licences</Link> for the credits, changes
         and a separate download of the UBS dictionary.
+      </p>
+
+      <h2>Bible dictionaries</h2>
+
+      <Table>
+        <thead>
+          <tr>
+            <th>Dictionary</th>
+            <th>Contents</th>
+            <th>Rights basis</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Open Bible Dictionary (Lamp edition)</td>
+            <td>Adapted from the Tyndale Open Bible Dictionary</td>
+            <td>CC BY-SA 4.0</td>
+          </tr>
+          <tr>
+            <td>Bible Teaching</td>
+            <td>50 articles on what the Bible teaches, written for Lamp Bible</td>
+            <td>CC BY-SA 4.0</td>
+          </tr>
+          <tr>
+            <td>Animals in the Bible</td>
+            <td rowSpan={3}>Adapted from the United Bible Societies’ handbooks</td>
+            <td>CC BY-SA 4.0</td>
+          </tr>
+          <tr>
+            <td>Plants and Trees in the Bible</td>
+            <td>CC BY-SA 4.0</td>
+          </tr>
+          <tr>
+            <td>Human-made Things in the Bible</td>
+            <td>CC BY-SA 4.0</td>
+          </tr>
+        </tbody>
+      </Table>
+
+      <p>
+        Some Open Bible Dictionary entries point to Bible Teaching. The three UBS handbooks can also
+        be downloaded with their pictures. See{' '}
+        <Link href="/content-licences#bible-dictionaries">Content licences</Link> for the credits,
+        changes and downloads.
       </p>
 
       <h2>Cross-references</h2>

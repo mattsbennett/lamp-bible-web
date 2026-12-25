@@ -68,9 +68,10 @@ export default function ContentLicences() {
         <header className="border-b border-line pb-8">
           <h1 className="font-serif text-3xl tracking-tight sm:text-4xl">Content licences</h1>
           <p className="mt-3 max-w-3xl text-lg leading-relaxed text-muted">
-            The exact sources and distribution terms for the library bundled with Lamp Bible.
+            The exact sources and distribution terms for the library bundled with Lamp Bible, and
+            for the modules it offers as downloads.
           </p>
-          <p className="mt-3 text-sm text-faint">Last reviewed December 22, 2026.</p>
+          <p className="mt-3 text-sm text-faint">Last reviewed December 24, 2026.</p>
         </header>
 
         <div className="mt-8 xl:hidden">
@@ -123,14 +124,6 @@ export default function ContentLicences() {
                 <td><code>Brenton</code> — Brenton English Septuagint</td>
                 <td>eBible.org <code>eng-Brenton</code> USFM, source files dated October 7, 2026</td>
                 <td><Rights kind="public">Public domain</Rights></td>
-              </tr>
-              <tr>
-                <td><code>KJV</code> — King James Version with Strong&apos;s and morphology</td>
-                <td>CrossWire KJV module v3.1</td>
-                <td>
-                  <Rights kind="grant">CrossWire grant</Rights>
-                  <Note>Any-purpose grant; source metadata also labels it GPL</Note>
-                </td>
               </tr>
               <tr>
                 <td><code>LSG</code> — Louis Segond 1910 (French)</td>
@@ -198,7 +191,14 @@ export default function ContentLicences() {
             <a href="https://ebible.org/eng-web/copyright.htm" {...externalProps}>copyright page</a>.
           </p>
 
-          <h3>CrossWire KJV v3.1 notice</h3>
+          <h3 id="king-james-version">King James Version: a download</h3>
+          <p>
+            <code>KJV</code>, the King James Version with Strong&apos;s numbers and morphology, is not
+            bundled. The apps offer it as a free download, except in the United Kingdom, the Isle of
+            Man, Jersey and Guernsey, where Lamp doesn&apos;t offer it. Its source is the CrossWire KJV
+            module v3.1, and its rights basis is CrossWire&apos;s any-purpose grant; the source
+            metadata also labels it GPL.
+          </p>
           <p>
             The source module states that any copyright in CrossWire&apos;s digital work is held by
             CrossWire Bible Society © 2003–2023 and grants a general public licence to use the text
@@ -208,15 +208,13 @@ export default function ContentLicences() {
             module&apos;s GPL label rather than calling the enhanced dataset public domain.
           </p>
           <p>
-            Lamp Bible converted the SWORD representation to Lamp translation JSON and then to its
-            bundled SQLite database, preserving the biblical wording while changing the container and
+            Lamp Bible converted the SWORD representation to Lamp translation JSON and then to a
+            Lamp module, preserving the biblical wording while changing the container and
             annotation format. The input was CrossWire&apos;s v3.1 module archive, SHA-256{' '}
             <code className="break-all whitespace-normal">873815aa4b4123025616d1f41eae75f412111275f4c3884e36f92d4f46dcba1d</code>
             , and Lamp Bible keeps the archive and its conversion script as a provenance record. Full
             contributor provenance and the original OSIS source are linked from the{' '}
             <a href="https://wiki.crosswire.org/CrossWire_KJV" {...externalProps}>CrossWire KJV project</a>.
-            Lamp Bible also offers <code>KJV</code>{' '}as a separate download, except in the United
-            Kingdom, the Isle of Man, Jersey and Guernsey.
           </p>
 
           <h3>STEPBible Translators Amalgamated Hebrew OT and Greek NT</h3>

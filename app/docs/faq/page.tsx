@@ -49,6 +49,14 @@ export default function Page() {
         over the local network or Tailscale.
       </p>
 
+      <h2>Where is the King James Version?</h2>
+      <p>
+        It is a free download: find it under{' '}
+        <strong>Available to Download</strong> in the Library’s Bibles. Lamp doesn’t offer it in the
+        United Kingdom, the Isle of Man, Jersey or Guernsey. See{' '}
+        <Link href="/docs/included-content#king-james-version">Bundled content</Link>.
+      </p>
+
       <h2>Why isn’t my usual translation there?</h2>
       <p>
         Modern translations are normally protected by copyright and cannot be bundled without

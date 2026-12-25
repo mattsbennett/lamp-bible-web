@@ -20,7 +20,7 @@ export default function WebsitePrivacy() {
           <h1 className="mt-3 font-serif text-3xl tracking-tight sm:text-4xl">
             lampbible.com website privacy
           </h1>
-          <p className="mt-3 text-muted">Last updated August 8, 2026.</p>
+          <p className="mt-3 text-muted">Last updated December 24, 2026.</p>
         </header>
 
         <div className="doc mt-10">
@@ -51,6 +51,16 @@ export default function WebsitePrivacy() {
               Speed Insights data documentation
             </a>
             .
+          </p>
+
+          <h2>Downloads for the apps</h2>
+          <p>
+            The Mac app&apos;s update feed and the King James Version download for the apps are
+            served from this website. Lamp doesn&apos;t offer the KJV in the United Kingdom, the Isle
+            of Man, Jersey or Guernsey, so before sending it the website reads the country Vercel
+            derives from the request&apos;s IP address. Lamp Bible doesn&apos;t record that country or
+            combine it with anything else. See the{' '}
+            <Link href="/privacy/apps">app privacy declaration</Link>.
           </p>
 
           <h2>What this website does not collect</h2>

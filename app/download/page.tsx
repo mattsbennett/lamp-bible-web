@@ -121,7 +121,7 @@ const included = [
   {
     icon: ReaderIcon,
     title: 'A library included',
-    body: 'Eleven translations, five lexicons, two cross-reference sets and three reading plans, ready offline from the first launch.',
+    body: 'Ten translations, five lexicons, five Bible dictionaries, two cross-reference sets and three reading plans, ready offline from the first launch.',
   },
   {
     icon: ModuleIcon,

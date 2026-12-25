@@ -83,7 +83,7 @@ type Feature = {
 const features: Feature[] = [
   {
     title: 'Read and study',
-    body: 'Read eleven public-domain and openly licensed texts in English, Spanish, French, Hebrew and Greek, including the Septuagint. Tap tagged words in the KJV, BSB, Hebrew, Greek or Septuagint to open lexicon entries. Original headings, poetry, paragraphs and red letters are preserved.',
+    body: 'Read ten public-domain and openly licensed texts in English, Spanish, French, Hebrew and Greek, including the Septuagint, and, outside the UK, download the KJV. Tap tagged words in the BSB, KJV, Hebrew, Greek or Septuagint to open lexicon entries. Original headings, poetry, paragraphs and red letters are preserved.',
     href: '/docs/reader',
     icon: ReaderIcon,
     art: <ReaderArt />,
