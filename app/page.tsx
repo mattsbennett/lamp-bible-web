@@ -106,8 +106,8 @@ function Hero() {
           <br className="hidden sm:block" /> with Lamp Bible.
         </h1>
         <p className="mx-auto mt-4 max-w-[34rem] text-[1.05rem] leading-relaxed text-muted sm:text-[1.2rem]">
-          Read the Bible alongside lexicons and commentaries. Follow a reading plan, take notes and
-          draft a talk.
+          Read the Bible alongside lexicons and cross-references. Follow a reading plan, take notes
+          and draft a talk.
         </p>
 
         <div className="mt-7 flex flex-wrap items-center justify-center gap-3 sm:mt-6 sm:gap-4">
@@ -145,16 +145,16 @@ function Hero() {
       </div>
 
       {/* From a tablet up: the Mac window, large enough to read, with the iPhone in front of its
-          lower corner, since iPhone and iPad are what you can download today. */}
-      <div className="relative mx-auto hidden w-fit pb-[10rem] pr-[3.5rem] pt-6 md:block lg:pb-[11rem] xl:pb-[12.5rem] lg:pr-[5rem]">
+          lower-right corner, below the note, since iPhone and iPad are what you can download
+          today. The iPhone runs off the foot of the hero. */}
+      <div className="relative mx-auto hidden w-fit pb-[14.5rem] pr-[4.5rem] pt-6 md:block lg:pb-[18.5rem] lg:pr-[6rem] xl:pb-[23rem] xl:pr-[8rem]">
         <div aria-hidden="true" className="lamplight pointer-events-none absolute -inset-x-24 bottom-0 top-0" />
-        <div className="relative w-[40rem] lg:w-[44rem] lg:[zoom:1.16] xl:[zoom:1.36]">
+        <div className="relative w-[40rem] lg:w-[44rem] lg:[zoom:1.16] xl:[zoom:1.45]">
           <HeroWindowArt />
         </div>
-        {/* Below the note in the study column: over the highlights and the bar at its foot. */}
-        <div className="absolute right-0 top-[19rem] lg:top-[22.5rem] xl:top-[26.5rem]">
-          <div className="w-[19.5rem] [zoom:0.78] lg:[zoom:0.86] xl:[zoom:0.94]">
-            <HeroArt whole height="h-[19rem]" />
+        <div className="absolute right-0 top-[19.5rem] lg:top-[22.5rem] xl:top-[28rem]">
+          <div className="w-[17rem] [zoom:0.85] lg:[zoom:1.1] xl:[zoom:1.4]">
+            <HeroArt height="h-[27rem]" />
           </div>
         </div>
       </div>
@@ -220,16 +220,16 @@ function Study() {
         <SectionHeading
           eyebrow="Study"
           title="Tools for Bible study"
-          intro="Look up words, compare commentary and take notes alongside the passage."
+          intro="Look up words, follow cross-references and take notes alongside the passage."
         />
 
         <div className="mt-12 space-y-6 lg:mt-14">
           <Chapter
-            title="Read with lexicons and commentary"
-            text="Tap a tagged word in the BSB, Hebrew, Greek or Septuagint to open its lexicon entry, or keep commentary and cross-references in a panel that scrolls with the verse you are reading."
+            title="Read with lexicons and cross-references"
+            text="Tap a tagged word in the BSB, Hebrew, Greek or Septuagint to open its lexicon entry, or keep cross-references, and any commentary you add, in a panel that scrolls with the verse you are reading."
             details={['Original headings, poetry, paragraphs and red letters', 'Five lexicons and five Bible dictionaries']}
             link={{ href: '/docs/reader', label: 'The reader' }}
-            art={<PhonePair first={<StudyArt />} second={<ReaderArt />} />}
+            art={<PhonePair lead={<ReaderArt />} other={<StudyArt />} otherFirst />}
           />
           <Chapter
             flip
@@ -237,7 +237,7 @@ function Study() {
             text="Highlight in four styles and any colour, and name colours by topic, such as “Promises” or “Calling”. Add formatted notes to a verse, a range or a whole chapter."
             details={['Organise highlights into sets', 'Notes export as plain Markdown']}
             link={{ href: '/docs/notes', label: 'Notes' }}
-            art={<PhonePair first={<HighlightsArt />} second={<NotesArt />} />}
+            art={<PhonePair lead={<HighlightsArt />} other={<NotesArt />} />}
           />
 
           {/* The smaller tools, each in its own panel, the phones level and cut by the panel's
@@ -266,7 +266,7 @@ function Study() {
                 art: <SyncArt />,
               },
             ].map((item) => (
-              <li key={item.title} className={`${paperPanel} flex w-[82%] shrink-0 snap-start flex-col sm:w-[46%] lg:w-auto`}>
+              <li key={item.title} className={`${paperPanel} flex w-[82%] shrink-0 snap-start flex-col sm:w-[58%] lg:w-auto`}>
                 <div className="px-6 pt-6 sm:px-7 sm:pt-7 lg:px-8 lg:pt-8">
                   <item.icon className="h-6 w-6 text-accent" />
                   <h3 className={`mt-4 ${tileTitle}`}>
@@ -276,7 +276,11 @@ function Study() {
                   </h3>
                   <p className={`mt-1.5 ${body}`}>{item.text}</p>
                 </div>
-                <div className="mt-auto h-[17rem] overflow-hidden px-6 pt-7 lg:h-[18rem]">{item.art}</div>
+                {/* Enlarged on a laptop, so its text is as large as the page's small print, and cut by
+                    the panel's foot. */}
+                <div className="mt-auto h-[17rem] overflow-hidden px-6 pt-7 lg:h-[21rem] lg:px-3 xl:h-[24rem] xl:px-[5px]">
+                  <div className="mx-auto lg:w-[14.5rem] lg:[zoom:1.2] xl:[zoom:1.45]">{item.art}</div>
+                </div>
               </li>
             ))}
           </SnapRow>
@@ -329,17 +333,16 @@ function Chapter({
 }
 
 /**
- * Two iPhones side by side, level, running off the bottom of their panel. Where the column is
- * too narrow for two (a phone, and a small laptop beside the text), only the second shows, at a
- * size its text can be read at.
+ * The iPhone a feature is about, running off the bottom of its panel, large enough to read. On a
+ * tablet, where the panel is one column, a second iPhone stands beside it, level with it.
  */
-function PhonePair({ first, second }: { first: ReactNode; second: ReactNode }) {
+function PhonePair({ lead, other, otherFirst = false }: { lead: ReactNode; other: ReactNode; otherFirst?: boolean }) {
   return (
     <div className="relative mx-auto max-w-[38rem]">
       <div aria-hidden="true" className="lamplight pointer-events-none absolute -inset-10" />
-      <div className="relative mx-auto grid h-[19rem] max-w-[18.5rem] grid-cols-1 gap-6 overflow-hidden sm:h-[20.5rem] sm:max-w-none sm:grid-cols-2 lg:max-w-[18.5rem] lg:grid-cols-1 xl:max-w-none xl:grid-cols-2">
-        <div className="hidden sm:block lg:hidden xl:block">{first}</div>
-        <div>{second}</div>
+      <div className="relative grid h-[19rem] grid-cols-1 gap-6 overflow-hidden sm:h-[20.5rem] sm:grid-cols-2 lg:h-[25rem] lg:grid-cols-1 xl:h-[29rem]">
+        <div className={`hidden sm:block lg:hidden ${otherFirst ? '' : 'sm:order-2'}`}>{other}</div>
+        <div className="mx-auto w-full max-w-[18.5rem] lg:w-[17rem] lg:[zoom:1.2] xl:[zoom:1.47]">{lead}</div>
       </div>
     </div>
   )
@@ -423,28 +426,24 @@ function Analysis() {
     <section id="analysis">
       <div className={`${wrap} ${band}`}>
         <SectionHeading
-          centre
           eyebrow="Word analysis"
           title="See how a word is used"
-          intro="Open word analysis from a lexicon entry or Strong’s search to see how often a word occurs, how it is translated and which words occur alongside it."
+          intro="On iPhone, iPad and Mac, open word analysis from a lexicon entry or Strong’s search to see how often a word occurs, how it is translated and which words occur alongside it."
         />
 
         <figure className="mt-12 lg:mt-14">
-          <div className={`${darkPanel} relative px-5 pt-8 sm:px-10 sm:pt-10 lg:px-12 lg:pt-12`}>
+          {/* The Mac's analysis on its own from a tablet up, large enough to read; the iPhone's on a
+              phone. Each runs off the panel's foot. */}
+          <div className={`${darkPanel} relative px-5 pt-8 sm:px-10 sm:pt-10 lg:px-12 lg:pt-12 xl:px-8`}>
             <div aria-hidden="true" className="lamplight pointer-events-none absolute inset-x-0 -bottom-20 top-10" />
-            <div className="relative mx-auto h-[25rem] w-fit md:h-auto">
-              <div className="relative hidden w-[44rem] md:block md:[zoom:0.86] lg:mr-[6.5rem] lg:w-[46rem] lg:[zoom:1.06] xl:[zoom:1.2]">
-                <MacAnalysisArt />
-              </div>
-              {/* In front of the Mac's verses, running off the panel's foot. */}
-              <div className="relative mx-auto max-w-[18.5rem] md:absolute md:bottom-0 md:right-0 md:w-[18.5rem] md:[zoom:0.8] lg:[zoom:0.9] xl:[zoom:0.96]">
-                <div className="h-[25rem] overflow-hidden md:h-[27rem]">
-                  <AnalysisArt />
-                </div>
-              </div>
+            <div className="relative mx-auto hidden w-[44rem] md:block md:[zoom:0.86] lg:[zoom:1.2] xl:[zoom:1.45]">
+              <MacAnalysisArt />
+            </div>
+            <div className="relative mx-auto h-[25rem] max-w-[18.5rem] overflow-hidden md:hidden">
+              <AnalysisArt />
             </div>
           </div>
-          <figcaption className="mx-auto mt-7 max-w-[40rem] text-balance text-center font-serif text-[1.2rem] leading-[1.5] sm:text-[1.3rem]">
+          <figcaption className="mt-7 max-w-[40rem] text-balance font-serif text-[1.2rem] leading-[1.5] sm:text-[1.3rem]">
             The Berean Standard Bible translates ἀγάπη as “love”{' '}
             <span className="font-semibold">112 of its 116 times</span>, and as “beloved” and “love
             feasts” once each.
@@ -460,7 +459,7 @@ function Analysis() {
             </li>
           ))}
         </ul>
-        <div className="mt-12 text-center">
+        <div className="mt-12">
           <Link href="/docs/search#analysis" className={`text-[1rem] ${textLink}`}>
             Word analysis →
           </Link>
@@ -518,17 +517,23 @@ function Writing() {
         />
 
         {/* Both halves: the iPhone editor in front of the Mac's Slide Studio. */}
-        <div className={`${paperPanel} relative mt-12 px-5 pt-8 sm:px-10 sm:pt-10 lg:mt-14 lg:px-12 lg:pt-12`}>
+        {/* Both halves: the iPhone editor in front of the slide list at the left of the Mac's Slide
+            Studio, so nothing on the slide or in its notes is hidden. */}
+        <div className={`${paperPanel} relative mt-12 px-5 pt-8 sm:px-10 sm:pt-10 lg:mt-14 lg:px-12 lg:pt-12 xl:px-6`}>
           <div aria-hidden="true" className="lamplight pointer-events-none absolute inset-x-0 -bottom-20 top-10" />
           <div className="relative mx-auto flex flex-col md:block lg:w-fit">
-            <div className="relative lg:ml-[11rem] lg:w-[42rem] lg:[zoom:1.06] xl:[zoom:1.18]">
-              <SlideArt />
-              <p className="mt-4 hidden items-center justify-end gap-2.5 pb-10 text-sm text-faint lg:flex">
+            <div className="relative lg:pl-[145px] xl:pl-[182px]">
+              <div className="lg:w-[37rem] lg:[zoom:1.2] xl:[zoom:1.45]">
+                <SlideArt />
+              </div>
+              <p className="mt-4 hidden items-center justify-end gap-2.5 pb-10 text-[0.95rem] text-faint lg:flex">
                 Slide Studio <Badge>{macLabel}</Badge>
               </p>
             </div>
-            <div className="relative mx-auto mt-8 h-[24rem] w-full max-w-[18.5rem] overflow-hidden md:mt-10 md:h-[26rem] lg:absolute lg:bottom-0 lg:left-0 lg:mt-0 lg:h-[30rem] lg:[zoom:0.9] xl:[zoom:0.96]">
-              <PhoneWritingArt />
+            <div className="relative mx-auto mt-8 h-[24rem] w-full max-w-[18.5rem] overflow-hidden md:mt-10 md:h-[26rem] lg:absolute lg:bottom-0 lg:left-0 lg:mt-0 lg:h-[30rem] lg:w-auto lg:max-w-none xl:h-[35rem]">
+              <div className="lg:w-[15.5rem] lg:[zoom:1.05] xl:[zoom:1.3]">
+                <PhoneWritingArt />
+              </div>
             </div>
           </div>
         </div>
@@ -604,9 +609,9 @@ function AI() {
             <PhoneChatArt />
           </div>
         </div>
-        <div className={`${darkPanel} relative mt-10 hidden px-10 pt-10 md:block lg:px-12 lg:pt-12`}>
+        <div className={`${darkPanel} relative mt-10 hidden px-10 pt-10 md:block lg:px-12 lg:pt-12 xl:px-8`}>
           <div aria-hidden="true" className="lamplight pointer-events-none absolute inset-x-0 -bottom-20 top-10" />
-          <div className="relative mx-auto h-[30rem] max-w-3xl overflow-hidden lg:h-[34rem] lg:[zoom:1.12] xl:h-[33rem] xl:[zoom:1.24]">
+          <div className="relative mx-auto h-[30rem] max-w-3xl overflow-hidden lg:h-[34rem] lg:[zoom:1.12] xl:h-[32.5rem] xl:w-[46rem] xl:max-w-none xl:[zoom:1.38]">
             <AgentWorkspaceArt />
           </div>
         </div>
@@ -657,7 +662,7 @@ function Library() {
       link: { href: '/docs/modules', label: 'How modules work' },
     },
     {
-      title: `The ${macLabel}`,
+      title: isMacBeta ? 'The Mac beta' : 'The Mac app',
       text: 'Tabs and separate windows, up to four translations side by side, Go to Anything with ⌘K, and the writing and slide tools, synced with your iPhone and iPad.',
       icon: LaptopIcon,
       link: { href: '/docs/mac', label: 'The Mac app' },
@@ -713,7 +718,8 @@ function Download() {
           Start reading
         </h2>
         <p className={`mx-auto mt-4 max-w-[32rem] ${body}`}>
-          Free on iPhone and iPad, with translations, lexicons, commentaries and plans inside the app.
+          Free on iPhone and iPad, with translations, lexicons, Bible dictionaries, cross-references and
+          reading plans inside the app.
         </p>
 
         <div className="mt-8 flex flex-wrap justify-center gap-4">
