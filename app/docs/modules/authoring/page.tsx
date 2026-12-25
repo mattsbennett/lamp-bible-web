@@ -698,9 +698,9 @@ export default function Page() {
         and settings refer to, so keep it once people are using the module. The name and
         abbreviation are what the reader shows, and need no marker for Strong’s tagging:{' '}
         <code>features.strongs</code> says whether a translation has it. The bundled translations
-        are keyed by their abbreviations (<code>BSB</code>, <code>KJV</code>). Earlier releases
-        keyed the Strong’s-tagged ones with a trailing <code>s</code> (<code>BSBs</code>,{' '}
-        <code>KJVs</code>), and the apps still find notes and highlights saved under those.
+        are keyed by their abbreviations (<code>BSB</code>, <code>ASV</code>). Earlier releases
+        keyed the Strong’s-tagged ones with a trailing <code>s</code> (<code>BSBs</code>), and the
+        apps still find notes and highlights saved under those.
       </p>
 
       <h3>Annotations added at build time</h3>

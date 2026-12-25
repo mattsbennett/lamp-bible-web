@@ -35,7 +35,9 @@ export default function Page() {
         The app collects no personal information and has no analytics or tracking SDK. Optional
         sync connects directly to your iCloud Drive or WebDAV provider.
         On the Mac, update checks — made only if you allow them — download a small feed from this
-        website, which, like any web request, reveals your IP address to its host. This website
+        website, which, like any web request, reveals your IP address to its host. So does the
+        King James Version download, which you start yourself; the website also checks your
+        country before sending it, and Lamp Bible keeps no record of it. This website
         uses Vercel Web Analytics and Speed Insights for aggregate traffic and performance
         measurements. The separate app and website disclosures are in the{' '}
         <Link href="/privacy">privacy policy</Link>.
@@ -44,7 +46,8 @@ export default function Page() {
       <h2>Does it work offline?</h2>
       <p>
         Yes. Bundled and installed content is stored on the device. Optional features use a
-        connection: cloud sync, external links, Mac update checks and AI chat. The presentation
+        connection: cloud sync, external links, Mac update checks, the King James Version download
+        and AI chat. The presentation
         remote uses only the local network, and chats from an iPhone or iPad go only to your Mac,
         over the local network or Tailscale.
       </p>

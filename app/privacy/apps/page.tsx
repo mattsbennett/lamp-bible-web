@@ -78,7 +78,9 @@ export default function AppPrivacy() {
           <p>
             The apps have no Lamp Bible account, advertising, tracking SDK, crash-reporting SDK or
             product analytics. Lamp Bible does not receive your reading activity, library, notes,
-            searches, identifiers, location, contacts, photos, recordings or credentials.
+            searches, identifiers, contacts, photos, recordings or credentials, or your location,
+            apart from the country the website checks before sending the{' '}
+            <a href="#the-king-james-version-download">King James Version download</a>.
           </p>
 
           <h2 id="information-stored-on-your-device">Information stored on your device</h2>

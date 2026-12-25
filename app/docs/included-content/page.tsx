@@ -231,15 +231,17 @@ export default function Page() {
           </tr>
           <tr>
             <td>Animals in the Bible</td>
-            <td rowSpan={3}>Adapted from the United Bible Societies’ handbooks</td>
+            <td>Adapted from the United Bible Societies’ handbooks</td>
             <td>CC BY-SA 4.0</td>
           </tr>
           <tr>
             <td>Plants and Trees in the Bible</td>
+            <td>Adapted from the United Bible Societies’ handbooks</td>
             <td>CC BY-SA 4.0</td>
           </tr>
           <tr>
             <td>Human-made Things in the Bible</td>
+            <td>Adapted from the United Bible Societies’ handbooks</td>
             <td>CC BY-SA 4.0</td>
           </tr>
         </tbody>

@@ -63,6 +63,16 @@ export default function WebsitePrivacy() {
             <Link href="/privacy/apps">app privacy declaration</Link>.
           </p>
 
+          <p>
+            As the host, Vercel also receives every request made to this website, including those
+            from the apps: the IP address, the address requested, the time and the browser or
+            app&apos;s user agent. Vercel processes them under its{' '}
+            <a href="https://vercel.com/legal/privacy-policy" target="_blank" rel="noopener noreferrer">
+              privacy policy
+            </a>
+            .
+          </p>
+
           <h2>What this website does not collect</h2>
           <p>
             The website has no Lamp Bible account, advertising, contact form or payment system.

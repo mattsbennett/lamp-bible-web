@@ -195,10 +195,27 @@ export default function ContentLicences() {
           <p>
             <code>KJV</code>, the King James Version with Strong&apos;s numbers and morphology, is not
             bundled. The apps offer it as a free download, except in the United Kingdom, the Isle of
-            Man, Jersey and Guernsey, where Lamp doesn&apos;t offer it. Its source is the CrossWire KJV
-            module v3.1, and its rights basis is CrossWire&apos;s any-purpose grant; the source
-            metadata also labels it GPL.
+            Man, Jersey and Guernsey, where Lamp doesn&apos;t offer it.
           </p>
+          <Table>
+            <thead>
+              <tr>
+                <th>Module</th>
+                <th>Source and version</th>
+                <th>Rights basis</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>KJV</code> — King James Version with Strong&apos;s and morphology</td>
+                <td>CrossWire KJV module v3.1</td>
+                <td>
+                  <Rights kind="grant">CrossWire grant</Rights>
+                  <Note>Any-purpose grant; source metadata also labels it GPL</Note>
+                </td>
+              </tr>
+            </tbody>
+          </Table>
           <p>
             The source module states that any copyright in CrossWire&apos;s digital work is held by
             CrossWire Bible Society © 2003–2023 and grants a general public licence to use the text
@@ -584,7 +601,7 @@ export default function ContentLicences() {
               </tr>
               <tr>
                 <td>Animals in the Bible (adapted)</td>
-                <td rowSpan={3}>
+                <td>
                   <a href="https://github.com/ubsicap/ubs-open-license" {...externalProps}>
                     UBS Open License
                   </a>{' '}
@@ -599,6 +616,12 @@ export default function ContentLicences() {
               <tr>
                 <td>Plants and Trees in the Bible (adapted)</td>
                 <td>
+                  <a href="https://github.com/ubsicap/ubs-open-license" {...externalProps}>
+                    UBS Open License
+                  </a>{' '}
+                  repository, upstream commit <code>9ee37befafbe</code>, English text only
+                </td>
+                <td>
                   <Rights kind="open">
                     <a href="https://creativecommons.org/licenses/by-sa/4.0/" {...externalProps}>CC BY-SA 4.0</a>
                   </Rights>
@@ -606,6 +629,12 @@ export default function ContentLicences() {
               </tr>
               <tr>
                 <td>Human-made Things in the Bible (adapted)</td>
+                <td>
+                  <a href="https://github.com/ubsicap/ubs-open-license" {...externalProps}>
+                    UBS Open License
+                  </a>{' '}
+                  repository, upstream commit <code>9ee37befafbe</code>, English text only
+                </td>
                 <td>
                   <Rights kind="open">
                     <a href="https://creativecommons.org/licenses/by-sa/4.0/" {...externalProps}>CC BY-SA 4.0</a>
