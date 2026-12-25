@@ -9,7 +9,7 @@ import { OnThisPage, OnThisPageFolded } from '@/components/docs/OnThisPage'
 export const metadata: Metadata = {
   title: 'Content licences',
   description:
-    'Sources, copyright status, licences, notices and downloads for content bundled with Lamp Bible.',
+    'Sources, copyright status, licences, notices and downloads for content bundled with Lamp Bible, and for the modules it offers as downloads.',
 }
 
 const externalProps = { target: '_blank', rel: 'noopener noreferrer' } as const
