@@ -260,8 +260,9 @@ export default function Page() {
 
         <h3>Reading beside the text</h3>
         <p>
-          The reader’s tool panel lists your writing collections by name (My Writing first) so any
-          document can sit beside the passage it discusses.
+          Pin a writing in the reader’s tool panel, with the pin in its header (
+          <strong>Choose…</strong> → <strong>Writing</strong>), so it sits beside the passage it
+          discusses. See <Link href="/docs/reader">The reader</Link>.
         </p>
       </Platform>
 

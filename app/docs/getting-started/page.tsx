@@ -88,8 +88,7 @@ export default function Page() {
         </tbody>
       </Table>
       <p>
-        See <Link href="/docs/reading-plans">Reading plans</Link>.
-        {' '}For Mac setup, see <Link href="/docs/mac">Get started on Mac</Link>. Connect both apps to the same sync location to share a library.
+        For Mac setup, see <Link href="/docs/mac">Get started on Mac</Link>. Connect both apps to the same sync location to share a library.
       </p>
 
       <h2>Choose your translation</h2>
