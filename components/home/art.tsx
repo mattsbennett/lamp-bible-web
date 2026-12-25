@@ -1481,7 +1481,9 @@ export function SyncArt() {
   const sectionHeader = 'px-[22px] pb-[5px] pt-[12px] text-[10.5px] font-semibold opacity-75'
   return (
     <Art label="iPhone Settings scrolled to Sync: Sync Method iCloud Drive, connected, the Modules row reading twelve modules, and a Sync Now button.">
-      <Phone className="!bg-[var(--sys-grouped)]">
+      {/* Taller on a laptop, where the home page enlarges it less than its neighbours, so it still
+          reaches the foot of its panel. */}
+      <Phone height="h-[330px] lg:h-[400px]" className="!bg-[var(--sys-grouped)]">
         <div className="mx-[11px] mt-[6px] flex items-center gap-[9px] rounded-b-[14px] bg-[var(--sys-cell)] px-[12px] pb-[8px] pt-[6px]">
           <IconTile name="characterBookClosedFill" colour="#5856d6" />
           <div className="min-w-0 leading-tight">

@@ -2,7 +2,7 @@ export const site = {
   name: 'Lamp Bible',
   tagline: 'Read, study and write with Lamp Bible.',
   description:
-    'A free offline Bible reader with reading plans, notes, writing, highlights, lexicons and commentaries. No account required.',
+    'A free offline Bible reader with reading plans, notes, writing, highlights, lexicons and cross-references. No account required.',
   url: 'https://lampbible.com',
   appStoreUrl: 'https://apps.apple.com/us/app/lamp-bible/id6476050185',
   issuesUrl: 'https://github.com/mattsbennett/lamp-bible-ios/issues',

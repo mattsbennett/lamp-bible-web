@@ -250,6 +250,7 @@ function Study() {
                 href: '/docs/reading-plans',
                 icon: PlanIcon,
                 art: <PlansArt />,
+                fit: 'lg:w-[16rem] lg:[zoom:1.09] xl:[zoom:1.33]',
               },
               {
                 title: 'Search your library',
@@ -257,6 +258,7 @@ function Study() {
                 href: '/docs/search',
                 icon: SearchIcon,
                 art: <SearchArt />,
+                fit: 'lg:w-[16rem] lg:[zoom:1.05] xl:[zoom:1.28]',
               },
               {
                 title: 'Optional sync',
@@ -264,6 +266,7 @@ function Study() {
                 href: '/docs/sync',
                 icon: SyncIcon,
                 art: <SyncArt />,
+                fit: 'lg:w-[16.5rem] lg:[zoom:1.05] xl:[zoom:1.25]',
               },
             ].map((item) => (
               <li key={item.title} className={`${paperPanel} flex w-[82%] shrink-0 snap-start flex-col sm:w-[58%] lg:w-auto`}>
@@ -276,10 +279,10 @@ function Study() {
                   </h3>
                   <p className={`mt-1.5 ${body}`}>{item.text}</p>
                 </div>
-                {/* Enlarged on a laptop, so its text is as large as the page's small print, and cut by
-                    the panel's foot. */}
-                <div className="mt-auto h-[17rem] overflow-hidden px-6 pt-7 lg:h-[21rem] lg:px-3 xl:h-[24rem] xl:px-[5px]">
-                  <div className="mx-auto lg:w-[14.5rem] lg:[zoom:1.2] xl:[zoom:1.45]">{item.art}</div>
+                {/* Enlarged on a laptop, each as far as its smallest text needs and its rows allow,
+                    and cut by the panel's foot. */}
+                <div className="mt-auto h-[17rem] overflow-hidden px-6 pt-7 lg:h-[24rem] lg:px-3 xl:h-[29rem] xl:px-[5px]">
+                  <div className={`mx-auto ${item.fit}`}>{item.art}</div>
                 </div>
               </li>
             ))}
@@ -340,7 +343,7 @@ function PhonePair({ lead, other, otherFirst = false }: { lead: ReactNode; other
   return (
     <div className="relative mx-auto max-w-[38rem]">
       <div aria-hidden="true" className="lamplight pointer-events-none absolute -inset-10" />
-      <div className="relative grid h-[19rem] grid-cols-1 gap-6 overflow-hidden sm:h-[20.5rem] sm:grid-cols-2 lg:h-[25rem] lg:grid-cols-1 xl:h-[29rem]">
+      <div className="relative grid h-[19rem] grid-cols-1 gap-6 overflow-hidden sm:h-[20.5rem] sm:grid-cols-2 lg:h-[24.5rem] lg:grid-cols-1 xl:h-[29rem]">
         <div className={`hidden sm:block lg:hidden ${otherFirst ? '' : 'sm:order-2'}`}>{other}</div>
         <div className="mx-auto w-full max-w-[18.5rem] lg:w-[17rem] lg:[zoom:1.2] xl:[zoom:1.47]">{lead}</div>
       </div>
@@ -420,7 +423,7 @@ const analysisParts: Array<{ title: string; text: string; icon: IconComponent }>
   },
 ]
 
-/** The Strong's analysis as the page's centrepiece: the Mac's charts, the iPhone's sheet in front. */
+/** The Strong's analysis: the Mac's Search window from a tablet up, the iPhone's sheet on a phone. */
 function Analysis() {
   return (
     <section id="analysis">
@@ -444,9 +447,9 @@ function Analysis() {
             </div>
           </div>
           <figcaption className="mt-7 max-w-[40rem] text-balance font-serif text-[1.2rem] leading-[1.5] sm:text-[1.3rem]">
-            The Berean Standard Bible translates ἀγάπη as “love”{' '}
-            <span className="font-semibold">112 of its 116 times</span>, and as “beloved” and “love
-            feasts” once each.
+            In the Berean Standard Bible, ἀγάπη occurs 116 times, in 106 verses and 24 of the New
+            Testament’s 27 books, and most often in 1 John:{' '}
+            <span className="font-semibold">18 times</span>.
           </figcaption>
         </figure>
 
