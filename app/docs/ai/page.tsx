@@ -106,6 +106,12 @@ export default function Page() {
           <code>PATH</code>.
         </p>
         <p>
+          For OpenCode and Antigravity, <strong>Connect…</strong> runs the tool’s sign-in command in
+          a terminal sheet. Each tool’s own command also works in Terminal: <code>codex login</code>,{' '}
+          <code>claude auth login</code>, <code>opencode auth login</code> or{' '}
+          <code>agy acp --login</code>.
+        </p>
+        <p>
           When an update is available, click <strong>Update…</strong> to run the tool’s update
           command in a terminal sheet (or <strong>Check for Update…</strong> if the version cannot
           be checked automatically). For Claude Code, Codex and OpenCode, Settings and empty chats

@@ -136,7 +136,10 @@
    * #DB344A, #EF4F63 dark) and Lamp's palette from lamp-bible-core. Scoped to
    * the illustrations so the site's paper-and-flame theme stays the site's.
    */
-  .app-ui {
+  /* On a paper section (.surface-paper) the drawings take the apps' light appearance whatever the
+     system's: the second selector outranks the dark block below. */
+  .app-ui,
+  .surface-paper .app-ui {
     --sys-bg: #ffffff;
     --sys-bg2: #f2f2f7;
     --sys-grouped: #f2f2f7;
@@ -611,6 +614,62 @@
   .doc strong {
     font-weight: 600;
   }
+}
+
+/*
+ * The homepage's book-paper sections: the light theme's warm paper, a step deeper than the light
+ * canvas, in light and dark mode alike, so the page alternates candlelit dark with paper.
+ */
+.surface-paper {
+  --bg: #f6f2ea;
+  --bg-raised: #fffdf9;
+  --bg-sunken: #efe9df;
+  --text: #1b1716;
+  --text-muted: #504945;
+  --text-faint: #6f6560;
+  --line: #e4ddd2;
+  --line-strong: #d3c9bb;
+  --accent: #b8323e;
+  --accent-soft: #f5e3e1;
+  --art-shadow: 0 34px 60px -34px rgb(60 36 16 / 0.5), 0 2px 6px rgb(60 36 16 / 0.06);
+  color-scheme: light;
+  background-color: var(--bg);
+  color: var(--text);
+}
+
+/* The homepage's running text, a step lighter in dark mode than the docs' muted grey. */
+@media (prefers-color-scheme: dark) {
+  .home {
+    --text-muted: #cbc3bd;
+    --text-faint: #a0968f;
+  }
+}
+
+/* No paragraph or list item on the homepage ends on one short word alone. */
+.home p,
+.home li,
+.home dd {
+  /* The style alone: the text-wrap shorthand would undo a whitespace-nowrap. */
+  text-wrap-style: pretty;
+}
+
+/* Lamplight: a warm glow behind a drawing, the flame's red over a faint amber. */
+.lamplight {
+  background:
+    radial-gradient(closest-side, rgb(232 150 72 / 0.13), transparent),
+    radial-gradient(60% 55% at 50% 45%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 72%);
+  filter: blur(8px);
+}
+
+.surface-paper .lamplight {
+  background:
+    radial-gradient(closest-side, rgb(232 160 80 / 0.22), transparent),
+    radial-gradient(60% 55% at 50% 45%, rgb(196 55 70 / 0.08), transparent 72%);
+}
+
+/* A phone drawing that runs on past what is shown fades out, rather than stopping at an edge. */
+.fade-foot {
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 5.5rem), transparent);
 }
 
 /* A soft radial glow used behind the hero, echoing the lamp flame. */

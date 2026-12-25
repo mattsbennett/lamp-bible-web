@@ -7,12 +7,10 @@ import { AppStoreBadge, MacDownloadButton } from '@/components/DownloadButtons'
 import {
   AgentWorkspaceArt,
   AnalysisArt,
-  ExternalAppsArt,
   HeroArt,
-  HeroLaptopArt,
+  HeroWindowArt,
   HighlightsArt,
   MacAnalysisArt,
-  MacEditorArt,
   NotesArt,
   PhoneChatArt,
   PhoneWritingArt,
@@ -25,170 +23,69 @@ import {
 } from '@/components/home/art'
 import {
   AgentIcon,
-  AnalysisIcon,
-  AtomIcon,
-  BellIcon,
   ChatIcon,
   CheckIcon,
-  CodeIcon,
-  CompanionIcon,
-  CompassIcon,
-  FolderIcon,
+  ExportIcon,
   FootnoteIcon,
   FormsIcon,
-  FullScreenIcon,
-  HighlightIcon,
   HistoryIcon,
   type IconComponent,
+  LaptopIcon,
   MicIcon,
   ModuleIcon,
-  NetworkIcon,
-  NoteIcon,
-  OnDeviceIcon,
-  PairedIcon,
-  PanelIcon,
+  NoAccountIcon,
+  OfflineIcon,
   PlanIcon,
   PlugIcon,
-  ReaderIcon,
   RemoteIcon,
   RenderingIcon,
   SearchIcon,
   SeptuagintIcon,
   ShareIcon,
-  SkillIcon,
-  SlidersIcon,
   SlidesIcon,
   SyncIcon,
   TableIcon,
-  TerminalIcon,
-  VersesIcon,
-  WindowsIcon,
+  TagIcon,
 } from '@/components/home/icons'
 import { hasMacDownload, isMacBeta, macLabel, macRelease, site } from '@/lib/site'
 import { EmailLink } from '@/components/EmailLink'
+import { SnapRow } from '@/components/home/SnapRow'
 
-type Feature = {
-  title: string
-  body: string
-  href?: string
-  icon: IconComponent
-  art: ReactNode
-  /** Grid span: `wide` takes two columns and sets the art beside the text on large screens. */
-  span?: 'wide' | 'full-small'
-  badge?: string
-  /** The art runs off the bottom of the card, as an iPhone cut off at the edge. */
-  bleed?: boolean
-}
+/** The page's measure: one width for every section, so the chapters line up down the page. */
+const wrap = 'mx-auto max-w-6xl px-5 sm:px-8'
 
-const features: Feature[] = [
-  {
-    title: 'Read and study',
-    body: 'Read ten public-domain and openly licensed texts in English, Spanish, French, Hebrew and Greek, including the Septuagint, and download the KJV where Lamp offers it. Tap tagged words in the BSB, KJV, Hebrew, Greek or Septuagint to open lexicon entries. Original headings, poetry, paragraphs and red letters are preserved.',
-    href: '/docs/reader',
-    icon: ReaderIcon,
-    art: <ReaderArt />,
-    bleed: true,
-    span: 'wide',
-  },
-  {
-    title: 'Study tools beside the text',
-    body: 'Keep commentary, cross-references, notes or drafts in a panel beside the passage, scrolling with the verse you are reading.',
-    href: '/docs/reader',
-    icon: PanelIcon,
-    art: <StudyArt />,
-    bleed: true,
-  },
-  {
-    title: 'Reading plans',
-    body: 'Follow one of three Companion plans or make your own. Track your progress, estimate reading time, and use reminders and a Home Screen widget.',
-    href: '/docs/reading-plans',
-    icon: PlanIcon,
-    art: <PlansArt />,
-    bleed: true,
-  },
-  {
-    title: 'Named highlights',
-    body: 'Highlight in four styles and any colour. Organise highlights into sets and name colours by topic, such as “Promises” or “Calling”.',
-    href: '/docs/highlights',
-    icon: HighlightIcon,
-    art: <HighlightsArt />,
-    bleed: true,
-  },
-  {
-    title: 'Verse and chapter notes',
-    body: 'Add formatted notes to a verse, a range or a whole chapter. Notes sit beside the passage and export as plain Markdown.',
-    href: '/docs/notes',
-    icon: NoteIcon,
-    art: <NotesArt />,
-    bleed: true,
-  },
-  // Sync sits before Search so that Search leads straight into the analysis card after the grid.
-  {
-    title: 'Optional sync',
-    body: 'Keep your library on one device, or sync through iCloud Drive or your own WebDAV server.',
-    href: '/docs/sync',
-    icon: SyncIcon,
-    art: <SyncArt />,
-    bleed: true,
-    span: 'full-small',
-  },
-  {
-    title: 'Search your library',
-    body: 'Search your library and personal work by word, partial word, phrase or Strong’s number. Filter by book, module, tag or highlight theme, colour or style.',
-    href: '/docs/search',
-    icon: SearchIcon,
-    art: <SearchArt />,
-    bleed: true,
-    span: 'wide',
-  },
-]
+/** A section's padding. */
+const band = 'py-[4.5rem] sm:py-24 lg:py-28'
 
-/** What the Strong's analysis shows, on iPhone, iPad and Mac. */
-const analysisParts: Array<{ title: string; body: string; icon: IconComponent }> = [
-  {
-    title: 'Translated as',
-    body: 'Compare English translations by frequency in a chart or list.',
-    icon: RenderingIcon,
-  },
-  {
-    title: 'Forms and grammar',
-    body: 'See the Hebrew or Greek forms and their grammatical parsing.',
-    icon: FormsIcon,
-  },
-  {
-    title: 'By book',
-    body: 'Compare occurrences by book, highlighting where the word appears unusually often or rarely.',
-    icon: ShareIcon,
-  },
-  {
-    title: 'Found with',
-    body: 'Find words that appear in the same verses, ranked by statistical confidence. Tap any word to study it.',
-    icon: CompanionIcon,
-  },
-  {
-    title: 'Every verse',
-    body: 'Tap a translation or book to filter the matching verses, with the word highlighted.',
-    icon: VersesIcon,
-  },
-  {
-    title: 'In the Septuagint',
-    body: 'Compare a Greek word’s use in the Old and New Testaments, and see which Hebrew words it translates.',
-    icon: SeptuagintIcon,
-  },
-]
+/** Running text, the same in every section. */
+const body = 'text-[1.0625rem] leading-[1.6] text-muted'
+
+/** A tile's title, the same in every grid. */
+const tileTitle = 'text-[1rem] font-semibold leading-snug sm:text-[1.125rem]'
+
+/** A tile's text: compact in a phone's two columns, running text from a tablet up. */
+const tileBody = 'text-[0.95rem] leading-[1.5] text-muted sm:text-[1.0625rem] sm:leading-[1.6]'
+
+/** A warm panel on paper: the drawings sit inside it and run off its bottom edge. */
+const paperPanel = 'overflow-hidden rounded-[28px] border border-[rgb(28_22_18/0.07)] bg-[#efe7db]'
+
+/** A raised panel on the dark ground. */
+const darkPanel = 'overflow-hidden rounded-[28px] border border-line bg-raised'
+
+const textLink = 'font-medium text-accent hover:underline hover:underline-offset-4'
 
 export default function Home() {
   return (
     <>
       <SiteHeader />
-      <main>
+      <main className="home overflow-x-clip">
         <Hero />
-        <Features />
+        <Facts />
+        <Study />
+        <Analysis />
         <Writing />
-        <AIFeatures />
-        <MacFeatures />
-        <Modules />
-        <Privacy />
+        <AI />
+        <Library />
         <Download />
       </main>
       <SiteFooter />
@@ -198,751 +95,640 @@ export default function Home() {
 
 function Hero() {
   return (
-    <section className="hero-glow border-b border-line">
-      <div className="mx-auto grid max-w-6xl gap-12 px-5 pt-14 sm:px-8 sm:pt-20 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:items-center lg:gap-10 lg:py-24">
-        <div>
-          <div className="flex items-center gap-3">
-            <Image
-              src="/lampicon.png"
-              alt=""
-              width={96}
-              height={96}
-              className="h-10 w-10 rounded-[22%] ring-1 ring-black/10 shadow-[0_8px_18px_-8px_rgba(28,18,8,0.5)]"
-              priority
-            />
-            <p className="text-sm font-medium uppercase tracking-[0.18em] text-accent">
-              Bible reading companion
-            </p>
-          </div>
-          <h1 className="mt-6 font-serif text-4xl leading-[1.1] tracking-tight sm:text-5xl lg:text-[2.6rem] xl:text-[3rem]">
-            Read, study and write
-            {/* Broken only where the line is long enough to hold each half whole. */}
-            <br className="hidden sm:block" /> with Lamp Bible.
-          </h1>
-          <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted">
-            Read the Bible alongside lexicons and commentaries. Follow a reading plan, take notes
-            and draft a talk. Your library works offline, needs no account and can be exported.
-          </p>
+    <section className="hero-glow relative overflow-hidden">
+      <div className={`${wrap} pt-8 text-center sm:pt-7`}>
+        <p className="hidden text-[0.8rem] font-semibold uppercase tracking-[0.2em] text-accent sm:block">
+          Bible reading companion
+        </p>
+        <h1 className="mx-auto max-w-4xl text-balance font-serif text-[2.6rem] leading-[1.04] tracking-[-0.02em] sm:mt-3.5 sm:text-6xl lg:text-[4.25rem]">
+          Read, study and write
+          {/* Broken only where the line is long enough to hold each half whole. */}
+          <br className="hidden sm:block" /> with Lamp Bible.
+        </h1>
+        <p className="mx-auto mt-4 max-w-[34rem] text-[1.05rem] leading-relaxed text-muted sm:text-[1.2rem]">
+          Read the Bible alongside lexicons and commentaries. Follow a reading plan, take notes and
+          draft a talk.
+        </p>
 
-          <div className="mt-9 flex flex-wrap items-center gap-4">
-            <AppStoreBadge priority />
-            {hasMacDownload && <MacDownloadButton />}
-            {!hasMacDownload && (
-              <Link
-                href="/docs"
-                className="rounded-full border border-line-strong px-5 py-3 text-sm font-medium transition-colors hover:bg-sunken"
-              >
-                Read the docs
-              </Link>
-            )}
-          </div>
-
-          <p className="mt-5 text-sm text-faint">
-            {hasMacDownload ? (
-              <>
-                Free. {isMacBeta ? 'The Mac app is in beta and requires' : 'Mac requires'}{' '}
-                {macRelease.minimumOS}.{' '}
-                <Link href="/docs" className="text-muted underline-offset-4 hover:underline">
-                  Read the docs →
-                </Link>
-              </>
-            ) : (
-              'Free. A Mac beta is on its way.'
-            )}
-          </p>
+        <div className="mt-7 flex flex-wrap items-center justify-center gap-3 sm:mt-6 sm:gap-4">
+          <AppStoreBadge priority />
+          {hasMacDownload ? (
+            <MacDownloadButton />
+          ) : (
+            <Link
+              href="#features"
+              className="inline-flex h-[53px] w-[160px] items-center justify-center rounded-[11px] border border-line-strong text-[0.95rem] font-medium transition-colors hover:bg-raised"
+            >
+              See the features
+            </Link>
+          )}
         </div>
 
-        {/* On a phone or tablet, the phone, rising from the hero's bottom edge as the feature
-            cards' phones do; on a wide screen, the Mac. */}
-        <div className="self-end lg:hidden">
-          <HeroArt />
+        <p className="mt-3 text-sm text-faint">
+          {hasMacDownload ? (
+            <>
+              Free on iPhone and iPad.{' '}
+              {isMacBeta ? 'The Mac app is in beta and requires' : 'Mac requires'} {macRelease.minimumOS}.
+            </>
+          ) : (
+            'Free on iPhone and iPad. A Mac beta is on its way.'
+          )}
+        </p>
+      </div>
+
+      {/* On a phone, the iPhone, running off the bottom of the hero. */}
+      <div className="relative mx-auto mt-8 max-w-[20.5rem] px-2 md:hidden">
+        <div aria-hidden="true" className="lamplight pointer-events-none absolute -inset-x-16 -top-10 bottom-0" />
+        <div className="relative">
+          <HeroArt height="h-[440px]" />
         </div>
-        <div className="hidden lg:block">
-          <HeroLaptopArt />
+      </div>
+
+      {/* From a tablet up: the Mac window, large enough to read, with the iPhone in front of its
+          lower corner, since iPhone and iPad are what you can download today. */}
+      <div className="relative mx-auto hidden w-fit pb-[10rem] pr-[3.5rem] pt-6 md:block lg:pb-[11rem] xl:pb-[12.5rem] lg:pr-[5rem]">
+        <div aria-hidden="true" className="lamplight pointer-events-none absolute -inset-x-24 bottom-0 top-0" />
+        <div className="relative w-[40rem] lg:w-[44rem] lg:[zoom:1.16] xl:[zoom:1.36]">
+          <HeroWindowArt />
+        </div>
+        {/* Below the note in the study column: over the highlights and the bar at its foot. */}
+        <div className="absolute right-0 top-[19rem] lg:top-[22.5rem] xl:top-[26.5rem]">
+          <div className="w-[19.5rem] [zoom:0.78] lg:[zoom:0.86] xl:[zoom:0.94]">
+            <HeroArt whole height="h-[19rem]" />
+          </div>
         </div>
       </div>
     </section>
   )
 }
 
-function Features() {
+/** What anyone deciding wants to know first, as plain facts. */
+function Facts() {
+  const facts: Array<{ label: string; icon: IconComponent }> = [
+    { label: 'Free', icon: TagIcon },
+    { label: 'Works offline', icon: OfflineIcon },
+    { label: 'No account or tracking', icon: NoAccountIcon },
+    { label: 'Exports to Markdown', icon: ExportIcon },
+  ]
   return (
-    <section id="features" className="border-b border-line">
-      <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-24">
+    <section aria-label="At a glance" className="border-y border-line bg-sunken">
+      <ul className={`${wrap} grid grid-cols-2 gap-x-4 py-4 sm:py-5 lg:flex lg:justify-between lg:py-0`}>
+        {facts.map(({ label, icon: Icon }) => (
+          <li
+            key={label}
+            className="flex items-center gap-3 border-line py-2.5 text-[0.98rem] sm:justify-center lg:flex-1 lg:whitespace-nowrap lg:border-l lg:px-4 lg:py-6 lg:first:border-l-0"
+          >
+            <Icon className="h-5 w-5 shrink-0 text-accent" />
+            {label}
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
+}
+
+function Eyebrow({ children }: { children: ReactNode }) {
+  return <p className="text-[0.8rem] font-semibold uppercase tracking-[0.18em] text-accent">{children}</p>
+}
+
+function SectionHeading({
+  eyebrow,
+  title,
+  intro,
+  centre = false,
+}: {
+  eyebrow: string
+  title: string
+  intro: ReactNode
+  centre?: boolean
+}) {
+  return (
+    <div className={centre ? 'mx-auto max-w-3xl text-center' : 'max-w-3xl'}>
+      <Eyebrow>{eyebrow}</Eyebrow>
+      <h2 className="mt-4 text-balance font-serif text-[2.2rem] leading-[1.06] tracking-[-0.02em] sm:text-[3rem] lg:text-[3.35rem]">
+        {title}
+      </h2>
+      <p className={`mt-5 max-w-[38rem] ${body} ${centre ? 'mx-auto' : ''}`}>{intro}</p>
+    </div>
+  )
+}
+
+function Study() {
+  return (
+    <section id="features" className="surface-paper">
+      <div className={`${wrap} ${band}`}>
         <SectionHeading
-          eyebrow="Features"
+          eyebrow="Study"
           title="Tools for Bible study"
-          body="Look up words, compare commentary and take notes alongside the passage."
+          intro="Look up words, compare commentary and take notes alongside the passage."
         />
 
-        <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {features.map((feature) => (
-            <FeatureCard key={feature.title} feature={feature} />
-          ))}
-          <AnalysisCard />
+        <div className="mt-12 space-y-6 lg:mt-14">
+          <Chapter
+            title="Read with lexicons and commentary"
+            text="Tap a tagged word in the BSB, Hebrew, Greek or Septuagint to open its lexicon entry, or keep commentary and cross-references in a panel that scrolls with the verse you are reading."
+            details={['Original headings, poetry, paragraphs and red letters', 'Five lexicons and five Bible dictionaries']}
+            link={{ href: '/docs/reader', label: 'The reader' }}
+            art={<PhonePair first={<StudyArt />} second={<ReaderArt />} />}
+          />
+          <Chapter
+            flip
+            title="Highlights and notes beside the passage"
+            text="Highlight in four styles and any colour, and name colours by topic, such as “Promises” or “Calling”. Add formatted notes to a verse, a range or a whole chapter."
+            details={['Organise highlights into sets', 'Notes export as plain Markdown']}
+            link={{ href: '/docs/notes', label: 'Notes' }}
+            art={<PhonePair first={<HighlightsArt />} second={<NotesArt />} />}
+          />
+
+          {/* The smaller tools, each in its own panel, the phones level and cut by the panel's
+              edge. On a phone they scroll sideways. */}
+          <SnapRow label="More study tools">
+            {[
+              {
+                title: 'Reading plans',
+                text: 'Follow one of three Companion plans or make your own, with reminders and a Home Screen widget.',
+                href: '/docs/reading-plans',
+                icon: PlanIcon,
+                art: <PlansArt />,
+              },
+              {
+                title: 'Search your library',
+                text: 'Search by word, phrase or Strong’s number, and filter by book, module or tag.',
+                href: '/docs/search',
+                icon: SearchIcon,
+                art: <SearchArt />,
+              },
+              {
+                title: 'Optional sync',
+                text: 'Keep your library on one device, or sync through iCloud Drive or your own WebDAV server.',
+                href: '/docs/sync',
+                icon: SyncIcon,
+                art: <SyncArt />,
+              },
+            ].map((item) => (
+              <li key={item.title} className={`${paperPanel} flex w-[82%] shrink-0 snap-start flex-col sm:w-[46%] lg:w-auto`}>
+                <div className="px-6 pt-6 sm:px-7 sm:pt-7 lg:px-8 lg:pt-8">
+                  <item.icon className="h-6 w-6 text-accent" />
+                  <h3 className={`mt-4 ${tileTitle}`}>
+                    <Link href={item.href} className="hover:underline hover:underline-offset-4">
+                      {item.title}
+                    </Link>
+                  </h3>
+                  <p className={`mt-1.5 ${body}`}>{item.text}</p>
+                </div>
+                <div className="mt-auto h-[17rem] overflow-hidden px-6 pt-7 lg:h-[18rem]">{item.art}</div>
+              </li>
+            ))}
+          </SnapRow>
         </div>
 
-        {/* Halfway down a long page, the way in again, rather than only at the foot. */}
-        <div className="mt-12 flex flex-col items-start gap-5 rounded-2xl border border-line bg-sunken px-6 py-6 sm:flex-row sm:items-center sm:justify-between sm:px-8">
-          <div>
-            <p className="font-serif text-xl tracking-tight">Your library, ready offline.</p>
-            <p className="mt-1 text-sm text-muted">Free on iPhone and iPad{hasMacDownload ? ', with a Mac beta available' : ''}.</p>
-          </div>
-          <AppStoreBadge />
-        </div>
+        <Included />
       </div>
     </section>
   )
 }
 
-/** The Strong's analysis, across the grid's full width: the phone's sheet, and the Mac's charts. */
-function AnalysisCard() {
+/** One of the features at full width, in its panel: its text on one side, its screens on the other. */
+function Chapter({
+  title,
+  text,
+  details,
+  link,
+  art,
+  flip = false,
+}: {
+  title: string
+  text: string
+  details: string[]
+  link: { href: string; label: string }
+  art: ReactNode
+  flip?: boolean
+}) {
   return (
-    <article className="overflow-hidden rounded-2xl border border-line bg-raised sm:col-span-2 lg:col-span-3">
-      <div className="grid gap-10 p-6 sm:p-7 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-14 lg:p-10">
-        <div>
-          <IconChip icon={AnalysisIcon} />
-          <h3 className="mt-5 font-serif text-xl tracking-tight sm:text-2xl">
-            See how a word is used
-          </h3>
-          <p className="mt-2.5 text-sm leading-relaxed text-muted sm:text-base">
-            Open word analysis from a lexicon entry or Strong’s search to see how often a word
-            occurs, how it is translated and which words occur alongside it. For example, the
-            Berean Standard Bible translates ἀγάπη as “love” 112 of its 116 times, and as “beloved”
-            and “love feasts” once each.
-          </p>
-          <Link
-            href="/docs/search#analysis"
-            className="mt-3 inline-block text-sm font-medium text-accent hover:underline"
-          >
-            Learn more →
-          </Link>
-        </div>
-        <ul className="grid content-start gap-x-8 gap-y-6 sm:grid-cols-2">
-          {analysisParts.map((part) => (
-            <li key={part.title} className="flex gap-3.5">
-              <IconChip icon={part.icon} size="sm" />
-              <div>
-                <p className="text-sm font-medium">{part.title}</p>
-                <p className="mt-1 text-sm leading-relaxed text-muted">{part.body}</p>
-              </div>
+    <article className={`${paperPanel} grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]`}>
+      <div className={`self-center px-6 pt-8 sm:px-10 sm:pt-11 lg:px-14 lg:py-14 ${flip ? 'lg:order-2' : ''}`}>
+        <h3 className="max-w-md text-balance font-serif text-[1.85rem] leading-[1.1] tracking-[-0.015em] sm:text-[2rem]">
+          {title}
+        </h3>
+        <p className={`mt-4 max-w-[32rem] ${body}`}>{text}</p>
+        <ul className="mt-6 space-y-2.5">
+          {details.map((detail) => (
+            <li key={detail} className="flex items-start gap-3 text-[1rem]">
+              <CheckIcon className="mt-[3px] h-[18px] w-[18px] shrink-0 text-accent" />
+              {detail}
             </li>
           ))}
         </ul>
+        <Link href={link.href} className={`mt-7 inline-block text-[1rem] ${textLink}`}>
+          {link.label} →
+        </Link>
       </div>
-      <div className="grid gap-10 border-t border-line bg-sunken px-5 pt-8 sm:px-10 lg:grid-cols-[18.5rem_minmax(0,1fr)] lg:gap-12 lg:pt-10">
-        <div className="lg:order-2 lg:pb-10">
-          <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-            <Badge>{macLabel}</Badge>
-            <p className="text-sm font-medium">Word analysis on the Mac</p>
-          </div>
-          <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted">
-            On the Mac, analysis opens beside your search or passage. Compare tagged translations,
-            view charts by book, section or chapter, explore the Septuagint in its own tab, and add
-            any chart to a slide.
-          </p>
-          <div className="mt-6">
-            <MacAnalysisArt />
-          </div>
-        </div>
-        {/* Its own heading level with the Mac's, and the phone set on the card's bottom edge, so
-            it runs off the card however tall the Mac column is. */}
-        <div className="flex flex-col lg:order-1">
-          <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-            <Badge>iPhone &amp; iPad</Badge>
-            <p className="text-sm font-medium">Word analysis on iPhone and iPad</p>
-          </div>
-          <p className="mt-2 text-sm leading-relaxed text-muted">
-            Analysis opens over your passage, with definitions, word forms and grammar. Tap a word
-            form or book to filter the matching verses.
-          </p>
-          <div className="mt-8 lg:mt-auto lg:pt-8">
-            <AnalysisArt />
-          </div>
-        </div>
-      </div>
+      <div className={`self-end px-6 pt-10 sm:px-10 lg:pt-12 ${flip ? 'lg:order-1' : ''}`}>{art}</div>
     </article>
   )
 }
 
-function FeatureCard({ feature }: { feature: Feature }) {
-  const { title, body, href, icon, art, span, badge, bleed } = feature
-  const wide = span === 'wide'
+/**
+ * Two iPhones side by side, level, running off the bottom of their panel. Where the column is
+ * too narrow for two (a phone, and a small laptop beside the text), only the second shows, at a
+ * size its text can be read at.
+ */
+function PhonePair({ first, second }: { first: ReactNode; second: ReactNode }) {
   return (
-    <article
-      className={`flex flex-col overflow-hidden rounded-2xl border border-line bg-raised ${
-        wide
-          ? 'sm:col-span-2 lg:grid lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]'
-          : span === 'full-small'
-            ? 'sm:col-span-2 lg:col-span-1'
-            : ''
-      }`}
-    >
-      <div className="p-6 sm:p-7">
-        <div className="flex items-center justify-between gap-3">
-          <IconChip icon={icon} />
-          {badge && <Badge>{badge}</Badge>}
-        </div>
-        <h3 className="mt-5 font-serif text-xl tracking-tight">{title}</h3>
-        <p className="mt-2.5 text-[0.95rem] leading-relaxed text-muted">{body}</p>
-        {href && (
-          <Link
-            href={href}
-            className="mt-3 inline-block text-sm font-medium text-accent hover:underline"
-          >
-            Learn more →
-          </Link>
-        )}
+    <div className="relative mx-auto max-w-[38rem]">
+      <div aria-hidden="true" className="lamplight pointer-events-none absolute -inset-10" />
+      <div className="relative mx-auto grid h-[19rem] max-w-[18.5rem] grid-cols-1 gap-6 overflow-hidden sm:h-[20.5rem] sm:max-w-none sm:grid-cols-2 lg:max-w-[18.5rem] lg:grid-cols-1 xl:max-w-none xl:grid-cols-2">
+        <div className="hidden sm:block lg:hidden xl:block">{first}</div>
+        <div>{second}</div>
       </div>
-      <div
-        className={`mt-auto border-t border-line bg-sunken ${
-          bleed ? 'px-5 pt-7 sm:px-6' : 'p-5 sm:p-6'
-        } ${
-          wide
-            ? `lg:mt-0 lg:flex lg:flex-col lg:border-l lg:border-t-0 ${
-                bleed ? 'lg:justify-end lg:pt-10' : 'lg:justify-center'
-              }`
-            : ''
-        }`}
-      >
-        {art}
-      </div>
-    </article>
+    </div>
   )
 }
 
-/** What writing on iPhone and iPad already does, shown beside the phone editor. */
-const phoneWriting: Array<{ title: string; body: string; icon: IconComponent }> = [
+/** What ships in the app, named as the bundled-content page names it. */
+function Included() {
+  const shelf: Array<{ group: string; items: string }> = [
+    {
+      group: 'Ten translations',
+      items:
+        'Berean Standard Bible, American Standard Version, World English Bible, Young’s Literal Translation, Reina-Valera 1909, Louis Segond 1910, the Hebrew Old Testament and Greek New Testament from STEPBible, and the Greek and English Septuagint',
+    },
+    {
+      group: 'Five lexicons',
+      items: 'Strong’s Hebrew and Greek, Brown-Driver-Briggs, TBESG and the UBS Dictionary of the Greek New Testament',
+    },
+    {
+      group: 'Five Bible dictionaries',
+      items: 'Open Bible Dictionary, Bible Teaching, and Animals, Plants and Trees, and Human-made Things in the Bible',
+    },
+    {
+      group: 'Cross-references',
+      items: 'The Treasury of Scripture Knowledge (Enhanced) and OpenBible.info',
+    },
+    {
+      group: 'Reading plans',
+      items: 'The Bible Companion and two Children’s Bible Companion plans, with their quizzes',
+    },
+  ]
+  return (
+    <div className="mt-16 border-t border-line pt-10 lg:mt-20">
+      <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
+        <h3 className={tileTitle}>Included in the app</h3>
+        <Link href="/docs/included-content" className={`text-[1rem] ${textLink}`}>
+          Bundled content →
+        </Link>
+      </div>
+      <dl className="mt-6 grid gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-[1.7fr_1fr_1fr_1fr_1fr]">
+        {shelf.map(({ group, items }) => (
+          <div key={group}>
+            <dt className="text-[0.95rem] font-semibold">{group}</dt>
+            <dd className="mt-1 text-[0.95rem] leading-[1.55] text-muted">{items}</dd>
+          </div>
+        ))}
+      </dl>
+      <p className="mt-6 text-[0.95rem] text-muted">
+        The King James Version is a free download where Lamp offers it.
+      </p>
+    </div>
+  )
+}
+
+/** What the Strong's analysis shows, on iPhone, iPad and Mac. */
+const analysisParts: Array<{ title: string; text: string; icon: IconComponent }> = [
   {
-    title: 'Automatic footnote numbering',
-    body: 'Footnotes number in order of first mention using any label you like. Tap a marker to jump to its note.',
-    icon: FootnoteIcon,
+    title: 'Translated as',
+    text: 'Compare English translations by frequency in a chart or list.',
+    icon: RenderingIcon,
   },
   {
-    title: 'Tables and scripture',
-    body: 'Quote passages, link scripture references and organise comparisons in tables.',
-    icon: TableIcon,
+    title: 'Forms and grammar',
+    text: 'See the Hebrew or Greek forms and their grammatical parsing.',
+    icon: FormsIcon,
   },
   {
-    title: 'Pictures and recordings',
-    body: 'Insert photos or record audio directly into a document.',
-    icon: MicIcon,
+    title: 'By book',
+    text: 'See where the word appears unusually often or rarely, and the words found with it.',
+    icon: ShareIcon,
   },
   {
-    title: 'Present mode',
-    body: 'Full-screen text sized for reading from a lectern.',
-    icon: FullScreenIcon,
-  },
-  {
-    title: 'Presentation remote',
-    body: 'View slide decks made on the Mac, or control a Mac presentation with speaker notes, a timer and screen blackout.',
-    icon: RemoteIcon,
+    title: 'In the Septuagint',
+    text: 'Compare a Greek word’s use in the Old and New Testaments.',
+    icon: SeptuagintIcon,
   },
 ]
 
-const agentParts: Array<{ title: string; body: string; icon: IconComponent }> = [
-  {
-    title: 'Chat',
-    body: 'Ask an agent to draft, shorten or review your writing using the model and effort level you choose, or open the provider’s CLI in Terminal. Every edit is saved in Revisions.',
-    icon: ChatIcon,
-  },
-  {
-    title: 'Review its changes',
-    body: 'Passages edited by the agent stay highlighted until you review them. Clear the mark or restore your original wording on Mac, iPhone or iPad.',
-    icon: CheckIcon,
-  },
-  {
-    title: 'Context',
-    body: 'Attach read-only copies of sources, earlier talks or research notes for the agent to draw from.',
-    icon: FolderIcon,
-  },
-  {
-    title: 'Skills',
-    body: 'Three built-in skills create slides, check claims against scripture and examine the underlying Hebrew or Greek. You can also write your own and choose where each applies.',
-    icon: SkillIcon,
-  },
-]
+/** The Strong's analysis as the page's centrepiece: the Mac's charts, the iPhone's sheet in front. */
+function Analysis() {
+  return (
+    <section id="analysis">
+      <div className={`${wrap} ${band}`}>
+        <SectionHeading
+          centre
+          eyebrow="Word analysis"
+          title="See how a word is used"
+          intro="Open word analysis from a lexicon entry or Strong’s search to see how often a word occurs, how it is translated and which words occur alongside it."
+        />
+
+        <figure className="mt-12 lg:mt-14">
+          <div className={`${darkPanel} relative px-5 pt-8 sm:px-10 sm:pt-10 lg:px-12 lg:pt-12`}>
+            <div aria-hidden="true" className="lamplight pointer-events-none absolute inset-x-0 -bottom-20 top-10" />
+            <div className="relative mx-auto h-[25rem] w-fit md:h-auto">
+              <div className="relative hidden w-[44rem] md:block md:[zoom:0.86] lg:mr-[6.5rem] lg:w-[46rem] lg:[zoom:1.06] xl:[zoom:1.2]">
+                <MacAnalysisArt />
+              </div>
+              {/* In front of the Mac's verses, running off the panel's foot. */}
+              <div className="relative mx-auto max-w-[18.5rem] md:absolute md:bottom-0 md:right-0 md:w-[18.5rem] md:[zoom:0.8] lg:[zoom:0.9] xl:[zoom:0.96]">
+                <div className="h-[25rem] overflow-hidden md:h-[27rem]">
+                  <AnalysisArt />
+                </div>
+              </div>
+            </div>
+          </div>
+          <figcaption className="mx-auto mt-7 max-w-[40rem] text-balance text-center font-serif text-[1.2rem] leading-[1.5] sm:text-[1.3rem]">
+            The Berean Standard Bible translates ἀγάπη as “love”{' '}
+            <span className="font-semibold">112 of its 116 times</span>, and as “beloved” and “love
+            feasts” once each.
+          </figcaption>
+        </figure>
+
+        <ul className="mt-14 grid grid-cols-2 gap-x-6 gap-y-8 lg:grid-cols-4 lg:gap-x-10">
+          {analysisParts.map((part) => (
+            <li key={part.title}>
+              <part.icon className="h-6 w-6 text-accent" />
+              <p className={`mt-3.5 ${tileTitle}`}>{part.title}</p>
+              <p className={`mt-1.5 ${tileBody}`}>{part.text}</p>
+            </li>
+          ))}
+        </ul>
+        <div className="mt-12 text-center">
+          <Link href="/docs/search#analysis" className={`text-[1rem] ${textLink}`}>
+            Word analysis →
+          </Link>
+        </div>
+      </div>
+    </section>
+  )
+}
 
 function Writing() {
-  const macWriting: Feature[] = [
+  const items: Array<{ title: string; text: string; icon: IconComponent; mac?: boolean; href?: string }> = [
+    {
+      title: 'Automatic footnote numbering',
+      text: 'Footnotes number in order of first mention using any label you like.',
+      icon: FootnoteIcon,
+    },
+    {
+      title: 'Tables and scripture',
+      text: 'Quote passages, link scripture references and organise comparisons in tables.',
+      icon: TableIcon,
+    },
+    {
+      title: 'Pictures and recordings',
+      text: 'Insert photos or record audio directly into a document.',
+      icon: MicIcon,
+    },
+    {
+      title: 'Present and control',
+      text: 'Present full screen at a lectern, or control a Mac presentation with speaker notes and a timer.',
+      icon: RemoteIcon,
+    },
     {
       title: 'The Mac editor',
-      body: 'Switch between visual and Markdown editing, use find and replace, and organise drafts by series, tags and key scriptures. Edit footnotes beside their markers, open companion files in tabs and restore earlier versions from Revision History.',
-      href: '/docs/writing#on-the-mac',
+      text: 'Visual and Markdown editing, drafts by series, tags and key scriptures, and Revision History.',
       icon: HistoryIcon,
-      art: <MacEditorArt />,
-      badge: macLabel,
+      mac: true,
+      href: '/docs/writing#on-the-mac',
     },
     {
       title: 'Slide Studio',
-      body: 'Build slides with scripture, quotations, word-analysis charts, timelines and maps in seven themes. Reveal slides one part at a time, use your manuscript as speaker notes, present full screen, export PDFs and control playback from your iPhone.',
-      href: '/docs/presenting',
+      text: 'Slides with scripture, word-analysis charts, timelines and maps, with your manuscript as speaker notes.',
       icon: SlidesIcon,
-      art: <SlideArt />,
-      badge: macLabel,
+      mac: true,
+      href: '/docs/presenting',
     },
   ]
 
   return (
-    <section id="writing" className="border-b border-line">
-      <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-24">
-        <div className="grid items-center gap-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.7fr)]">
-          <div>
-            <SectionHeading
-              eyebrow="Writing"
-              title="Write, then present"
-              body="Write devotionals, sermons and studies, then create slides in the Mac app."
-            />
-            <p className="mt-10 text-xs font-semibold uppercase tracking-wider text-faint">
-              On iPhone and iPad
-            </p>
-            <ul className="mt-5 grid gap-x-8 gap-y-6 sm:grid-cols-2">
-              {phoneWriting.map((item) => (
-                <li key={item.title} className="flex gap-3.5">
-                  <IconChip icon={item.icon} size="sm" />
-                  <div>
-                    <p className="text-sm font-medium">{item.title}</p>
-                    <p className="mt-1 text-sm leading-relaxed text-muted">{item.body}</p>
-                  </div>
-                </li>
-              ))}
-            </ul>
-            <Link
-              href="/docs/writing"
-              className="mt-8 inline-block text-sm font-medium text-accent hover:underline"
-            >
-              Writing on iPhone and iPad →
-            </Link>
-          </div>
-          <PhoneWritingArt />
-        </div>
-
-        <div className="mt-20 grid gap-5 md:grid-cols-2">
-          {macWriting.map((feature) => (
-            <FeatureCard key={feature.title} feature={feature} />
-          ))}
-        </div>
-      </div>
-    </section>
-  )
-}
-
-/** The AI a reader brings, each signed in with its own tool; Connect… in Lamp runs the same command. */
-const aiProviders: Array<{ name: string; signIn: string; icon: IconComponent; command?: boolean }> = [
-  { name: 'Apple Intelligence', signIn: 'On the device', icon: OnDeviceIcon },
-  { name: 'OpenAI Codex', signIn: 'codex login', icon: TerminalIcon, command: true },
-  { name: 'Claude Code', signIn: 'claude auth login', icon: AgentIcon, command: true },
-  { name: 'OpenCode', signIn: 'opencode auth login', icon: CodeIcon, command: true },
-  { name: 'Google Antigravity', signIn: 'agy acp --login', icon: AtomIcon, command: true },
-]
-
-const aiPromises = [
-  'Uses your own plan, with no extra limits',
-  'Credentials stay with the provider’s tool',
-  'Off until you turn it on',
-]
-
-/** What Reader Chat does beyond the Mac's own window: the phone carries it on, and either can choose and be told. */
-const chatParts: Array<{ title: string; body: string; icon: IconComponent }> = [
-  {
-    title: 'On iPhone and iPad',
-    body: 'Pair with your Mac to view and continue its chats in the reader, start a chat about the current verse, or ask the writing assistant about a draft.',
-    icon: PairedIcon,
-  },
-  {
-    title: 'Choose who answers',
-    body: 'Pick the provider, model and effort level for each chat from your Mac, iPhone or iPad.',
-    icon: SlidersIcon,
-  },
-  {
-    title: 'Finished-reply notifications',
-    body: 'Get notified when a reply finishes in the background. When Lamp Bible is closed on your phone, your Mac sends the alert through iCloud.',
-    icon: BellIcon,
-  },
-  {
-    title: 'Over your own network',
-    body: 'Your phone connects directly to your Mac over local Wi-Fi—or Tailscale when you’re away—with end-to-end encryption.',
-    icon: NetworkIcon,
-  },
-]
-
-function AIFeatures() {
-  return (
-    <section id="ai" className="border-b border-line">
-      <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-24">
+    <section id="writing" className="surface-paper">
+      <div className={`${wrap} ${band}`}>
         <SectionHeading
-          eyebrow="AI features"
-          title="Bring your own AI"
-          body="Lamp Bible doesn’t sell AI. On the Mac, connect the plan you already pay for using the provider’s CLI tool. Apple Intelligence runs on-device, and your iPhone or iPad can chat through your Mac."
+          eyebrow="Writing"
+          title="Write, then present"
+          intro="Write sermons, studies and devotionals, then create slides in the Mac app."
         />
 
-        <ul className="mt-12 grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-5">
-          {aiProviders.map((provider, index) => (
-            <li
-              key={provider.name}
-              className={`flex items-center gap-3.5 bg-raised px-5 py-4 lg:flex-col lg:items-start lg:gap-2.5 xl:flex-row xl:items-center xl:gap-3.5 ${
-                index === 0 ? 'sm:col-span-2 lg:col-span-1' : ''
-              }`}
-            >
-              <provider.icon className="h-5 w-5 shrink-0 text-accent" />
-              <div className="min-w-0">
-                <p className="text-sm font-medium">{provider.name}</p>
-                <p
-                  className={`mt-0.5 truncate text-xs text-faint ${
-                    provider.command ? 'font-mono [font-variant-ligatures:none]' : ''
-                  }`}
-                >
-                  {provider.signIn}
-                </p>
-              </div>
+        {/* Both halves: the iPhone editor in front of the Mac's Slide Studio. */}
+        <div className={`${paperPanel} relative mt-12 px-5 pt-8 sm:px-10 sm:pt-10 lg:mt-14 lg:px-12 lg:pt-12`}>
+          <div aria-hidden="true" className="lamplight pointer-events-none absolute inset-x-0 -bottom-20 top-10" />
+          <div className="relative mx-auto flex flex-col md:block lg:w-fit">
+            <div className="relative lg:ml-[11rem] lg:w-[42rem] lg:[zoom:1.06] xl:[zoom:1.18]">
+              <SlideArt />
+              <p className="mt-4 hidden items-center justify-end gap-2.5 pb-10 text-sm text-faint lg:flex">
+                Slide Studio <Badge>{macLabel}</Badge>
+              </p>
+            </div>
+            <div className="relative mx-auto mt-8 h-[24rem] w-full max-w-[18.5rem] overflow-hidden md:mt-10 md:h-[26rem] lg:absolute lg:bottom-0 lg:left-0 lg:mt-0 lg:h-[30rem] lg:[zoom:0.9] xl:[zoom:0.96]">
+              <PhoneWritingArt />
+            </div>
+          </div>
+        </div>
+
+        <ul className="mt-14 grid grid-cols-2 gap-x-6 gap-y-9 lg:grid-cols-3 lg:gap-x-10">
+          {items.map((item) => (
+            <li key={item.title}>
+              <item.icon className="h-6 w-6 text-accent" />
+              <p className={`mt-3.5 flex flex-wrap items-center gap-x-2.5 gap-y-1.5 ${tileTitle}`}>
+                {item.href ? (
+                  <Link href={item.href} className="hover:underline hover:underline-offset-4">
+                    {item.title}
+                  </Link>
+                ) : (
+                  item.title
+                )}
+                {item.mac && <Badge>{macLabel}</Badge>}
+              </p>
+              <p className={`mt-1.5 ${tileBody}`}>{item.text}</p>
             </li>
           ))}
         </ul>
-        <div className="mt-6 flex flex-col gap-x-8 gap-y-2.5 border-t border-line pt-6 sm:flex-row sm:flex-wrap">
-          {aiPromises.map((promise) => (
-            <p key={promise} className="flex items-center gap-2 text-sm text-muted">
-              <CheckIcon className="h-4 w-4 shrink-0 text-accent" />
-              {promise}
-            </p>
+        <Link href="/docs/writing" className={`mt-12 inline-block text-[1rem] ${textLink}`}>
+          Writing →
+        </Link>
+      </div>
+    </section>
+  )
+}
+
+function AI() {
+  const providers = ['Apple Intelligence', 'OpenAI Codex', 'Claude Code', 'OpenCode', 'Google Antigravity']
+  const tiles: Array<{ title: string; text: string; icon: IconComponent; mac?: boolean }> = [
+    {
+      title: 'Reader Chat',
+      text: 'Discuss a chapter or selected text with your installed modules as reference, on the Mac or from a paired iPhone or iPad.',
+      icon: ChatIcon,
+    },
+    {
+      title: 'Write with an agent',
+      text: 'Open a workspace beside a draft. The agent edits the draft you see, and every edit is saved in Revisions.',
+      icon: AgentIcon,
+      mac: true,
+    },
+    {
+      title: 'Your library in other apps',
+      text: 'Once you allow it, Claude Desktop, Codex, Cursor or OpenCode can search your library and read passages.',
+      icon: PlugIcon,
+      mac: true,
+    },
+  ]
+  return (
+    <section id="ai">
+      <div className={`${wrap} ${band}`}>
+        <SectionHeading
+          eyebrow="AI"
+          title="Bring your own AI"
+          intro="Lamp Bible doesn’t sell AI, and it is off until you turn it on. Apple Intelligence drafts reading plans on-device; on the Mac, connect the plan you already pay for."
+        />
+        <p className="mt-6 flex flex-wrap gap-x-2 gap-y-1 text-[0.98rem] text-muted">
+          {providers.map((name, i) => (
+            <span key={name}>
+              <span className="text-ink">{name}</span>
+              {i < providers.length - 1 && <span className="ml-2 text-faint">·</span>}
+            </span>
           ))}
-        </div>
-        <p className="mt-4 text-xs leading-relaxed text-faint">
-          On the Mac, Connect… in Settings → AI &amp; Agents runs the sign-in for you. Your messages
-          go directly to your chosen provider.
         </p>
 
-        <div className="mt-14 overflow-hidden rounded-3xl border border-line bg-raised">
-          <div className="grid lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)]">
-            <div className="p-7 sm:p-10">
-              <div className="flex items-center justify-between gap-3">
-                <IconChip icon={ChatIcon} />
-                <Badge>Mac, iPhone &amp; iPad</Badge>
-              </div>
-              <h3 className="mt-5 font-serif text-2xl tracking-tight sm:text-3xl">Reader Chat</h3>
-              <p className="mt-3 text-sm leading-relaxed text-muted sm:text-base">
-                Discuss a chapter or selected text using your installed modules as reference. Chats
-                run on your Mac with your chosen AI provider, and you can turn any conversation into
-                a draft.
-              </p>
-              <ul className="mt-8 grid gap-x-8 gap-y-6 sm:grid-cols-2">
-                {chatParts.map((part) => (
-                  <li key={part.title} className="flex gap-3.5">
-                    <IconChip icon={part.icon} size="sm" />
-                    <div>
-                      <p className="text-sm font-medium">{part.title}</p>
-                      <p className="mt-1 text-sm leading-relaxed text-muted">{part.body}</p>
-                    </div>
-                  </li>
-                ))}
-              </ul>
-              <Link
-                href="/docs/ai#paired-devices"
-                className="mt-8 inline-block text-sm font-medium text-accent hover:underline"
-              >
-                Chats from iPhone and iPad →
-              </Link>
-            </div>
-            <div className="flex items-end justify-center border-t border-line bg-sunken px-5 pt-8 sm:px-10 lg:border-l lg:border-t-0 lg:pt-12">
-              <PhoneChatArt />
-            </div>
+        {/* On a phone, Reader Chat from the Mac, continued in the iPhone's reader. */}
+        <div className={`${darkPanel} relative mt-10 px-6 pt-8 md:hidden`}>
+          <div aria-hidden="true" className="lamplight pointer-events-none absolute inset-x-0 -bottom-20 top-10" />
+          <div className="relative mx-auto h-[25rem] max-w-[18.5rem] overflow-hidden">
+            <PhoneChatArt />
+          </div>
+        </div>
+        <div className={`${darkPanel} relative mt-10 hidden px-10 pt-10 md:block lg:px-12 lg:pt-12`}>
+          <div aria-hidden="true" className="lamplight pointer-events-none absolute inset-x-0 -bottom-20 top-10" />
+          <div className="relative mx-auto h-[30rem] max-w-3xl overflow-hidden lg:h-[34rem] lg:[zoom:1.12] xl:h-[33rem] xl:[zoom:1.24]">
+            <AgentWorkspaceArt />
           </div>
         </div>
 
-        <div className="mt-5 flex flex-col gap-4 rounded-2xl border border-line bg-raised p-6 sm:flex-row sm:items-start sm:gap-5 sm:p-7">
-          <IconChip icon={PlanIcon} />
-          <div className="min-w-0 flex-1">
-            <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
-              <h3 className="font-serif text-xl tracking-tight">Plans from a description</h3>
-              <Badge>iPhone, iPad &amp; Mac</Badge>
-            </div>
-            <p className="mt-2 text-sm leading-relaxed text-muted">
-              Describe the plan you want and Apple Intelligence drafts the schedule on-device for you
-              to preview.{' '}
-              <Link href="/docs/reading-plans" className="font-medium text-accent hover:underline">
-                Learn more →
-              </Link>
-            </p>
-          </div>
-        </div>
-
-        <div className="mt-5 overflow-hidden rounded-3xl border border-line bg-raised">
-          <div className="grid gap-10 p-7 sm:p-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-14">
-            <div>
-              <div className="flex items-center justify-between gap-3">
-                <IconChip icon={AgentIcon} />
-                <Badge>{macLabel}</Badge>
-              </div>
-              <h3 className="mt-5 font-serif text-2xl tracking-tight sm:text-3xl">
-                Write with an AI agent
-              </h3>
-              <p className="mt-3 text-sm leading-relaxed text-muted sm:text-base">
-                Open a workspace beside any document and work on it with your chosen AI tool. The
-                agent edits the same draft you see and queries your library through read-only tools.
+        <ul className="mt-12 grid gap-x-10 gap-y-9 sm:grid-cols-3">
+          {tiles.map((tile) => (
+            <li key={tile.title}>
+              <tile.icon className="h-6 w-6 text-accent" />
+              <p className={`mt-3.5 flex flex-wrap items-center gap-x-2.5 gap-y-1.5 ${tileTitle}`}>
+                {tile.title}
+                {tile.mac && <Badge>{macLabel}</Badge>}
               </p>
-              <p className="mt-5 text-xs leading-relaxed text-faint">
-                Workspaces sync with your library, carrying companion files and review marks across
-                your Macs, iPhone and iPad.
-              </p>
-              <Link
-                href="/docs/ai"
-                className="mt-4 inline-block text-sm font-medium text-accent hover:underline"
-              >
-                How agents work →
-              </Link>
-            </div>
-            <ul className="grid content-start gap-x-8 gap-y-6 sm:grid-cols-2">
-              {agentParts.map((part) => (
-                <li key={part.title} className="flex gap-3.5">
-                  <IconChip icon={part.icon} size="sm" />
-                  <div>
-                    <p className="text-sm font-medium">{part.title}</p>
-                    <p className="mt-1 text-sm leading-relaxed text-muted">{part.body}</p>
-                  </div>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div className="border-t border-line bg-sunken px-5 py-8 sm:px-10 sm:py-10">
-            <div className="mx-auto max-w-3xl">
-              <AgentWorkspaceArt />
-            </div>
-          </div>
-          <div className="grid items-center gap-10 border-t border-line p-7 sm:p-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-14">
-            <div>
-              <IconChip icon={PlugIcon} size="sm" />
-              <h4 className="mt-5 font-serif text-xl tracking-tight sm:text-2xl">
-                Connect your AI app
-              </h4>
-              <p className="mt-3 text-sm leading-relaxed text-muted sm:text-base">
-                Enable <span className="text-ink">Allow other apps to read my library</span>{' '}in Settings
-                → AI &amp; Agents. Claude Desktop, Codex, Cursor or OpenCode can then search your library,
-                read passages and commentary, analyse words and preview decks.
-              </p>
-              <p className="mt-3 text-sm leading-relaxed text-muted sm:text-base">
-                Enable <span className="text-ink">Allow other apps to change my writings</span> to let
-                an agent edit a draft. Lamp imports it when you next open the workspace and protects
-                any changes you made in the meantime. <span className="text-ink">Allow other apps to add
-                reading plans</span> lets an agent create plans for passages you choose.
-              </p>
-              <p className="mt-5 text-xs leading-relaxed text-faint">
-                Claude Desktop asks for confirmation before installing the connection. Other apps use
-                a configuration snippet you paste into their settings. Content they read goes to their
-                AI provider. Turning off AI features revokes their access.
-              </p>
-            </div>
-            <ExternalAppsArt />
-          </div>
-        </div>
-
-      </div>
-    </section>
-  )
-}
-
-const macFeatures: Array<{ title: string; body: string; href: string; icon: IconComponent }> = [
-  {
-    title: 'A reader built for the Mac',
-    body: 'Read in tabs or separate windows, compare up to four translations and open study tools beside the text. Today shows your plans and recent work; the menu bar gives quick access to today’s readings.',
-    href: '/docs/reader#on-the-mac',
-    icon: WindowsIcon,
-  },
-  {
-    title: 'Go to Anything',
-    body: 'Press ⌘K to jump to a passage, a Strong’s number, anything in your library, a command or a setting. Open a passage in a new tab or window as you go.',
-    href: '/docs/mac#finding-your-way',
-    icon: CompassIcon,
-  },
-  {
-    title: 'Make your own modules',
-    body: 'Validate module JSON and build a .lamp file to install or share. All nine module types are supported, with an integrity check before export.',
-    href: '/docs/modules#on-the-mac',
-    icon: ModuleIcon,
-  },
-]
-
-function MacFeatures() {
-  return (
-    <section id="mac" className="border-b border-line">
-      <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-24">
-        <SectionHeading
-          eyebrow="On the Mac"
-          title="Lamp Bible for Mac"
-          body={`The Mac app${isMacBeta ? ', now in beta,' : ''} syncs with your iPhone and iPad and adds desktop editing and presentation tools.`}
-        />
-
-        <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {macFeatures.map((feature) => (
-            <div key={feature.title} className="rounded-2xl border border-line bg-raised p-6 sm:p-7">
-              <IconChip icon={feature.icon} />
-              <h3 className="mt-5 font-serif text-xl tracking-tight">{feature.title}</h3>
-              <p className="mt-2.5 text-sm leading-relaxed text-muted">{feature.body}</p>
-              <Link
-                href={feature.href}
-                className="mt-3 inline-block text-sm font-medium text-accent hover:underline"
-              >
-                Learn more →
-              </Link>
-            </div>
+              <p className={`mt-1.5 ${body}`}>{tile.text}</p>
+            </li>
           ))}
+        </ul>
+        <div className="mt-12 flex flex-wrap items-center gap-x-8 gap-y-4">
+          <Link href="/docs/ai" className={`text-[1rem] ${textLink}`}>
+            How AI works →
+          </Link>
+          <p className="text-[0.95rem] text-muted">
+            Uses your own plan. Your credentials stay with the provider’s tool.
+          </p>
         </div>
       </div>
     </section>
   )
 }
 
-function IconChip({ icon: Icon, size = 'md' }: { icon: IconComponent; size?: 'sm' | 'md' }) {
+function Library() {
+  const cards: Array<{ title: string; text: ReactNode; icon: IconComponent; link: { href: string; label: string } }> = [
+    {
+      title: 'Offline and private',
+      text: 'Reading works offline with no account, analytics or tracking. Keep your library on one device, or sync it through iCloud Drive or your own WebDAV server.',
+      icon: OfflineIcon,
+      link: { href: '/privacy/apps', label: 'App privacy' },
+    },
+    {
+      title: 'Open format, plain exports',
+      text: (
+        <>
+          Notes and writing export to plain Markdown. Install or build{' '}
+          <code className="rounded border border-line bg-raised px-1.5 py-0.5 text-[0.85em]">.lamp</code>{' '}
+          modules from the published schemas, or import a Bible from USFM, OSIS, Zefania or SWORD files.
+        </>
+      ),
+      icon: ModuleIcon,
+      link: { href: '/docs/modules', label: 'How modules work' },
+    },
+    {
+      title: `The ${macLabel}`,
+      text: 'Tabs and separate windows, up to four translations side by side, Go to Anything with ⌘K, and the writing and slide tools, synced with your iPhone and iPad.',
+      icon: LaptopIcon,
+      link: { href: '/docs/mac', label: 'The Mac app' },
+    },
+  ]
   return (
-    <span
-      className={`grid shrink-0 place-items-center bg-accent-soft text-accent ${
-        size === 'sm' ? 'h-9 w-9 rounded-lg' : 'h-11 w-11 rounded-xl'
-      }`}
-    >
-      <Icon className={size === 'sm' ? 'h-[18px] w-[18px]' : 'h-[22px] w-[22px]'} />
-    </span>
+    <section id="modules" className="surface-paper">
+      <div className={`${wrap} ${band}`}>
+        <SectionHeading
+          eyebrow="Your library"
+          title="Offline, open and yours"
+          intro="Translations, commentaries, notes and writing all use the same documented .lamp module format, and nothing you read needs a connection."
+        />
+        <ul className="mt-12 grid gap-5 md:grid-cols-3 lg:gap-6">
+          {cards.map((card) => (
+            <li key={card.title} className={`${paperPanel} flex flex-col p-7 lg:p-9`}>
+              <card.icon className="h-6 w-6 text-accent" />
+              <h3 className={`mt-4 ${tileTitle}`}>{card.title}</h3>
+              <p className={`mt-2 ${body}`}>{card.text}</p>
+              <Link href={card.link.href} className={`mt-auto pt-6 text-[1rem] ${textLink}`}>
+                {card.link.label} →
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
   )
 }
 
 function Badge({ children }: { children: ReactNode }) {
   return (
-    <span className="rounded-full border border-line-strong px-2.5 py-0.5 text-xs font-medium text-muted">
+    <span className="inline-block whitespace-nowrap rounded-full border border-line-strong px-2.5 py-0.5 text-[0.8rem] font-medium text-muted">
       {children}
     </span>
   )
 }
 
-function Modules() {
-  return (
-    <section id="modules" className="border-b border-line bg-sunken">
-      <div className="mx-auto grid max-w-6xl gap-12 px-5 py-20 sm:px-8 sm:py-24 lg:grid-cols-2">
-        <div>
-          <SectionHeading
-            eyebrow="The module system"
-            title="One open format for everything"
-            body="Translations, commentaries, notes and writing all use the same documented .lamp module format."
-          />
-
-          <div className="mt-8 space-y-5 text-sm leading-relaxed text-muted">
-            <p>
-              Export your notes as a module or edit them as plain Markdown. Export highlights with
-              their theme names, and back up your library to your own server.
-            </p>
-            <p>
-              Build a <code className="rounded border border-line bg-canvas px-1.5 py-0.5 text-[0.85em]">.lamp</code>{' '}
-              file from the published JSON schemas and Lamp Bible will install it, index it for
-              search and display it beside everything else.
-            </p>
-            <p>
-              You can also{' '}
-              <Link href="/docs/modules/import-bible" className="text-accent hover:underline">
-                import a Bible
-              </Link>{' '}
-              from USFM, OSIS, Zefania or SWORD files, including locked SWORD modules with your
-              unlock key. Imported texts support search and, where tagged, word lookups. Long-form{' '}
-              <Link href="/docs/books" className="text-accent hover:underline">
-                books
-              </Link>{' '}
-              install the same way, with contents, footnotes and live scripture references.
-            </p>
-          </div>
-
-          <div className="mt-8 flex flex-wrap gap-4">
-            <Link
-              href="/docs/modules"
-              className="rounded-full bg-accent px-5 py-2.5 text-sm font-medium text-white transition-opacity hover:opacity-90"
-            >
-              How modules work
-            </Link>
-            <Link
-              href="/docs/modules/authoring"
-              className="rounded-full border border-line-strong px-5 py-2.5 text-sm font-medium transition-colors hover:bg-canvas"
-            >
-              Authoring reference
-            </Link>
-          </div>
-        </div>
-
-        <div className="rounded-2xl border border-line bg-canvas p-7">
-          <h3 className="text-xs font-semibold uppercase tracking-wider text-faint">
-            Module types
-          </h3>
-          <dl className="mt-5 divide-y divide-[var(--line)]">
-            {[
-              ['Translation', 'Verse text with Strong’s, morphology, headings and footnotes', 'Read-only'],
-              ['Dictionary', 'Lexicon entries keyed by Strong’s number or lemma', 'Read-only'],
-              ['Commentary', 'Verse- or pericope-keyed exposition, grouped into series', 'Read-only'],
-              ['Book', 'Long-form publications in chapters and sections', 'Read-only'],
-              ['Plan', 'Dated reading assignments across the year', 'Read-only'],
-              ['Quiz', 'Age-graded questions tied to a plan’s readings', 'Read-only'],
-              ['Notes', 'Your verse-anchored study notes', 'You edit'],
-              ['Writing', 'Your long-form documents, with media', 'You edit'],
-              ['Highlights', 'Your highlight spans and colour themes', 'You edit'],
-            ].map(([name, desc, mode]) => (
-              <div key={name} className="flex items-baseline gap-4 py-3 first:pt-0 last:pb-0">
-                <dt className="w-24 shrink-0 text-sm font-medium">{name}</dt>
-                <dd className="flex-1 text-sm text-muted">{desc}</dd>
-                <dd
-                  className={`shrink-0 text-xs ${
-                    mode === 'You edit' ? 'text-accent' : 'text-faint'
-                  }`}
-                >
-                  {mode}
-                </dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-      </div>
-    </section>
-  )
-}
-
-function Privacy() {
-  return (
-    <section className="border-b border-line">
-      <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-24">
-        <SectionHeading
-          eyebrow="Your data"
-          title="Read offline, without tracking"
-          body="Reading works offline with no account, analytics or tracking. Sync and AI are optional, and the Mac app asks before checking for updates automatically."
-        />
-
-        <div className="mt-12 grid gap-8 sm:grid-cols-3">
-          <Point title="Offline by default">
-            Translations, lexicons, cross-references, commentaries and plans ship inside the app.
-            Nothing you read requires a connection.
-          </Point>
-          <Point title="Sync you control">
-            Choose local-only storage, iCloud Drive — where your files stay visible in the Files app
-            — or your own WebDAV server such as Nextcloud or Synology.
-          </Point>
-          <Point title="Export your work">
-            Notes and writing export cleanly to plain Markdown. Modules export as{' '}
-            <code className="rounded border border-line bg-sunken px-1.5 py-0.5 text-[0.85em]">
-              .lamp
-            </code>{' '}
-            packages.
-          </Point>
-        </div>
-      </div>
-    </section>
-  )
-}
-
 function Download() {
   return (
-    <section className="hero-glow">
-      <div className="mx-auto max-w-3xl px-5 py-24 text-center sm:px-8">
-        <h2 className="font-serif text-3xl tracking-tight sm:text-4xl">Start reading</h2>
-        <p className="mt-4 text-lg leading-relaxed text-muted">
-          Includes the offline library for iPhone and iPad{isMacBeta ? ', plus the Mac beta.' : ' and Mac.'}
+    <section className="relative overflow-hidden">
+      <div aria-hidden="true" className="lamplight pointer-events-none absolute inset-x-0 -bottom-40 top-0" />
+      <div className="relative mx-auto max-w-3xl px-5 py-[4.5rem] text-center sm:px-8 sm:py-[5.5rem]">
+        <Image
+          src="/lampicon.png"
+          alt=""
+          width={192}
+          height={192}
+          loading="eager"
+          className="mx-auto h-16 w-16 rounded-[22%] shadow-[0_24px_40px_-18px_rgb(0_0_0/0.7)] ring-1 ring-black/10 sm:h-20 sm:w-20"
+        />
+        <h2 className="mt-7 font-serif text-[2.4rem] leading-[1.05] tracking-[-0.02em] sm:text-[3.35rem]">
+          Start reading
+        </h2>
+        <p className={`mx-auto mt-4 max-w-[32rem] ${body}`}>
+          Free on iPhone and iPad, with translations, lexicons, commentaries and plans inside the app.
         </p>
 
-        <div className="mt-9 flex flex-wrap justify-center gap-4">
+        <div className="mt-8 flex flex-wrap justify-center gap-4">
           <AppStoreBadge size="lg" />
           {hasMacDownload && <MacDownloadButton size="lg" />}
         </div>
+        <p className="mt-3.5 text-sm text-faint">
+          {hasMacDownload
+            ? isMacBeta
+              ? `The Mac app is in beta and requires ${macRelease.minimumOS}.`
+              : `Mac requires ${macRelease.minimumOS}.`
+            : 'A Mac beta is on its way.'}
+        </p>
 
-        <p className="mt-10 text-sm text-muted">
+        <p className="mt-10 text-[0.95rem] text-muted">
           Questions or a feature request?{' '}
           <a
             href={site.issuesUrl}
@@ -956,32 +742,5 @@ function Download() {
         </p>
       </div>
     </section>
-  )
-}
-
-function SectionHeading({
-  eyebrow,
-  title,
-  body,
-}: {
-  eyebrow: string
-  title: string
-  body: string
-}) {
-  return (
-    <div className="max-w-2xl">
-      <p className="text-sm font-medium uppercase tracking-[0.18em] text-accent">{eyebrow}</p>
-      <h2 className="mt-4 font-serif text-3xl tracking-tight sm:text-4xl">{title}</h2>
-      <p className="mt-4 text-lg leading-relaxed text-muted">{body}</p>
-    </div>
-  )
-}
-
-function Point({ title, children }: { title: string; children: React.ReactNode }) {
-  return (
-    <div className="rounded-2xl border border-line bg-raised p-6">
-      <h3 className="font-serif text-lg tracking-tight">{title}</h3>
-      <p className="mt-2 text-sm leading-relaxed text-muted">{children}</p>
-    </div>
   )
 }

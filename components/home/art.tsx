@@ -422,7 +422,11 @@ const psalm119: Array<[verse: number, lines: [string, string]]> = [
  */
 function PoetryVerse({ verse, lines }: { verse: number; lines: [string, string] }) {
   const lit = verse === 105
-  const text = (line: string) => (lit ? <span style={highlightFill('#FFCC00')}>{line}</span> : line)
+  // A word joiner holds a closing dash to its word, so a narrow column never sets the dash alone.
+  const text = (raw: string) => {
+    const line = raw.replace(/—$/, '\u2060—')
+    return lit ? <span style={highlightFill('#FFCC00')}>{line}</span> : line
+  }
   return (
     <>
       <span className="block -indent-[1.1em] pl-[1.1em]">
@@ -500,15 +504,41 @@ export function HeroArt({
  * instead, as the Mac does, and needs about 130px. Under the header and the follow line (52px together) and over the bar at the foot (27px),
  * the note's card and the highlights take about 225px of the 241px left in the 20rem window.
  */
+const heroMacLabel =
+  'Mac reader at Psalm 119 in the BSB, with John 1 and Romans 8 in other tabs. Verse 105 is highlighted, and the study column, on Notes, holds its note comparing it to Proverbs 6:23, with the chapter’s highlights listed below.'
+
 export function HeroLaptopArt() {
   return (
-    <Art label="Mac reader at Psalm 119 in the BSB, with John 1 and Romans 8 in other tabs. Verse 105 is highlighted, and the study column, on Notes, holds its note comparing it to Proverbs 6:23, with the chapter’s highlights listed below.">
+    <Art label={heroMacLabel}>
       <div className="mx-auto w-full max-w-[44rem]">
         {/* The screen: a black bezel round the window, the camera's notch at its top. */}
         <div className="relative rounded-t-[18px] border-[9px] border-b-[11px] border-[#0c0c0d] bg-[#0c0c0d] shadow-[0_30px_60px_-30px_rgb(28_18_8/0.6)]">
           <span className="absolute left-1/2 top-[-9px] z-10 h-[9px] w-[64px] -translate-x-1/2 rounded-b-[5px] bg-[#0c0c0d]" />
+          <PsalmReaderWindow className="!rounded-[6px] !border-0 !shadow-none" />
+        </div>
+        {/* The base: wider than the screen, with the thumb notch in its lip. */}
+        <div className="relative -mx-[6%] h-[12px] rounded-b-[12px] bg-gradient-to-b from-[#d9d9dc] to-[#a9a9ae] shadow-[0_14px_24px_-14px_rgb(28_18_8/0.55)] dark:from-[#5a5a5e] dark:to-[#3a3a3e]">
+          <span className="absolute left-1/2 top-0 h-[5px] w-[16%] -translate-x-1/2 rounded-b-[6px] bg-[#bdbdc1] dark:bg-[#48484c]" />
+        </div>
+      </div>
+    </Art>
+  )
+}
+
+/** The same window on its own, as the homepage's hero sets it: no laptop round it, lifted on a soft shadow. */
+export function HeroWindowArt({ className = '' }: { className?: string }) {
+  return (
+    <Art label={heroMacLabel} className={className}>
+      <PsalmReaderWindow className="!shadow-[0_50px_90px_-40px_rgb(0_0_0/0.75),0_0_0_0.5px_rgb(0_0_0/0.4)]" />
+    </Art>
+  )
+}
+
+/** The Mac reader at Psalm 119, which the hero draws on its own and the download page in a MacBook. */
+function PsalmReaderWindow({ className = '' }: { className?: string }) {
+  return (
           <MacWindow
-            className="!rounded-[6px] !border-0 !shadow-none"
+            className={className}
             leading={
               <span className={`hidden items-center gap-[10px] @lg:flex ${label2}`}>
                 <Sym name="sidebarLeft" className="h-[12px] w-[12px]" />
@@ -674,13 +704,6 @@ export function HeroLaptopArt() {
               </div>
             </div>
           </MacWindow>
-        </div>
-        {/* The base: wider than the screen, with the thumb notch in its lip. */}
-        <div className="relative -mx-[6%] h-[12px] rounded-b-[12px] bg-gradient-to-b from-[#d9d9dc] to-[#a9a9ae] shadow-[0_14px_24px_-14px_rgb(28_18_8/0.55)] dark:from-[#5a5a5e] dark:to-[#3a3a3e]">
-          <span className="absolute left-1/2 top-0 h-[5px] w-[16%] -translate-x-1/2 rounded-b-[6px] bg-[#bdbdc1] dark:bg-[#48484c]" />
-        </div>
-      </div>
-    </Art>
   )
 }
 

@@ -340,3 +340,45 @@ export const NetworkIcon: IconComponent = (p) => (
     <path d="M12 19.5h.01" strokeWidth={2.4} />
   </Icon>
 )
+
+/** A price tag: the app costs nothing. */
+export const TagIcon: IconComponent = (p) => (
+  <Icon {...p}>
+    <path d="M3.5 12.2V4.5a1 1 0 0 1 1-1h7.7l8.3 8.3a1.5 1.5 0 0 1 0 2.1l-6.6 6.6a1.5 1.5 0 0 1-2.1 0z" />
+    <circle cx="8" cy="8" r="1.4" />
+  </Icon>
+)
+
+/** Wi-Fi struck through: reading needs no connection. */
+export const OfflineIcon: IconComponent = (p) => (
+  <Icon {...p}>
+    <path d="M3 9.5a13 13 0 0 1 18 0M6 13a8 8 0 0 1 12 0M9 16.5a3.5 3.5 0 0 1 6 0" />
+    <path d="M12 19.5h.01" strokeWidth={2.4} />
+    <path d="M4 4l16 16" />
+  </Icon>
+)
+
+/** A person struck through: no account to make. */
+export const NoAccountIcon: IconComponent = (p) => (
+  <Icon {...p}>
+    <circle cx="12" cy="8" r="3.5" />
+    <path d="M5 20a7 7 0 0 1 14 0" />
+    <path d="M4 4l16 16" />
+  </Icon>
+)
+
+/** An iPhone. */
+export const PhoneIcon: IconComponent = (p) => (
+  <Icon {...p}>
+    <rect x="6.5" y="2.5" width="11" height="19" rx="2.5" />
+    <path d="M10.5 5h3" />
+  </Icon>
+)
+
+/** A MacBook. */
+export const LaptopIcon: IconComponent = (p) => (
+  <Icon {...p}>
+    <rect x="4" y="4.5" width="16" height="11" rx="1.5" />
+    <path d="M2 18.5h20" />
+  </Icon>
+)

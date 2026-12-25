@@ -6,14 +6,14 @@ import { EmailLink } from '@/components/EmailLink'
 export function SiteFooter() {
   return (
     <footer className="border-t border-line bg-sunken">
-      <div className="mx-auto grid max-w-6xl gap-10 px-5 py-14 sm:grid-cols-2 sm:px-8 lg:grid-cols-4">
-        <div className="sm:col-span-2 lg:col-span-1">
+      <div className="mx-auto grid max-w-6xl grid-cols-2 gap-x-6 gap-y-8 px-5 py-10 sm:px-8 sm:py-12 lg:grid-cols-4">
+        <div className="col-span-2 lg:col-span-1">
           <div className="flex items-center gap-2.5">
             <Image src="/lampflame.svg" alt="" width={13} height={26} />
             <span className="font-serif text-lg">{site.name}</span>
           </div>
           <p className="mt-3 max-w-xs text-sm leading-relaxed text-muted">
-            Thy word is a lamp unto my feet, and a light unto my path.
+            Your word is a lamp to my feet and a light to my path.
             <span className="mt-1 block text-faint">Psalm 119:105</span>
           </p>
         </div>
@@ -48,7 +48,7 @@ export function SiteFooter() {
         </FooterColumn>
       </div>
 
-      <div className="border-t border-line px-5 py-6 text-center text-xs text-faint sm:px-8">
+      <div className="border-t border-line px-5 py-5 text-center text-xs text-faint sm:px-8">
         © {new Date().getFullYear()} {site.name}. Contact: <EmailLink className="hover:text-ink" />
       </div>
     </footer>
@@ -59,7 +59,7 @@ function FooterColumn({ title, children }: { title: string; children: React.Reac
   return (
     <div>
       <h3 className="text-xs font-semibold uppercase tracking-wider text-faint">{title}</h3>
-      <ul className="mt-4 space-y-2.5 text-sm">{children}</ul>
+      <ul className="mt-3.5 space-y-2 text-sm">{children}</ul>
     </div>
   )
 }

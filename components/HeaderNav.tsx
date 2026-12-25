@@ -42,10 +42,10 @@ export function DownloadLink() {
     <Link
       href={downloadPaths.page}
       aria-current={current ? 'page' : undefined}
-      className={`rounded-full px-4 py-2 text-sm font-medium transition-opacity ${
+      className={`rounded-full px-4 py-1.5 text-sm font-medium transition-colors ${
         current
           ? 'border border-[color-mix(in_srgb,var(--accent)_45%,transparent)] text-accent'
-          : 'bg-accent text-white hover:opacity-90'
+          : 'border border-transparent bg-flame-600 text-white hover:bg-flame-700'
       }`}
     >
       Download
