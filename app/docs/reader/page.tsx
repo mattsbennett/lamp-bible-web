@@ -115,17 +115,33 @@ export default function Page() {
           Choose <strong>Show Tools</strong> to open a study panel below the passage. On iPad,
           choose <strong>Split Right</strong> from the panel menu (or change the layout in Settings)
           to place it beside the passage under a shared header. Drag the divider to resize, or drag
-          past its minimum size to close it. Switch modes from the panel’s title menu:
+          past its minimum size to close it. Choose a tool from <strong>Reader Tools</strong> at
+          the left of the panel’s header; the pin beside it keeps a writing or a dictionary entry
+          in the panel:
         </p>
 
         <Table>
           <thead>
             <tr>
-              <th>Mode</th>
+              <th>In the panel</th>
               <th>Shows</th>
             </tr>
           </thead>
           <tbody>
+            <tr>
+              <td>Verse</td>
+              <td>
+                The verse you are reading: its translation notes, original-language words and
+                cross-references.
+              </td>
+            </tr>
+            <tr>
+              <td>Lexicon</td>
+              <td>
+                The lexicon entry for a word you tap in the reader, kept in the panel rather than a
+                sheet.
+              </td>
+            </tr>
             <tr>
               <td>Notes</td>
               <td>
@@ -144,16 +160,18 @@ export default function Page() {
               </td>
             </tr>
             <tr>
-              <td>Your writing</td>
+              <td>A pinned writing</td>
               <td>
-                Any writing collection (such as My Writing) so you can read a draft beside the
-                passage it discusses.
+                Pin a writing with the pin in the header (<strong>Choose…</strong> →{' '}
+                <strong>Writing</strong>) so you can read a draft beside the passage it discusses.
               </td>
             </tr>
             <tr>
               <td>Chat</td>
               <td>
-                With AI features enabled, view, continue and start chats on a paired Mac. See{' '}
+                With AI features enabled, choose <strong>Chat</strong> from the panel’s More menu
+                to view, continue and start chats on a paired Mac. Chat covers the panel, with{' '}
+                <strong>Back to</strong> the tool beneath it. See{' '}
                 <Link href="/docs/ai#paired-devices">Chats from iPhone and iPad</Link>.
               </td>
             </tr>
@@ -179,7 +197,7 @@ export default function Page() {
         <Callout title="When a series has no volume for a book">
           <p>
             If the selected commentary series does not cover the current book, the panel lets you
-            know so you can switch series from the title menu.
+            know so you can switch series from <strong>Reader Tools</strong>.
           </p>
         </Callout>
 
@@ -364,7 +382,7 @@ export default function Page() {
           inline bar for <Link href="/docs/highlights#on-the-mac">highlighting</Link>, adding a
           note or <strong>Copy as Citation</strong>, or right-click any verse for the same options.
           In tagged translations, hover over a word to see its Strong’s number in the footer, and
-          click to open it in the Dictionary tab.
+          click to open it in the Lexicon tab.
         </p>
 
         <h3>The study column</h3>
@@ -392,7 +410,7 @@ export default function Page() {
               <td>
                 The selected verse’s footnotes, original-language words (with Strong’s numbers,
                 lemmas and morphology) and cross-references. Click any Strong’s number for a quick
-                popover with <strong>Open in Dictionary</strong>
+                popover with <strong>Open in Lexicon</strong>
               </td>
             </tr>
             <tr>
@@ -403,7 +421,7 @@ export default function Page() {
               </td>
             </tr>
             <tr>
-              <td>Dictionary</td>
+              <td>Lexicon</td>
               <td>
                 Lexicon lookups by word, lemma or Strong’s number, with audio pronunciation and{' '}
                 <strong>Analyse</strong> to open{' '}

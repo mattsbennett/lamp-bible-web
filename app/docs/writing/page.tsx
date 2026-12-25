@@ -58,17 +58,17 @@ export default function Page() {
 
         <h3>The library</h3>
         <p>
-          Open <strong>Write</strong> on the home screen to browse your documents. Search by title,
-          subtitle or tag, sort by date, title or last modified, and open the menu for tag, category
-          and date filters, <strong>Slide Decks</strong>, export and{' '}
+          Open <strong>Library</strong> → <strong>Writing</strong> to browse your documents. Search
+          by title, subtitle or tag, sort by date, title or last modified, and open the More menu for
+          tag, category and date filters, <strong>Decks</strong>, export and{' '}
           <strong>Import Writing</strong> (accepting <code>.lamp</code> files or Markdown
           files/folders with a <Link href="/docs/import-export#writing-import">preview step</Link>).
           Pull down to sync.
         </p>
         <p>
           Each collection is a <Link href="/docs/modules">module</Link>. You start with My Writing;
-          create additional collections in Module Manager and switch between them from the library’s
-          title menu.
+          create additional collections in Module Manager and switch between them from{' '}
+          <strong>Module</strong> in the library’s More menu.
         </p>
 
         <h3>The editor</h3>

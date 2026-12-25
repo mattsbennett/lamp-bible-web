@@ -224,9 +224,11 @@ export const sf: Record<string, (p: P) => ReactNode> = {
   /** bubble.left.and.text.bubble.right: the writing's Ask the Assistant. */
   bubblesText: (p) => (
     <S {...p}>
-      <path d="M3.5 4.5h11a1 1 0 0 1 1 1v6.5a1 1 0 0 1-1 1H8.5L5 16v-3H3.5a1 1 0 0 1-1-1V5.5a1 1 0 0 1 1-1z" />
-      <path d="M6 7.5h6.5M6 10h4.5" />
-      <path d="M18.5 8.5h2a1 1 0 0 1 1 1V16a1 1 0 0 1-1 1H19v3l-3.5-3h-5" />
+      {/* The plain bubble behind, at the left, showing only where the other leaves it. */}
+      <path d="M14.5 7.5V4.5a1 1 0 0 0-1-1h-10a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1H5V14l2.5-2.5" />
+      {/* The bubble with the text, in front, at the right. */}
+      <path d="M9.5 9h11a1 1 0 0 1 1 1v6.5a1 1 0 0 1-1 1H19V20l-3-2.5H9.5a1 1 0 0 1-1-1V10a1 1 0 0 1 1-1z" />
+      <path d="M11.5 12h7M11.5 14.5h4.5" />
     </S>
   ),
   terminal: (p) => (

@@ -416,8 +416,8 @@ export default function Page() {
             and a 16-letter pairing code.
           </li>
           <li>
-            On your iPhone or iPad, open <strong>Decks</strong> on the home screen and tap the
-            remote button. Select your Mac under <strong>Nearby</strong>, then tap{' '}
+            On your iPhone or iPad, open <strong>Library</strong> → <strong>Decks</strong> and choose{' '}
+            <strong>Presentation Remote</strong> from the More menu. Select your Mac under <strong>Nearby</strong>, then tap{' '}
             <strong>Scan QR Code</strong> or enter the code.
           </li>
           <li>
@@ -466,8 +466,8 @@ export default function Page() {
 
       <Platform only="ios">
         <p>
-          Open <strong>Decks</strong> on the home screen, choose <strong>Slide Decks</strong> in the
-          Write library menu, or tap a document’s <strong>Slides</strong> button. Search decks and
+          Open <strong>Library</strong> → <strong>Decks</strong>, choose <strong>Decks</strong> in the
+          Writing library’s More menu, or tap a document’s <strong>Slides</strong> button. Search decks and
           their linked documents, filter by <strong>From Writing</strong> or{' '}
           <strong>Standalone</strong>, and sort by recent change or title. Decks play full screen
           (landscape on iPhone) with speaker notes, a slide list, swipe navigation for reveals and
@@ -478,7 +478,7 @@ export default function Page() {
           Because slide videos can run to hundreds of megabytes, Settings →{' '}
           <strong>Slide Decks</strong> → <strong>Download Large Presentation Files</strong> is off
           by default. Until enabled, videos remain on your sync server and slides show their still
-          images instead. Touch and hold any deck in Slide Decks to <strong>Download Videos</strong>{' '}
+          images instead. Touch and hold any deck in Decks to <strong>Download Videos</strong>{' '}
           for that deck, or <strong>Remove Downloaded Videos</strong> to free local space.
         </p>
       </Platform>

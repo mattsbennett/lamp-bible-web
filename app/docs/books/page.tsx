@@ -47,7 +47,7 @@ export default function Page() {
 
         <h3>The library</h3>
         <p>
-          Open <strong>Books</strong> on the home screen to browse installed books by cover.
+          Open <strong>Library</strong> → <strong>Books</strong> to browse installed books by cover.
           Started books appear under <strong>Continue Reading</strong>. The rest are grouped by
           genre, with uncategorised titles under <strong>Other Books</strong>. Choose{' '}
           <strong>Group By</strong> → <strong>None</strong> for a single shelf, or search by title,

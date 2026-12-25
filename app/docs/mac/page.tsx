@@ -90,7 +90,7 @@ export default function Page() {
         <li>
           <strong>The study column</strong> (<strong>Study</strong> in the toolbar, ⇧⌘I) beside the
           text: commentary, the selected verse’s notes and original language, your notes and
-          highlights, and the dictionary.
+          highlights, and the lexicon.
         </li>
         <li>
           <strong>Reader Chat</strong> (<strong>Chat</strong> in the toolbar, ⇧⌘J), once AI features

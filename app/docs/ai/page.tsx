@@ -44,8 +44,9 @@ export default function Page() {
           editor. Descriptions are processed on-device.
         </p>
         <p>
-          When paired with a Mac, the reader’s tool panel gains a <strong>Chat</strong> mode for
-          your Mac’s chats (with provider, model and effort controls), and documents gain{' '}
+          When paired with a Mac, the More menu of the reader’s tool panel gains{' '}
+          <strong>Chat</strong>, which covers the panel with your Mac’s chats (with provider, model
+          and effort controls), and documents gain{' '}
           <strong>Ask the Assistant</strong>—see{' '}
           <a href="#paired-devices">Chats from iPhone and iPad</a> and{' '}
           <Link href="/docs/writing">Writing</Link>. In Settings → AI Features, you can also enable{' '}
@@ -487,8 +488,8 @@ export default function Page() {
           <strong>Pair a Device…</strong> to display a one-time code.
         </li>
         <li>
-          On your iPhone or iPad (with AI features enabled), switch the reader’s tool panel to{' '}
-          <strong>Chat</strong> and allow Local Network access. Select your Mac, tap{' '}
+          On your iPhone or iPad (with AI features enabled), choose <strong>Chat</strong> from the
+          More menu of the reader’s tool panel and allow Local Network access. Select your Mac, tap{' '}
           <strong>Scan Pairing Code</strong> (or type the code), and tap <strong>Pair</strong>.
         </li>
       </ol>

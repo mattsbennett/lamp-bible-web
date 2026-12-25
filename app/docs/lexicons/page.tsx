@@ -135,7 +135,7 @@ export default function Page() {
         <h2>On the Mac</h2>
         <p>
           Hover over a tagged word to see its Strong’s number at the bottom of the window. Click
-          to open the Dictionary tab, where you can also search by word, lemma or Strong’s number.
+          to open the Lexicon tab, where you can also search by word, lemma or Strong’s number.
           Use the speaker for pronunciation or <strong>Analyse</strong> for{' '}
           <Link href="/docs/search#analysis">word analysis</Link> beside the passage. Where
           several passages share one label in an entry, such as “7:21, 28”, the label opens a

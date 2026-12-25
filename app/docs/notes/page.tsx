@@ -75,8 +75,8 @@ export default function Page() {
         <h3>Writing them</h3>
         <p>
           Open the <Link href="/docs/reader">tool panel</Link> and switch it to Notes. The panel
-          shows the chapter note followed by verse notes in order. It scrolls with the reader, and
-          its title menu switches between notes modules.
+          shows the chapter note followed by verse notes in order. It scrolls with the reader, and{' '}
+          <strong>Reader Tools</strong> in its header switches between notes modules.
         </p>
         <p>
           Above the notes, <strong>Highlights in</strong> the chapter lists its{' '}

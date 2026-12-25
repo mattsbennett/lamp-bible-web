@@ -493,6 +493,12 @@ export function HeroArt({
  * The hero on a wide screen: a MacBook with the Mac reader at Psalm 119 — the passage capsule in
  * the toolbar, tabs under it, verse 105 selected, highlighted and noted, and the study column on
  * Notes showing that verse's note in its card and the chapter's highlights under it.
+ *
+ * The study column is the 1fr of 1.45fr + 1fr: about 209px at the @lg breakpoint, and up to 280px
+ * at the 44rem cap. Its header needs about 241px for the four tabs (125px of words, six 10px gaps,
+ * link scrolling, the divider, Pin and 20px of padding), so below 250px it shows the Notes pop-up
+ * instead, as the Mac does, and needs about 130px. Under the header and the follow line (52px together) and over the bar at the foot (27px),
+ * the note's card and the highlights take about 225px of the 241px left in the 20rem window.
  */
 export function HeroLaptopArt() {
   return (
@@ -545,12 +551,12 @@ export function HeroLaptopArt() {
             }
           >
             <MacTabBar tabs={[{ title: 'Psalms 119', open: true }, { title: 'John 1' }, { title: 'Romans 8' }]} />
-            <div className="grid h-[19rem] grid-cols-[minmax(0,1fr)] grid-rows-[minmax(0,1fr)] @lg:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)]">
+            <div className="grid h-[20rem] grid-cols-[minmax(0,1fr)] grid-rows-[minmax(0,1fr)] @lg:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)]">
               <div className="overflow-hidden bg-[var(--mac-window)] px-[28px] pt-[16px]">
-                <div className="mx-auto max-w-[24rem]">
+                <div className="mx-auto max-w-[24rem] text-[12.5px]">
                   {psalm119.map(([n, lines]) => (
                     <div key={n}>
-                    {n === 105 && <Acrostic className="mb-[3px] mt-[10px] text-[12.5px]" />}
+                    {n === 105 && <Acrostic className="mb-[3px] mt-[10px]" />}
                     <div className="relative mb-[6px]">
                       {n === 105 && (
                         <>
@@ -567,21 +573,29 @@ export function HeroLaptopArt() {
                   ))}
                 </div>
               </div>
-              <div className={`hidden min-h-0 flex-col overflow-hidden border-l ${sep} bg-[var(--mac-inspector)] @lg:flex`}>
-                {/* The four reader tools' underlined tabs, a pane header's 42pt; then link scrolling and Pin
-                    (StudyInspectorView), and the line saying what the tool follows. */}
+              <div className={`@container hidden min-h-0 flex-col overflow-hidden border-l ${sep} bg-[var(--mac-inspector)] @lg:flex`}>
+                {/* The study column's header, a pane header's 42pt (StudyInspectorView): the tool, then link
+                    scrolling and Pin, and under it the line saying what the tool follows. UnderlinedTabs
+                    shows the four tools as underlined tabs where the column has room for them (250px
+                    here), and else the same choice as a pop-up menu. */}
                 <div className={`flex h-[30px] shrink-0 items-center gap-[10px] border-b ${sep} px-[10px] text-[9px]`}>
-                  {['Commentary', 'Verse', 'Notes', 'Lexicon'].map((tab) => (
-                    <span
-                      key={tab}
-                      className={`relative pb-[4px] ${tab === 'Notes' ? 'font-semibold' : 'text-[color:var(--mac-secondary)]'}`}
-                    >
-                      {tab}
-                      {tab === 'Notes' && (
-                        <span className="absolute inset-x-0 bottom-0 h-[2px] rounded-full bg-[var(--sys-tint)]" />
-                      )}
-                    </span>
-                  ))}
+                  <span className="hidden gap-[10px] @min-[250px]:flex">
+                    {['Commentary', 'Verse', 'Notes', 'Lexicon'].map((tab) => (
+                      <span
+                        key={tab}
+                        className={`relative pb-[4px] ${tab === 'Notes' ? 'font-semibold' : 'text-[color:var(--mac-secondary)]'}`}
+                      >
+                        {tab}
+                        {tab === 'Notes' && (
+                          <span className="absolute inset-x-0 bottom-0 h-[2px] rounded-full bg-[var(--sys-tint)]" />
+                        )}
+                      </span>
+                    ))}
+                  </span>
+                  <span className={`flex h-[17px] shrink-0 items-center @min-[250px]:hidden gap-[4px] rounded-[5px] border ${sep} bg-[var(--mac-control)] pl-[6px] pr-[4px] shadow-[0_1px_1px_rgb(0_0_0/0.05)]`}>
+                    Notes
+                    <Sym name="chevronUpDown" className="h-[7px] w-[7px] text-[color:var(--mac-secondary)]" />
+                  </span>
                   <Sym name="linkCircle" className="ml-auto h-[10px] w-[10px] shrink-0 text-[color:var(--mac-secondary)]" />
                   <span className="h-[13px] w-px shrink-0 bg-[var(--sys-sep)]" />
                   <span className="flex shrink-0 items-center gap-[3px] text-[color:var(--mac-secondary)]">
@@ -1443,7 +1457,7 @@ function IconTile({ name, colour }: { name: SymbolName; colour: string }) {
 export function SyncArt() {
   const sectionHeader = 'px-[22px] pb-[5px] pt-[12px] text-[10.5px] font-semibold opacity-75'
   return (
-    <Art label="iPhone Settings scrolled to Sync: Sync Method iCloud Drive, connected, twelve modules synced and a Sync Now button.">
+    <Art label="iPhone Settings scrolled to Sync: Sync Method iCloud Drive, connected, the Modules row reading twelve modules, and a Sync Now button.">
       <Phone className="!bg-[var(--sys-grouped)]">
         <div className="mx-[11px] mt-[6px] flex items-center gap-[9px] rounded-b-[14px] bg-[var(--sys-cell)] px-[12px] pb-[8px] pt-[6px]">
           <IconTile name="characterBookClosedFill" colour="#5856d6" />

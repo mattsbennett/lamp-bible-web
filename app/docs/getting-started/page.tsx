@@ -36,24 +36,40 @@ export default function Page() {
 
       <h2>The home screen</h2>
       <p>
-        The home screen shows today’s readings from your followed plans. Use the date at the top
-        to change days, the gear at the top right for Settings, and the buttons along the bottom to
-        open other features.
+        The home screen, Today, shows today’s readings from your followed plans. Use the date at the
+        top to change days, and the bar along the bottom to move around the app.
       </p>
 
       <Table>
         <thead>
           <tr>
-            <th>Button</th>
+            <th>Tab</th>
             <th>What it is for</th>
           </tr>
         </thead>
         <tbody>
           <tr>
+            <td>Today</td>
+            <td>
+              The day’s readings from your plans. See{' '}
+              <Link href="/docs/reading-plans">Reading plans</Link>.
+            </td>
+          </tr>
+          <tr>
             <td>Read</td>
             <td>
               The reader itself — passage text, highlighting, the tool panel and word lookups. See{' '}
               <Link href="/docs/reader">The reader</Link>.
+            </td>
+          </tr>
+          <tr>
+            <td>Library</td>
+            <td>
+              Everything installed and everything you make: Bibles, books, dictionaries and
+              lexicons, commentaries, reading plans and quizzes; your{' '}
+              <Link href="/docs/writing">writing</Link>, slide{' '}
+              <Link href="/docs/presenting">decks</Link>, notes and highlights, and (with AI features
+              on) chats; and the module manager. See <Link href="/docs/books">Books</Link>.
             </td>
           </tr>
           <tr>
@@ -63,31 +79,14 @@ export default function Page() {
             </td>
           </tr>
           <tr>
-            <td>Books</td>
+            <td>Settings</td>
             <td>
-              Long-form books you have installed. See <Link href="/docs/books">Books</Link>.
-            </td>
-          </tr>
-          <tr>
-            <td>Write</td>
-            <td>
-              Your writing — devotionals, studies, reflections and talks. See{' '}
-              <Link href="/docs/writing">Writing</Link>.
-            </td>
-          </tr>
-          <tr>
-            <td>Decks</td>
-            <td>
-              Slide decks made on the Mac, to view or present, and the presentation remote. See{' '}
-              <Link href="/docs/presenting">Slides &amp; presenting</Link>.
+              Sync, the module manager, translation, lexicon and commentary preferences, reading
+              rate, read aloud and reminders.
             </td>
           </tr>
         </tbody>
       </Table>
-      <p>
-        Settings holds sync, the module manager, translation, lexicon and commentary preferences,
-        reading rate, read aloud and reminders.
-      </p>
       <p>
         See <Link href="/docs/reading-plans">Reading plans</Link>.
         {' '}For Mac setup, see <Link href="/docs/mac">Get started on Mac</Link>. Connect both apps to the same sync location to share a library.

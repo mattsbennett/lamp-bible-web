@@ -152,7 +152,7 @@ export default function Page() {
 
         <h3>Three scopes</h3>
         <p>
-          Search opens from the home screen, from the search field in the reader’s toolbar, from{' '}
+          Search opens from the bar at the bottom of the screen, from the search field in the reader’s toolbar, from{' '}
           <strong>Search</strong> on selected text, and from the occurrence count in a{' '}
           <Link href="/docs/lexicons">lexicon entry</Link>. Its menu switches between three scopes:
         </p>

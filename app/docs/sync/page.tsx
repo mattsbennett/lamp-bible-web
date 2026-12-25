@@ -113,13 +113,15 @@ export default function Page() {
         Sync runs when you open or return to the app, a few seconds after you stop editing, and
         when you leave if changes are pending. While open, Lamp Bible checks every 30 seconds for
         changes from other devices. Use <strong>Sync Now</strong> to sync manually and view any
-        errors. On iPhone and iPad, pull down in Writing, Books, Module Manager or Slide Decks to
+        errors. On iPhone and iPad, pull down in Writing, Books, Module Manager or Decks to
         sync immediately.
       </p>
       <p>
-        Files transfer independently, so one failed upload does not block the rest. A status icon in
-        the Notes panel and writing editor shows whether changes are synced, syncing, waiting,
-        unavailable or saved locally only.
+        Files transfer independently, so one failed upload does not block the rest. On iPhone and
+        iPad, the Notes panel’s More menu says whether its notes are synced, syncing, waiting,
+        unavailable or saved on the device only, and More itself is marked when a sync failed, sync
+        is unavailable or a conflict waits. The writing editor shows the same with an icon beside
+        More while you edit.
       </p>
 
       <h3>What is in the folder</h3>
