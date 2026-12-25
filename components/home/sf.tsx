@@ -221,6 +221,14 @@ export const sf: Record<string, (p: P) => ReactNode> = {
       <path d="M18.5 8.5h2a1 1 0 0 1 1 1V16a1 1 0 0 1-1 1H19v3l-3.5-3h-5" />
     </S>
   ),
+  /** bubble.left.and.text.bubble.right: the writing's Ask the Assistant. */
+  bubblesText: (p) => (
+    <S {...p}>
+      <path d="M3.5 4.5h11a1 1 0 0 1 1 1v6.5a1 1 0 0 1-1 1H8.5L5 16v-3H3.5a1 1 0 0 1-1-1V5.5a1 1 0 0 1 1-1z" />
+      <path d="M6 7.5h6.5M6 10h4.5" />
+      <path d="M18.5 8.5h2a1 1 0 0 1 1 1V16a1 1 0 0 1-1 1H19v3l-3.5-3h-5" />
+    </S>
+  ),
   terminal: (p) => (
     <S {...p}>
       <rect x="2.5" y="4" width="19" height="16" rx="2.5" />
@@ -523,6 +531,18 @@ export const sf: Record<string, (p: P) => ReactNode> = {
     <S {...p}>
       <circle cx="12" cy="12" r="9" />
       <path d="M12 7.5V12l3 2" />
+    </S>
+  ),
+  pin: (p) => (
+    <S {...p}>
+      <path d="M9 3.5h6M10 3.5v6.2L6.8 13.2v1.3h10.4v-1.3L14 9.7V3.5M12 14.5v6.5" />
+    </S>
+  ),
+  linkCircle: (p) => (
+    <S {...p}>
+      <circle cx="12" cy="12" r="9.5" />
+      <path d="M11 13.4a2.6 2.6 0 0 0 3.7 0l1.8-1.8a2.6 2.6 0 0 0-3.7-3.7l-.6.6" strokeWidth={1.7} />
+      <path d="M13 10.6a2.6 2.6 0 0 0-3.7 0l-1.8 1.8a2.6 2.6 0 0 0 3.7 3.7l.6-.6" strokeWidth={1.7} />
     </S>
   ),
 }

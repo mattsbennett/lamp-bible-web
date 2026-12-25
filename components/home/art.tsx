@@ -6,8 +6,8 @@
  * in the iOS and Mac source. Drawn, they stay sharp, follow light and dark
  * mode, need no re-shooting when a release moves a pixel, and never show
  * anyone's library. Each is one image to assistive technology, described by
- * its label. The figures come from the bundled library: the KJV with Strong's
- * numbers, and the Bible Companion plan.
+ * its label. The text and figures come from the bundled library: the Berean
+ * Standard Bible with its Strong's numbers, and the Bible Companion plan.
  *
  * iPhone screens are drawn at about 0.72 of their point size, so a 17pt body
  * is 12px here.
@@ -139,12 +139,12 @@ function Glass({ round = false, className = '', children }: { round?: boolean; c
   )
 }
 
-/** The reader's own header: back, the translation-and-chapter capsule, the ellipsis menu. */
+/** The reader's own header (LampScreenHeader): Back, the translation-and-chapter capsule, More. */
 function ReaderHeader({ translation, chapter }: { translation: string; chapter: string }) {
   return (
     <div className="flex items-center gap-2 px-[9px] pb-[6px] pt-[8px]">
       <Glass round>
-        <Sym name="arrowBackward" className="h-[13px] w-[13px]" />
+        <Sym name="chevronLeft" className="h-[13px] w-[13px]" />
       </Glass>
       <div className="flex flex-1 justify-center">
         <Glass className="flex-col !px-[14px] leading-none">
@@ -212,6 +212,38 @@ const highlightFill = (hex: string): CSSProperties => ({
   WebkitBoxDecorationBreak: 'clone',
 })
 
+/**
+ * The study pane's header on iPhone (StudyHeader in PhoneStudyPane): one track holding Reader Tools,
+ * raised as the half that is showing, with the tool's name under it, and Pin beside it, an icon
+ * alone while nothing is pinned; then, for Notes, the button that adds one, and More.
+ */
+function PaneHeader({ tool, add = false }: { tool: string; add?: boolean }) {
+  return (
+    <div className="flex items-center gap-[6px] px-[11px] pb-[4px] pt-[3px]">
+      <span className="flex min-w-0 flex-1 rounded-full bg-[var(--sys-fill)] p-[1.5px]">
+        <span className="flex min-w-0 flex-1 items-center justify-center gap-[3px] rounded-full bg-[var(--sys-cell)] px-[5px] py-[2.5px] shadow-[0_1px_2px_rgb(0_0_0/0.14)]">
+          <span className="min-w-0 text-center leading-[1.1]">
+            <span className="block text-[10px] font-semibold">Reader Tools</span>
+            <span className="block truncate text-[7.5px]">{tool}</span>
+          </span>
+          <Sym name="chevronUpDown" className="h-[7px] w-[7px] shrink-0" />
+        </span>
+        <span className={`flex w-[31px] shrink-0 items-center justify-center ${label2}`}>
+          <Sym name="pin" className="h-[11px] w-[11px]" />
+        </span>
+      </span>
+      {add && (
+        <Glass round className="!h-[24px] !w-[24px]">
+          <Sym name="plus" className="h-[10px] w-[10px]" />
+        </Glass>
+      )}
+      <Glass round className="!h-[24px] !w-[24px]">
+        <Sym name="ellipsis" className="h-[10px] w-[10px]" />
+      </Glass>
+    </div>
+  )
+}
+
 /** A quiet capsule for a lexicon entry's numbers and what can be done with them. */
 function Chip({ children }: { children: ReactNode }) {
   return (
@@ -223,40 +255,46 @@ function Chip({ children }: { children: ReactNode }) {
 
 export function ReaderArt() {
   return (
-    <Art label="iPhone reader at John 1, with the lexicon entry for “Word” (G3056, λόγος), pronunciation, verse search and analysis controls.">
+    <Art label="iPhone reader at John 1 in the BSB, with the word sheet open on “Word”: Strong’s Greek Dictionary’s entry for G3056, λόγος, with pronunciation, a search of its 302 verses and Analyse.">
       <Phone height="h-[360px] lg:h-[530px]">
-        <ReaderHeader translation="KJV" chapter="John 1" />
+        <ReaderHeader translation="BSB" chapter="John 1" />
         <div className="px-[16px]">
           <ChapterOpening book="John" chapter={1} />
           <Scripture className="mt-[12px]">
             <V n={1} />
             In the beginning was the Word, and the Word was with God, and the Word was God.{' '}
             <V n={2} />
-            The same was in the beginning with God. <V n={3} />
-            All things were made by him; and without him was not any thing made that was made.
+            He was with God in the beginning. <V n={3} />
+            Through Him all things were made, and without Him nothing was made that has been made.
           </Scripture>
         </div>
         <div className="absolute inset-0 bg-black/25" />
         <div className="absolute inset-x-0 bottom-0 top-[164px] rounded-t-[22px] bg-[var(--lamp-sheet)] shadow-[0_-6px_24px_rgb(0_0_0/0.18)]">
           <span className="mx-auto mt-[5px] block h-[4px] w-[26px] rounded-full bg-[var(--sys-gray3)]" />
+          {/* The word sheet: Close, the tapped word, and More, which holds Open in Tool Pane. */}
           <div className="flex items-center px-[10px] pt-[3px]">
             <Glass round className="!h-[27px] !w-[27px]">
               <Sym name="xmark" className="h-[10px] w-[10px]" />
             </Glass>
-            <span className="flex-1 pr-[27px] text-center text-[12px] font-semibold">Word</span>
+            <span className="flex-1 text-center text-[12px] font-semibold">Word</span>
+            <Glass round className="!h-[27px] !w-[27px]">
+              <Sym name="ellipsis" className="h-[10px] w-[10px]" />
+            </Glass>
           </div>
           <div className="px-[14px] pt-[8px]">
-            <p className={`text-[8px] uppercase ${label3}`}>Strong’s Greek</p>
+            <p className={`text-[8px] uppercase ${label3}`}>Strong’s Greek Dictionary</p>
             <p className="mt-[2px] flex items-baseline gap-[7px]">
-              <span className={`${serif} text-[22px] leading-none`}>λόγος</span>
+              <span className={`${serif} text-[22px] leading-none text-[color:var(--sys-purple)]`}>λόγος</span>
               <Glyph name="speakerWave2" className={`h-[10px] w-[10px] self-center ${caption}`} />
               <span className={`${serif} text-[10.5px] italic ${caption}`}>lógos</span>
             </p>
             <div className="mt-[7px] flex gap-[5px] text-[9.5px] font-medium">
-              <Chip>G3056</Chip>
+              <Chip>
+                <span className="text-[color:var(--sys-purple)]">G3056</span>
+              </Chip>
               <Chip>
                 <Sym name="magnifyingglass" className={`h-[8px] w-[8px] ${label2}`} />
-                314×
+                302×
               </Chip>
               <Chip>
                 <Sym name="chartBarXaxis" className={`h-[9px] w-[9px] ${label2}`} />
@@ -280,8 +318,10 @@ export function ReaderArt() {
               </div>
             </div>
           </div>
+          {/* A page for each of the bundled Greek lexicons with the word, Strong’s first. */}
           <div className="absolute inset-x-0 bottom-[10px] flex justify-center gap-[6px]">
             <span className="h-[6px] w-[15px] rounded-full bg-[var(--sys-label)]" />
+            <span className="h-[6px] w-[6px] rounded-full bg-[var(--sys-label2)]" />
             <span className="h-[6px] w-[6px] rounded-full bg-[var(--sys-label2)]" />
           </div>
         </div>
@@ -312,7 +352,7 @@ export function ReaderNotesArt() {
     <span className={`block -indent-[1.1em] ${indent ? 'pl-[2.2em]' : 'pl-[1.1em]'}`}>{children}</span>
   )
   const lines: Array<[boolean, ReactNode]> = [
-    [false, <><V n={1} />The <Lord /> is my shepherd;<Fn /></>],
+    [false, <><V n={1} />The LORD is my shepherd;<Fn /></>],
     [true, 'I shall not want.'],
     [false, <><V n={2} />He makes me lie down in green pastures;</>],
     [true, 'He leads me beside quiet waters.'],
@@ -323,13 +363,13 @@ export function ReaderNotesArt() {
     [true, 'I will fear no evil,'],
   ]
   return (
-    <Art label="iPhone reader at Psalm 23 in the BSB: the heading “The LORD Is My Shepherd”, the title “A Psalm of David” in italic, and the psalm a line at a time, with small blue footnote numbers after “shepherd” and “death”. The footnote on verse 1 is open in a sheet titled Psalm 23:1, captioned Footnote: “See Revelation 7:17”, with the reference as a link.">
+    <Art label="iPhone reader at Psalm 23 in the BSB: the heading “The LORD Is My Shepherd”, the title “A Psalm of David” in italic, and the psalm a line at a time, with small blue footnote numbers after “shepherd” and “death”. The footnote on verse 1 is open in a sheet titled Psalms 23:1, captioned Footnote: “See Revelation 7:17”, with the reference as a link.">
       <Phone whole height="h-[540px]">
-        <ReaderHeader translation="BSB" chapter="Psalm 23" />
+        <ReaderHeader translation="BSB" chapter="Psalms 23" />
         <div className="px-[16px]">
           <ChapterOpening book="Psalms" chapter={23} />
           <p className={`${serif} mt-[12px] text-[13.5px] font-semibold leading-snug ${caption}`}>
-            The <Lord /> Is My Shepherd
+            The LORD Is My Shepherd
           </p>
           <p className={`${serif} mt-[6px] text-[13px] italic ${caption}`}>A Psalm of David.</p>
           <Scripture className="mt-[4px]">
@@ -345,7 +385,7 @@ export function ReaderNotesArt() {
             <Glass round className="!h-[27px] !w-[27px]">
               <Sym name="xmark" className="h-[10px] w-[10px]" />
             </Glass>
-            <span className="flex-1 pr-[27px] text-center text-[12px] font-semibold">Psalm 23:1</span>
+            <span className="flex-1 pr-[27px] text-center text-[12px] font-semibold">Psalms 23:1</span>
           </div>
           <div className="px-[16px] pt-[10px]">
             <p className={`text-[9px] font-semibold ${label2}`}>FOOTNOTE</p>
@@ -359,14 +399,67 @@ export function ReaderNotesArt() {
   )
 }
 
-/** The KJV's divine name, in small capitals as the reader sets it apart. */
-function Lord() {
-  return <span className="text-[0.8em] tracking-[0.05em]">LORD</span>
+/**
+ * Psalm 119:103–112 in the BSB, each verse in its two lines of poetry, the second a step in, with
+ * the letter נ NUN over verse 105, where its stanza begins.
+ */
+const psalm119: Array<[verse: number, lines: [string, string]]> = [
+  [103, ['How sweet are Your words to my taste—', 'sweeter than honey in my mouth!']],
+  [104, ['I gain understanding from Your precepts;', 'therefore I hate every false way.']],
+  [105, ['Your word is a lamp to my feet', 'and a light to my path.']],
+  [106, ['I have sworn and confirmed', 'that I will keep Your righteous judgments.']],
+  [107, ['I am severely afflicted, O LORD;', 'revive me through Your word.']],
+  [108, ['Accept the freewill offerings of my mouth, O LORD,', 'and teach me Your judgments.']],
+  [109, ['I constantly take my life in my hands,', 'yet I do not forget Your law.']],
+  [110, ['The wicked have set a snare for me,', 'but I have not strayed from Your precepts.']],
+  [111, ['Your testimonies are my heritage forever,', 'for they are the joy of my heart.']],
+  [112, ['I have inclined my heart to perform Your statutes,', 'even to the very end.']],
+]
+
+/**
+ * A verse of poetry as the reader sets it: its number, then each line on its own, the second a
+ * step in; verse 105 highlighted in yellow, the colour a library starts with.
+ */
+function PoetryVerse({ verse, lines }: { verse: number; lines: [string, string] }) {
+  const lit = verse === 105
+  const text = (line: string) => (lit ? <span style={highlightFill('#FFCC00')}>{line}</span> : line)
+  return (
+    <>
+      <span className="block -indent-[1.1em] pl-[1.1em]">
+        <V n={verse} />
+        {text(lines[0])}
+      </span>
+      <span className="block -indent-[1.1em] pl-[2.2em]">{text(lines[1])}</span>
+    </>
+  )
+}
+
+/** Psalm 119's stanza letter, as the reader sets an acrostic heading: semibold small capitals in its grey. */
+function Acrostic({ className = '' }: { className?: string }) {
+  return <p className={`${serif} text-[0.95em] font-semibold ${caption} ${className}`}>נ NUN</p>
 }
 
 /**
- * The hero's iPhone: the reader at Psalm 119, a verse a line as the KJV's poetry is set, with
- * the verse the site takes its name from highlighted. It rises from the foot of the hero.
+ * The reader's bottom bar in its Search mode (ReaderBottomToolbarView): the mode menu's magnifying
+ * glass, the field that searches the translation, and the button that opens Search in full.
+ */
+function ReaderBottomBar() {
+  return (
+    <div className="absolute inset-x-[12px] bottom-[14px]">
+      <Glass className="w-full !h-[34px] gap-[9px] !justify-start !px-[12px]">
+        <Sym name="magnifyingglass" className="h-[13px] w-[13px] shrink-0" />
+        <span className={`flex-1 text-[12px] ${caption}`}>Search BSB</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className={`h-[11px] w-[11px] shrink-0 ${label2}`}>
+          <path d="M14 4h6v6M20 4l-6.5 6.5M10 20H4v-6M4 20l6.5-6.5" />
+        </svg>
+      </Glass>
+    </div>
+  )
+}
+
+/**
+ * The hero's iPhone: the reader at Psalm 119 in the BSB, its poetry a line at a time, with the
+ * verse the site takes its name from highlighted. It rises from the foot of the hero.
  */
 export function HeroArt({
   whole = false,
@@ -376,29 +469,21 @@ export function HeroArt({
   whole?: boolean
   height?: string
 } = {}) {
-  const verses: Array<[number, ReactNode]> = [
-    [103, 'How sweet are thy words unto my taste! yea, sweeter than honey to my mouth!'],
-    [104, 'Through thy precepts I get understanding: therefore I hate every false way.'],
-    [105, <span key="105" style={highlightFill('#FFCC00')}>Thy word is a lamp unto my feet, and a light unto my path.</span>],
-    [106, 'I have sworn, and I will perform it, that I will keep thy righteous judgments.'],
-    [107, <>I am afflicted very much: quicken me, O <Lord />, according unto thy word.</>],
-    [108, <>Accept, I beseech thee, the freewill offerings of my mouth, O <Lord />, and teach me thy judgments.</>],
-    [109, 'My soul is continually in my hand: yet do I not forget thy law.'],
-    [110, 'The wicked have laid a snare for me: yet I erred not from thy precepts.'],
-    [111, 'Thy testimonies have I taken as an heritage for ever: for they are the rejoicing of my heart.'],
-  ]
   return (
-    <Art label="iPhone reader showing Psalm 119 in the KJV, with verse 105 highlighted in yellow.">
+    <Art label="iPhone reader showing Psalm 119 in the BSB, a line of poetry at a time, with verse 105 highlighted in yellow.">
       <Phone height={height} whole={whole} className="!max-w-[19.5rem]">
-        <ReaderHeader translation="KJV" chapter="Psalm 119" />
-        <div className="space-y-[7px] px-[18px] pt-[10px]">
-          {verses.map(([n, text]) => (
-            <Scripture key={n} className="!text-[14px] !leading-[1.55]">
-              <V n={n} />
-              {text}
-            </Scripture>
+        <ReaderHeader translation="BSB" chapter="Psalms 119" />
+        <div className="px-[18px] pt-[10px] text-[14px]">
+          {psalm119.map(([n, lines]) => (
+            <div key={n}>
+              {n === 105 && <Acrostic className="mb-[4px] mt-[12px]" />}
+              <Scripture className="mb-[7px] !text-[14px] !leading-[1.55]">
+                <PoetryVerse verse={n} lines={lines} />
+              </Scripture>
+            </div>
           ))}
         </div>
+        {whole && <ReaderBottomBar />}
       </Phone>
     </Art>
   )
@@ -410,20 +495,8 @@ export function HeroArt({
  * Notes showing that verse's note in its card and the chapter's highlights under it.
  */
 export function HeroLaptopArt() {
-  const verses: Array<[number, ReactNode]> = [
-    [103, 'How sweet are thy words unto my taste! yea, sweeter than honey to my mouth!'],
-    [104, 'Through thy precepts I get understanding: therefore I hate every false way.'],
-    [105, <span key="105" style={highlightFill('#FFCC00')}>Thy word is a lamp unto my feet, and a light unto my path.</span>],
-    [106, 'I have sworn, and I will perform it, that I will keep thy righteous judgments.'],
-    [107, <>I am afflicted very much: quicken me, O <Lord />, according unto thy word.</>],
-    [108, <>Accept, I beseech thee, the freewill offerings of my mouth, O <Lord />, and teach me thy judgments.</>],
-    [109, 'My soul is continually in my hand: yet do I not forget thy law.'],
-    [110, 'The wicked have laid a snare for me: yet I erred not from thy precepts.'],
-    [111, 'Thy testimonies have I taken as an heritage for ever: for they are the rejoicing of my heart.'],
-    [112, 'I have inclined mine heart to perform thy statutes alway, even unto the end.'],
-  ]
   return (
-    <Art label="Mac reader at Psalm 119, with John 1 and Romans 8 in other tabs. Verse 105 is highlighted, and the study column’s Notes tab holds its note comparing it to Proverbs 6:23, with the chapter’s highlights listed below.">
+    <Art label="Mac reader at Psalm 119 in the BSB, with John 1 and Romans 8 in other tabs. Verse 105 is highlighted, and the study column, on Notes, holds its note comparing it to Proverbs 6:23, with the chapter’s highlights listed below.">
       <div className="mx-auto w-full max-w-[44rem]">
         {/* The screen: a black bezel round the window, the camera's notch at its top. */}
         <div className="relative rounded-t-[18px] border-[9px] border-b-[11px] border-[#0c0c0d] bg-[#0c0c0d] shadow-[0_30px_60px_-30px_rgb(28_18_8/0.6)]">
@@ -448,7 +521,7 @@ export function HeroLaptopArt() {
                   <Sym name="chevronLeft" className="h-[8px] w-[8px]" />
                   <span className="flex items-center gap-[5px] font-medium">
                     <Glyph name="booksVertical" className="h-[10px] w-[10px]" />
-                    KJV · Psalms 119
+                    BSB · Psalms 119
                     <Sym name="chevronDown" className={`h-[6px] w-[6px] ${label2}`} />
                   </span>
                   <Sym name="chevronRight" className="h-[8px] w-[8px]" />
@@ -461,7 +534,9 @@ export function HeroLaptopArt() {
                   <span className="text-[10px] font-medium">Aa</span>
                   <Glyph name="speakerWave2" className="h-[11px] w-[11px]" />
                 </MacGlass>
-                <MacGlass className="!px-[3px]">
+                {/* Chat, then Study, which is showing (the toolbar's primary group). */}
+                <MacGlass className="!gap-[7px] !pl-[7px] !pr-[3px]">
+                  <Sym name="bubbles" className="h-[11px] w-[11px]" />
                   <span className="flex h-[17px] w-[17px] items-center justify-center rounded-full bg-[var(--sys-label2)] text-[color:var(--mac-window)]">
                     <Sym name="sidebarLeft" className="h-[11px] w-[11px] -scale-x-100" />
                   </span>
@@ -472,9 +547,11 @@ export function HeroLaptopArt() {
             <MacTabBar tabs={[{ title: 'Psalms 119', open: true }, { title: 'John 1' }, { title: 'Romans 8' }]} />
             <div className="grid h-[19rem] grid-cols-[minmax(0,1fr)] grid-rows-[minmax(0,1fr)] @lg:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)]">
               <div className="overflow-hidden bg-[var(--mac-window)] px-[28px] pt-[16px]">
-                <div className="mx-auto max-w-[24rem] space-y-[6px]">
-                  {verses.map(([n, text]) => (
-                    <div key={n} className="relative">
+                <div className="mx-auto max-w-[24rem]">
+                  {psalm119.map(([n, lines]) => (
+                    <div key={n}>
+                    {n === 105 && <Acrostic className="mb-[3px] mt-[10px] text-[12.5px]" />}
+                    <div className="relative mb-[6px]">
                       {n === 105 && (
                         <>
                           {/* The selected verse's bar, and its note, in the margin. */}
@@ -483,17 +560,18 @@ export function HeroLaptopArt() {
                         </>
                       )}
                       <Scripture className="!text-[12.5px] !leading-[1.55]">
-                        <V n={n} />
-                        {text}
+                        <PoetryVerse verse={n} lines={lines} />
                       </Scripture>
+                    </div>
                     </div>
                   ))}
                 </div>
               </div>
               <div className={`hidden min-h-0 flex-col overflow-hidden border-l ${sep} bg-[var(--mac-inspector)] @lg:flex`}>
-                {/* The study tools' underlined tabs, a pane header's 42pt, and the link-scrolling button. */}
+                {/* The four reader tools' underlined tabs, a pane header's 42pt; then link scrolling and Pin
+                    (StudyInspectorView), and the line saying what the tool follows. */}
                 <div className={`flex h-[30px] shrink-0 items-center gap-[10px] border-b ${sep} px-[10px] text-[9px]`}>
-                  {['Commentary', 'Verse', 'Notes', 'Dictionary'].map((tab) => (
+                  {['Commentary', 'Verse', 'Notes', 'Lexicon'].map((tab) => (
                     <span
                       key={tab}
                       className={`relative pb-[4px] ${tab === 'Notes' ? 'font-semibold' : 'text-[color:var(--mac-secondary)]'}`}
@@ -504,7 +582,17 @@ export function HeroLaptopArt() {
                       )}
                     </span>
                   ))}
+                  <Sym name="linkCircle" className="ml-auto h-[10px] w-[10px] shrink-0 text-[color:var(--mac-secondary)]" />
+                  <span className="h-[13px] w-px shrink-0 bg-[var(--sys-sep)]" />
+                  <span className="flex shrink-0 items-center gap-[3px] text-[color:var(--mac-secondary)]">
+                    <Sym name="pin" className="h-[9px] w-[9px]" />
+                    Pin
+                  </span>
                 </div>
+                <p className={`flex shrink-0 items-center gap-[4px] border-b ${sep} px-[10px] py-[5px] text-[8px] text-[color:var(--mac-secondary)]`}>
+                  <Sym name="book" className="h-[8px] w-[8px]" />
+                  Follows the verse
+                </p>
                 <div className="min-h-0 flex-1 space-y-[8px] overflow-hidden px-[10px] py-[8px]">
                   {/* The verse's note, all of it in one card (lampCard). */}
                   <div className="rounded-[9px] border border-[color:var(--mac-card-edge)] bg-[var(--mac-card-fill)] p-[8px]">
@@ -545,7 +633,7 @@ export function HeroLaptopArt() {
                       <span className="mt-[1px] h-[10px] w-[3px] shrink-0 rounded-[1px] bg-[#FFCC00]" />
                       <span className="shrink-0 font-semibold tabular-nums">119:105</span>
                       <span className="text-[color:var(--mac-secondary)]">
-                        Thy word is a lamp unto my feet, and a light unto my path.
+                        Your word is a lamp to my feet and a light to my path.
                       </span>
                     </div>
                   </div>
@@ -591,24 +679,16 @@ const tskRomans828: Array<[keyword: string, references: string]> = [
 
 export function StudyArt() {
   return (
-    <Art label="iPhone reader at Romans 8, with Treasury of Scripture Knowledge cross-references below the passage.">
+    <Art label="iPhone reader at Romans 8 in the BSB, with the study pane below on Reader Tools, showing the Treasury of Scripture Knowledge’s cross-references for verse 28.">
       <Phone>
-        <ReaderHeader translation="KJV" chapter="Romans 8" />
+        <ReaderHeader translation="BSB" chapter="Romans 8" />
         <Scripture className="px-[16px] pt-[2px]">
           <V n={28} />
-          And we know that all things work together for good to them that love God, to them who
-          are the called according to his purpose.
+          And we know that God works all things together for the good of those who love Him, who
+          are called according to His purpose.
         </Scripture>
         <ToolPanel top="top-[126px]">
-          <div className="flex items-center gap-2 px-[9px] pt-[4px]">
-            <Glass className="min-w-0 !h-[26px] !shrink !justify-start gap-[4px] !px-[10px]">
-              <span className="truncate text-[10px] font-medium">Treasury of Scripture Knowledge (Enhanced)</span>
-              <Sym name="chevronUpDown" className="h-[8px] w-[8px] shrink-0" />
-            </Glass>
-            <Glass round className="ml-auto !h-[26px] !w-[26px]">
-              <Sym name="ellipsis" className="h-[11px] w-[11px]" />
-            </Glass>
-          </div>
+          <PaneHeader tool="Treasury of Scripture Knowledge (Enhanced)" />
           <div className="px-[14px] pt-[9px]">
             <p className={`${serif} text-[11.5px] font-semibold`}>v. 28</p>
             <div className={`${serif} mt-[3px] space-y-[3px] text-[11px] leading-[1.6]`}>
@@ -648,9 +728,10 @@ function Spinner() {
 }
 
 /**
- * The reader's Chat panel on iPhone (AgentRemotePanel): a Mac's reader chat followed and carried
- * on from the phone, under its Chats header; the folded row over the composer naming who answers
- * (AgentChatSetupBar), and the composer that sends the verse in view with each message.
+ * The reader's Chat on iPhone (AgentRemotePanel), opened from More over the study pane, with Back to
+ * the tool it covers: a Mac's reader chat followed and carried on from the phone, under its Chats
+ * header; the folded row over the composer naming who answers (AgentChatSetupBar), and the
+ * composer that sends the verse in view with each message.
  */
 /**
  * The iPhone's Chat panel on a reader chat from the Mac. With `approval`, the turn waits on an
@@ -662,29 +743,31 @@ export function PhoneChatArt({ approval = false }: { approval?: boolean }) {
     <Art
       label={
         approval
-          ? 'iPhone reader at John 3 with a reader chat from the Mac waiting on an answer: a card titled “Run a command”, 1 of 2, with the command grep -rn "from above" in monospace, the folder it runs in, Claude’s reason for asking, and Deny and Allow Once buttons.'
-          : 'iPhone reader at John 3 with the Chat panel open on a reader chat from the Mac: the question “Does ‘born again’ mean ‘from above’?”, Claude’s answer on ἄνωθεν in John 3:31 and 19:23, and a follow-up on “water” in verse 5 being thought about; a folded row naming Claude, opus and John 3:3, and a field to ask about John 3:3 with a stop button.'
+          ? 'iPhone reader at John 3 in the BSB with a reader chat from the Mac waiting on an answer: a card titled “Run a command”, 1 of 2, with the command grep -rn "from above" in monospace, the folder it runs in, Claude’s reason for asking, and Deny and Allow Once buttons.'
+          : 'iPhone reader at John 3 in the BSB with Chat covering the study pane, Back to Commentary above it, on a reader chat from the Mac: the question “Does ‘born again’ mean ‘from above’?”, Claude’s answer on ἄνωθεν in John 3:31 and 19:23, and a follow-up on “water” in verse 5 being thought about; a folded row naming Claude, opus and John 3:3, and a field to ask about John 3:3 with a stop button.'
       }
     >
       <Phone height="h-[500px] lg:h-[560px]">
-        <ReaderHeader translation="KJV" chapter="John 3" />
+        <ReaderHeader translation="BSB" chapter="John 3" />
         <Scripture className="px-[16px] pt-[2px]">
           <V n={3} />
-          Jesus answered and said unto him, Verily, verily, I say unto thee, Except a man be born
-          again, he cannot see the kingdom of God.
+          Jesus replied, “Truly, truly, I tell you, no one can see the kingdom of God unless he is
+          born again.”
         </Scripture>
         <ToolPanel top="top-[154px]">
           <div className="flex h-[calc(100%-6px)] flex-col">
-            <div className="flex items-center gap-2 px-[9px] pt-[4px]">
-              <Glass className="!h-[26px] gap-[4px] !px-[10px]">
-                <span className="text-[10px] font-medium">Chat</span>
-                <Sym name="chevronUpDown" className="h-[8px] w-[8px]" />
-              </Glass>
-              <Glass round className="ml-auto !h-[26px] !w-[26px]">
-                <Sym name="ellipsis" className="h-[11px] w-[11px]" />
-              </Glass>
+            {/* Chat, from More, covers the pane in its place, with the way back to what it covers. */}
+            <div className={`flex h-[31px] items-center border-b ${sep} px-[11.5px] text-[10.5px] font-semibold`}>
+              <span className={`flex items-center gap-[3px] ${tint}`}>
+                <Sym name="chevronLeft" className="h-[9px] w-[9px]" />
+                Back to Commentary
+              </span>
+              <span className="ml-auto flex items-center gap-[4px]">
+                <Sym name="bubbles" className="h-[11px] w-[11px]" />
+                Chat
+              </span>
             </div>
-            <div className="mt-[5px] flex items-baseline gap-[6px] bg-[var(--sys-glass)] px-[11.5px] py-[5px]">
+            <div className="flex items-baseline gap-[6px] bg-[var(--sys-glass)] px-[11.5px] py-[5px]">
               <span className={`flex items-center gap-[2px] text-[10.5px] font-medium ${tint}`}>
                 <Sym name="chevronLeft" className="h-[9px] w-[9px] self-center" />
                 Chats
@@ -708,12 +791,12 @@ export function PhoneChatArt({ approval = false }: { approval?: boolean }) {
               <div className={`${serif} space-y-[6px] text-[11px] leading-[1.55]`}>
                 <p>
                   The word is <em>ἄνωθεν</em> (G509), which can mean either. John uses it of place:
-                  “He that cometh from above is above all” (3:31), and of the coat “woven from the
-                  top throughout” (19:23).
+                  “The One who comes from above is above all” (3:31), and of the tunic “woven in one
+                  piece from top to bottom” (19:23).
                 </p>
                 <p>
-                  Nicodemus hears “again” — “can he enter the second time…?” (3:4) — and Jesus
-                  answers with a birth “of the Spirit” (3:5–8): a birth from God.
+                  Nicodemus hears “again” — “Can he enter his mother’s womb a second time…?” (3:4)
+                  — and Jesus answers with a birth “of the Spirit” (3:5–8): a birth from God.
                 </p>
               </div>
               <div className="flex justify-end pl-[29px]">
@@ -802,16 +885,21 @@ const heroGround: CSSProperties = {
     'radial-gradient(70% 90% at 100% 0%, rgb(250 158 84 / 0.62), transparent 70%), linear-gradient(135deg, rgb(204 46 69), rgb(133 26 66))',
 }
 
+/**
+ * Today on iPhone (PlanView, ReadingsView): the date across the top bar, Daily Reading and Manage,
+ * and the plan's card with what is up next and its readings. Settings is a tab of the bottom bar
+ * now, below where the card cuts the phone off.
+ */
 export function PlansArt() {
   // Day 11 of The Bible Companion as the bundled plan has it, timed at 183 words a minute over
-  // the KJV's text, as the app times a reading.
+  // the BSB's text, as the app times a reading (each rounded up to a whole minute).
   const readings = [
     { passage: 'Genesis 20-21', detail: 'Law · 7 min', read: true },
     { passage: 'Psalms 23-25', detail: 'Wisdom · 4 min', read: false },
-    { passage: 'Matthew 13', detail: 'Gospels · 8 min', read: false },
+    { passage: 'Matthew 13', detail: 'Gospels · 7 min', read: false },
   ]
   return (
-    <Art label="Today on iPhone: The Bible Companion at day 11, with one of three readings complete, an estimated nineteen minutes, Psalm 23 up next — “The Lord is my shepherd; I shall not want.” — and a Continue Reading button.">
+    <Art label="Today on iPhone: The Bible Companion at day 11, with one of three readings complete, an estimated eighteen minutes, Psalm 23 up next — “The LORD is my shepherd; I shall not want.” — and a Continue Reading button.">
       <Phone className="!bg-[var(--sys-grouped)]">
         <div className="flex items-center gap-[6px] px-[9px] pb-[6px] pt-[8px]">
           <Glass round>
@@ -823,9 +911,6 @@ export function PlansArt() {
           </Glass>
           <Glass round>
             <Sym name="chevronRight" className="h-[12px] w-[12px]" />
-          </Glass>
-          <Glass round>
-            <Sym name="gear" className="h-[14px] w-[14px]" />
           </Glass>
         </div>
         <div className="px-[11px]">
@@ -848,7 +933,7 @@ export function PlansArt() {
               </div>
               <p className="mt-[3px] text-[19px] font-bold leading-tight">The Bible Companion</p>
               <div className="mt-[5px] flex justify-between text-[10.5px] text-white/90">
-                <span>3 readings · 19 min</span>
+                <span>3 readings · 18 min</span>
                 <span className="font-semibold">1 of 3 read</span>
               </div>
               <div className="mt-[9px] flex gap-[4px]">
@@ -858,7 +943,7 @@ export function PlansArt() {
               </div>
               <p className="mt-[12px] text-[7.5px] font-bold tracking-[0.1em] text-white/80">UP NEXT · PSALMS 23:1</p>
               <p className={`${serif} mt-[3px] text-[13px] leading-[1.4]`}>
-                The Lord is my shepherd; I shall not want.
+                The LORD is my shepherd; I shall not want.
               </p>
               <span className="mt-[12px] flex items-center justify-center gap-[5px] rounded-full bg-white py-[9px] text-[12px] font-semibold text-[rgb(179_33_61)]">
                 <Sym name="bookFill" className="h-[12px] w-[12px]" />
@@ -921,13 +1006,13 @@ export function HighlightsArt() {
   ]
   const quiet = 'bg-[color-mix(in_srgb,var(--sys-label2)_12%,transparent)]'
   return (
-    <Art label="Romans 8:28 with “all things work together for good” highlighted in yellow. The highlight panel beside the words shows four styles, the colour palette with yellow ticked, the theme Promises, and Add Note, Copy as Citation, More and Remove.">
+    <Art label="Romans 8:28 in the BSB with “God works all things together for the good” highlighted in yellow. The highlight panel beside the words shows four styles, the colour palette with yellow ticked, the theme Promises, and Add Note, Copy as Citation, More and Remove.">
       <Phone>
-        <ReaderHeader translation="KJV" chapter="Romans 8" />
+        <ReaderHeader translation="BSB" chapter="Romans 8" />
         <Scripture className="px-[16px]">
           <V n={28} />
-          And we know that <span style={highlightFill('#FFCC00')}>all things work together for good</span>{' '}
-          to them that love God, to them who are the called according to his purpose.
+          And we know that <span style={highlightFill('#FFCC00')}>God works all things together for the good</span>{' '}
+          of those who love Him, who are called according to His purpose.
         </Scripture>
         {/* A popover by the words, on a phone too, 304pt wide (HighlightPanel). */}
         <div className="absolute left-1/2 top-[114px] w-[219px] -translate-x-1/2 rounded-[20px] bg-[var(--lamp-menu)] p-[12px] shadow-[0_8px_30px_rgb(0_0_0/0.22)]">
@@ -986,30 +1071,19 @@ export function HighlightsArt() {
 
 export function NotesArt() {
   return (
-    <Art label="iPhone Notes panel with a formatted note on Romans 8:28–30 and a footnote about the Greek word for “called”.">
+    <Art label="iPhone reader at Romans 8 in the BSB with the study pane on My Notes: a formatted note on Romans 8:28–30 and a footnote about the Greek word for “called”.">
       <Phone>
-        <ReaderHeader translation="KJV" chapter="Romans 8" />
+        <ReaderHeader translation="BSB" chapter="Romans 8" />
         <Scripture className="px-[16px] pt-[2px]">
           <V n={28} />
-          And we know that all things work together for good to them that love God…
+          And we know that God works all things together for the good of those who love Him…
         </Scripture>
         <ToolPanel top="top-[104px]">
-          <div className="flex items-center gap-[6px] px-[9px] pt-[4px]">
-            <Glass className="!h-[26px] gap-[4px] !px-[10px]">
-              <span className="text-[10px] font-medium">My Notes</span>
-              <Sym name="chevronUpDown" className="h-[8px] w-[8px]" />
-            </Glass>
-            <Sym name="checkmarkIcloudFill" className="ml-auto h-[15px] w-[15px] text-[color:var(--sys-green)]" />
-            <Glass round className="!h-[26px] !w-[26px]">
-              <Sym name="plus" className="h-[11px] w-[11px]" />
-            </Glass>
-            <Glass round className="!h-[26px] !w-[26px]">
-              <Sym name="ellipsis" className="h-[11px] w-[11px]" />
-            </Glass>
-          </div>
+          <PaneHeader tool="My Notes" add />
           <div className="px-[13px] pt-[10px]">
             <div className="flex items-center justify-between">
-              <span className={`text-[10.5px] font-medium ${blue}`}>vv.28-30</span>
+              {/* The section's heading as NoteSection.displayTitle gives it. */}
+              <span className={`text-[10.5px] font-medium ${blue}`}>vv. 28–30</span>
               <Sym name="ellipsis" className={`h-[11px] w-[11px] ${label2}`} />
             </div>
             <p className={`${serif} mt-[4px] text-[12px] leading-[1.6]`}>
@@ -1029,27 +1103,33 @@ export function NotesArt() {
 }
 
 export function SearchArt() {
-  // G3056's first verses in John in the KJV, with the words tagged with it marked.
+  // G3056's first verses in John in the BSB, with the words tagged with it marked.
   const results = [
-    { ref: 'John 1:1', parts: ['In the beginning was ', 'the Word', ', and ', 'the Word', ' was with God, and ', 'the Word', ' was God.'] },
-    { ref: 'John 1:14', parts: ['And ', 'the Word', ' was made flesh, and dwelt among us, (and we beheld his glory…'] },
-    { ref: 'John 2:22', parts: ['…and they believed the scripture, and ', 'the word', ' which Jesus had said.'] },
-    { ref: 'John 4:37', parts: ['And herein is that ', 'saying', ' true, One soweth, and another reapeth.'] },
-    { ref: 'John 4:39', parts: ['And many of the Samaritans of that city believed on him for ', 'the saying', ' of the woman…'] },
+    { ref: 'John 1:1', parts: ['In the beginning was the ', 'Word', ', and the ', 'Word', ' was with God, and the ', 'Word', ' was God.'] },
+    { ref: 'John 1:14', parts: ['The ', 'Word', ' became flesh and made His dwelling among us. We have seen His glory…'] },
+    { ref: 'John 2:22', parts: ['…Then they believed the Scripture and the ', 'word', ' that Jesus had spoken.'] },
+    { ref: 'John 4:37', parts: ['For in this case the ', 'saying', ' ‘One sows and another reaps’ is true.'] },
+    { ref: 'John 4:41', parts: ['And many more believed because of His ', 'message', '.'] },
   ]
   return (
-    <Art label="iPhone search for G3056 in the KJV’s Gospel of John: 36 results, matching words highlighted and an Analyse button.">
+    <Art label="iPhone search for G3056 in the BSB’s Gospel of John: 35 results, matching words highlighted and an Analyse button.">
       <Phone height="h-[330px] lg:h-[500px]">
+        {/* Search's header: Back, the scope menu titled Search over the translation and books, More. */}
         <div className="flex items-center gap-2 px-[9px] pb-[6px] pt-[8px]">
           <Glass round>
-            <Sym name="arrowBackward" className="h-[13px] w-[13px]" />
+            <Sym name="chevronLeft" className="h-[13px] w-[13px]" />
           </Glass>
-          <span className="flex flex-1 items-center justify-center gap-[4px] text-[12px] font-semibold">
-            <Sym name="bookClosed" className="h-[12px] w-[12px]" />
-            KJV
-            <span className={`font-normal ${label2}`}>· John</span>
-            <Sym name="chevronDown" className={`h-[8px] w-[8px] ${label2}`} />
-          </span>
+          <div className="flex flex-1 justify-center">
+            <Glass className="flex-col !px-[14px] leading-none">
+              <span className="text-[10px] font-bold">Search</span>
+              <span className="mt-[2px] flex items-center gap-[3px] text-[8px]">
+                <Sym name="bookClosed" className="h-[8px] w-[8px]" />
+                BSB
+                <span className={label2}>· John</span>
+                <Sym name="chevronDown" className={`h-[6px] w-[6px] ${label2}`} />
+              </span>
+            </Glass>
+          </div>
           <Glass round>
             <Sym name="ellipsis" className="h-[13px] w-[13px]" />
           </Glass>
@@ -1063,7 +1143,7 @@ export function SearchArt() {
           <Sym name="xmarkCircleFill" className={`ml-auto h-[13px] w-[13px] ${label3}`} />
         </div>
         <div className={`mt-[7px] flex items-center justify-between border-t ${sep} px-[13px] pb-[2px] pt-[8px] text-[9.5px]`}>
-          <span className={`font-semibold ${caption}`}>36 results</span>
+          <span className={`font-semibold ${caption}`}>35 results</span>
           <span className={`flex items-center gap-[3px] ${tint}`}>
             <Sym name="chartBarXaxis" className="h-[10px] w-[10px]" />
             Analyse
@@ -1093,23 +1173,23 @@ export function SearchArt() {
 }
 
 /**
- * G26, ἀγάπη, as the KJV tags it — the figures core's analysis gives, so the
- * drawings agree with the apps and with each other.
+ * G26, ἀγάπη, as the BSB tags it: the figures core's analysis gives over the bundled BSB
+ * (LampStrongsAnalyzer), so the drawings agree with the apps and with each other. 116
+ * occurrences in 106 verses, in 24 of the New Testament's 27 books, at 1.0 per 1,000 tagged words.
  */
 const agapeRenderings = [
-  { text: 'love', count: 86 },
-  { text: 'charity', count: 27 },
-  { text: 'charitably', count: 1 },
-  { text: 'dear', count: 1 },
-  { text: 'feasts of charity', count: 1 },
-  { text: 'the', count: 1 },
+  { text: 'love', count: 112 },
+  { text: 'It', count: 1 },
+  { text: 'beloved', count: 1 },
+  { text: 'love feasts', count: 1 },
+  { text: 'put on love', count: 1 },
 ]
 
-/** G26's occurrences per New Testament book in the KJV, and which core marks beyond chance. */
+/** G26's occurrences per New Testament book in the BSB, and which core marks beyond chance. */
 const agapeByBook: Array<[name: string, count: number, standing?: 'more' | 'fewer']> = [
   ['Matthew', 1, 'fewer'], ['Mark', 0, 'fewer'], ['Luke', 1, 'fewer'], ['John', 7], ['Acts', 0, 'fewer'],
   ['Romans', 9], ['1 Corinthians', 14], ['2 Corinthians', 9], ['Galatians', 3], ['Ephesians', 10, 'more'],
-  ['Philippians', 5], ['Colossians', 5], ['1 Thessalonians', 5], ['2 Thessalonians', 3], ['1 Timothy', 5],
+  ['Philippians', 4], ['Colossians', 5], ['1 Thessalonians', 5], ['2 Thessalonians', 3], ['1 Timothy', 5],
   ['2 Timothy', 4], ['Titus', 1], ['Philemon', 3], ['Hebrews', 2], ['James', 0], ['1 Peter', 3],
   ['2 Peter', 1], ['1 John', 18, 'more'], ['2 John', 2], ['3 John', 1], ['Jude', 3], ['Revelation', 2],
 ]
@@ -1196,7 +1276,7 @@ export function AnalysisArt() {
   const total = agapeRenderings.reduce((sum, r) => sum + r.count, 0)
   const chart = 58
   return (
-    <Art label="iPhone analysis of G26, ἀγάπη (love), in the KJV: 117 occurrences in 106 verses across 24 books. Charts show book frequencies and renderings, including “love” 86 times and “charity” 27 times.">
+    <Art label="iPhone analysis of G26, ἀγάπη (love), in the BSB: 116 occurrences in 106 verses across 24 books. Charts show book frequencies, with 1 John and Ephesians above what their size predicts, and renderings: “love” 112 times, and “It”, “beloved”, “love feasts” and “put on love” once each.">
       <Phone height="h-[440px] lg:h-[480px]" className="!bg-[var(--sys-grouped)]">
         <div className={`flex items-center gap-2 border-b ${sep} px-[9px] pb-[6px] pt-[8px]`}>
           <Glass round>
@@ -1226,7 +1306,7 @@ export function AnalysisArt() {
           </p>
           <div className="mt-[11px] grid grid-cols-3">
             {[
-              ['Occurrences', '117', ''],
+              ['Occurrences', '116', ''],
               ['Verses', '106', ''],
               ['Books', '24', 'of 27'],
             ].map(([name, value, unit]) => (
@@ -1354,28 +1434,24 @@ function IconTile({ name, colour }: { name: SymbolName; colour: string }) {
   )
 }
 
+/**
+ * Settings on iPhone, scrolled to Sync (SettingsView). Settings is a tab of the bottom bar, with no
+ * header of its own: its title scrolls away with the page, here past the Modules section, whose
+ * last row is at the top. The Modules row counts the library as SettingsView.libraryModuleCount
+ * does: the ten translations in the bundle, and My Notes and My Writing.
+ */
 export function SyncArt() {
   const sectionHeader = 'px-[22px] pb-[5px] pt-[12px] text-[10.5px] font-semibold opacity-75'
   return (
-    <Art label="iPhone sync settings with iCloud Drive connected, sixteen modules synced and a Sync Now button.">
+    <Art label="iPhone Settings scrolled to Sync: Sync Method iCloud Drive, connected, twelve modules synced and a Sync Now button.">
       <Phone className="!bg-[var(--sys-grouped)]">
-        <div className="flex items-center gap-2 px-[9px] pb-[6px] pt-[8px]">
-          <Glass round>
-            <Sym name="arrowBackward" className="h-[13px] w-[13px]" />
-          </Glass>
-          <span className="flex-1 pr-[30px] text-center text-[12px] font-semibold">Settings</span>
-        </div>
-        <div className="mx-[11px] mt-[4px] flex items-center gap-[10px] rounded-[14px] bg-[var(--sys-cell)] px-[12px] py-[9px]">
-          <span className="relative h-[32px] w-[32px] shrink-0 overflow-hidden rounded-[8px] bg-gradient-to-b from-[#d42a33] to-[#9e1219]">
-            <span className="absolute inset-y-0 left-0 w-[7px] bg-[#5a0d10]" />
-            <svg viewBox="0 0 24 24" className="absolute left-[11px] top-[7px] h-[18px] w-[14px]" aria-hidden="true">
-              <path d="M12 2c3 5 6 7.5 6 12a6 6 0 0 1-12 0c0-3 2-5 3-7 0 3 1.5 4 3 4-1-3 0-6 0-9z" fill="#ffe3e0" />
-            </svg>
-          </span>
+        <div className="mx-[11px] mt-[6px] flex items-center gap-[9px] rounded-b-[14px] bg-[var(--sys-cell)] px-[12px] pb-[8px] pt-[6px]">
+          <IconTile name="characterBookClosedFill" colour="#5856d6" />
           <div className="min-w-0 leading-tight">
-            <p className="text-[12px] font-semibold">Lamp Bible</p>
-            <p className={`truncate text-[9.5px] ${caption}`}>16 modules · Syncs with iCloud Drive</p>
+            <p className="text-[12px]">Translations &amp; Lexicons</p>
+            <p className={`truncate text-[9.5px] ${caption}`}>Default translation, word hints, lexicon order</p>
           </div>
+          <Sym name="chevronRight" className={`ml-auto h-[9px] w-[9px] shrink-0 ${label3}`} />
         </div>
         <p className={sectionHeader}>Sync</p>
         <div className="mx-[11px] overflow-hidden rounded-[14px] bg-[var(--sys-cell)] text-[12px]">
@@ -1389,7 +1465,7 @@ export function SyncArt() {
           </div>
           {[
             ['Status', 'Connected', <Sym key="s" name="checkmarkIcloudFill" className="h-[13px] w-[13px] text-[color:var(--sys-green)]" />],
-            ['Modules', '16 modules', <Sym key="m" name="checkmarkCircleFill" className="h-[11px] w-[11px] text-[color:var(--sys-green)]" />],
+            ['Modules', '12 modules', <Sym key="m" name="checkmarkCircleFill" className="h-[11px] w-[11px] text-[color:var(--sys-green)]" />],
           ].map(([name, value, mark]) => (
             <div key={name as string} className={`ml-[12px] flex items-center border-t ${sep} py-[8px] pr-[12px]`}>
               {name}
@@ -1416,18 +1492,23 @@ export function PhoneWritingArt() {
     'Aa', '|', 'B', 'I', '|', 'listBullet', 'listNumber', '|', 'textQuote', 'link', 'plusCircle',
   ]
   return (
-    <Art label="iPhone editor showing “Abide in the Vine” with a John 15:5 quotation, footnote, table, audio recording and formatting controls.">
+    <Art label="iPhone editor showing “Abide in the Vine” with a John 15:5 quotation from the BSB, footnote, table, audio recording and formatting controls.">
       <Phone height="h-[560px]" whole className="!bg-[var(--ed-page)]">
-        <div className="flex items-center gap-2 px-[9px] pb-[6px] pt-[8px]">
+        {/* The writing's header (LampScreenHeader): Back, its title, the sync status while editing, and More. */}
+        <div className="flex items-center gap-[6px] px-[9px] pb-[6px] pt-[8px]">
           <Glass round>
             <Sym name="chevronLeft" className="h-[12px] w-[12px]" />
           </Glass>
-          <Glass className="ml-auto gap-[11px]">
-            <span className="text-[10px] font-semibold">
-              A<span className="text-[13px]">A</span>
-            </span>
-            <Sym name="checkmarkIcloud" className="h-[14px] w-[14px]" />
-            <Sym name="squareAndArrowUp" className="h-[13px] w-[13px]" />
+          <div className="flex min-w-0 flex-1 justify-center">
+            <Glass className="min-w-0 !px-[12px]">
+              <span className="truncate text-[11px] font-semibold">Abide in the Vine</span>
+            </Glass>
+          </div>
+          <Glass round>
+            <Sym name="checkmarkIcloud" className="h-[13px] w-[13px] text-[color:var(--sys-green)]" />
+          </Glass>
+          <Glass round>
+            <Sym name="ellipsis" className="h-[12px] w-[12px]" />
           </Glass>
         </div>
         <div className="px-[15px] pt-[4px] text-[color:var(--ed-text)]">
@@ -1443,8 +1524,8 @@ export function PhoneWritingArt() {
           <div className={`${serif} text-[13px] leading-[1.6]`}>
             <div className="mt-[10px] rounded-r-[8px] border-l-[3px] border-[color-mix(in_srgb,var(--sys-tint)_55%,transparent)] bg-[var(--ed-wash)] px-[10px] py-[7px]">
               <p className="text-[12.5px] leading-[1.5]">
-                I am the vine, ye are the branches: He that abideth in me, and I in him, the same
-                bringeth forth much fruit.
+                I am the vine and you are the branches. The one who remains in Me, and I in him,
+                will bear much fruit.
               </p>
               <p className="text-[11.5px] italic text-[color:var(--ed-muted)]">John 15:5</p>
             </div>
@@ -1486,8 +1567,14 @@ export function PhoneWritingArt() {
             ),
           )}
         </div>
-        <div className="absolute bottom-[10px] right-[10px]">
+        {/* The bottom controls (DevotionalView.bottomControls): Ask the Assistant on its own, and Files
+            with the mode menu, here Visual Edit, together. */}
+        <div className="absolute inset-x-[10px] bottom-[10px] flex items-center justify-between">
           <Glass round>
+            <Sym name="bubblesText" className="h-[13px] w-[13px]" />
+          </Glass>
+          <Glass className="!gap-[14px] !px-[11px]">
+            <Sym name="docOnDoc" className="h-[12px] w-[12px]" />
             <Sym name="pencil" className="h-[12px] w-[12px]" />
           </Glass>
         </div>
@@ -1650,9 +1737,10 @@ function MacSwitch({ on = false }: { on?: boolean }) {
 }
 
 /**
- * The writing editor's toolbar (DevotionalEditorView.editorToolbar): the writing list, History and
- * the Workspace menu, the title; then the surface, Details and Assistant together, the deck, and
- * Done in a group of its own. Names show only from 1,120pt, wider than these windows are drawn.
+ * The writing editor's toolbar (DevotionalEditorView, WritingEditorToolbar): the writing list,
+ * History and the Workspace menu, the title; then the surface, Details and Assistant together,
+ * Pin Beside Reader, the deck, and Done in a group of its own. Names show only from 1,120pt, wider
+ * than these windows are drawn.
  */
 function editorToolbar({
   details = false,
@@ -1693,6 +1781,10 @@ function editorToolbar({
             <ToolIcon name="checkmarkCircle" />
           </MacGlass>
         )}
+        {/* Pin Beside Reader, which pins the writing in the reader's study pane. */}
+        <MacGlass className="hidden @md:flex">
+          <ToolIcon name="pin" />
+        </MacGlass>
         <MacGlass className="hidden @sm:flex">
           <ToolIcon name="slideDeck" />
         </MacGlass>
@@ -1749,12 +1841,15 @@ function FormatBar() {
   )
 }
 
-/** The editor's status line: whether it is saved, and how long the piece is. */
+/**
+ * The editor's status line: whether it is saved, and how long the piece is. Reading time is the
+ * words over 200 a minute, rounded (LampReadingMode.silent), so 642 words read in 3 minutes.
+ */
 function EditorStatus() {
   return (
     <div className={`flex justify-between border-t ${sep} px-[10px] py-[4px] text-[9px] ${label2}`}>
       <span>Up to date</span>
-      <span>642 words · 4 min read</span>
+      <span>642 words · 3 min read</span>
     </div>
   )
 }
@@ -1907,7 +2002,7 @@ export function AgentWorkspaceArt() {
               <p className={`text-[8px] font-semibold ${label2}`}>1 message waiting</p>
               <div className="mt-[3px] flex items-center gap-[6px] rounded-[7px] bg-[color-mix(in_srgb,var(--sys-label)_5%,transparent)] px-[7px] py-[4px] text-[9.5px]">
                 <Sym name="clock" className={`h-[8px] w-[8px] shrink-0 ${label3}`} />
-                <span className="min-w-0 flex-1 truncate">Keep the quotations in the ESV.</span>
+                <span className="min-w-0 flex-1 truncate">Keep the quotations in the BSB.</span>
                 <MacCapsule className="!h-[16px] shrink-0 !text-[8.5px]">Stop and Send</MacCapsule>
                 <Sym name="xmark" className={`h-[7px] w-[7px] shrink-0 ${label2}`} />
               </div>
@@ -1940,7 +2035,8 @@ export function AgentWorkspaceArt() {
                 ))}
               </span>
               <div className="mt-auto flex items-center gap-[6px] rounded-[14px] border border-[color-mix(in_srgb,var(--sys-label)_13%,transparent)] py-[4px] pl-[10px] pr-[4px]">
-                <span className={label3}>Message Claude</span>
+                {/* While a reply runs the field says so, and what is typed waits its turn. */}
+                <span className={label3}>Claude is working…</span>
                 <span className="ml-auto flex h-[17px] w-[17px] items-center justify-center rounded-full bg-[var(--sys-fill)] text-[color:var(--sys-label2)]">
                   <Sym name="arrowUp" className="h-[9px] w-[9px]" />
                 </span>
@@ -2146,8 +2242,8 @@ export function SlideArt() {
                   <span className="w-[3px] shrink-0 rounded-full bg-[#F59E0B]" />
                   <div>
                     <p className="text-[12px] leading-[1.35] text-[#F9FAFB] sm:text-[13px]">
-                      “I am the vine, ye are the branches: He that abideth in me, and I in him, the
-                      same bringeth forth much fruit…”
+                      “I am the vine and you are the branches. The one who remains in Me, and I in
+                      him, will bear much fruit…”
                     </p>
                     <p className="mt-[6px] text-[8.5px] font-medium text-[#F59E0B]">John 15:5</p>
                   </div>
@@ -2182,7 +2278,7 @@ function sentOutSlide(n: number, id: string) {
         <ScriptureSlide
           theme={theme}
           headings={headings}
-          lines={['“Separate me Barnabas and Saul for', 'the work whereunto I have called', 'them.”']}
+          lines={['“Set apart for Me Barnabas and Saul', 'for the work to which I have called', 'them.”']}
           citation="Acts 13:2"
         />
       )
@@ -2388,7 +2484,7 @@ export function SlideStudioClipArt() {
   )
   return (
     <SlideStudio
-      label="Mac Slide Studio on an Image slide titled “The road to Lystra”, its picture a clip’s still. The inspector names the block Clip, with Choose Still…, the clip lystra.mp4 and a button to remove it, a description, tint and motion, and the clip starting on a click, from 0:12 to 1:05."
+      label="Mac Slide Studio on an Image slide titled “The road to Lystra”, its picture a clip’s still. The inspector names the block Clip, with the still, Choose Still…, the clip lystra.mp4 and a button to remove it, a description, its placement beside the text, tint and motion, and the clip starting on a click, from 0:12 to 1:05."
       selected={4}
       notes={
         <StudioNotes begins="Watch the road">
@@ -2398,17 +2494,47 @@ export function SlideStudioClipArt() {
       inspector={
         <div className="space-y-[6px] px-[11px] pb-[10px] pt-[8px]">
           <BlockRole>Clip</BlockRole>
-          <MacButton className="w-fit !h-[17px] !text-[8.5px]">
-            <Sym name="photo" className="h-[9px] w-[9px]" />
-            Choose Still…
-          </MacButton>
-          <p className={`flex items-center gap-[4px] text-[9px] ${label2}`}>
-            <Sym name="playRectangle" className="h-[10px] w-[10px] shrink-0" />
-            lystra.mp4
-            <Sym name="xmarkCircle" className="h-[9px] w-[9px] shrink-0" />
-          </p>
+          {/* The picture itself beside its buttons, as a design tool shows what is placed. */}
+          <div className="flex items-start gap-[6px]">
+            <span className="h-[28px] w-[42px] shrink-0 overflow-hidden rounded-[4px] ring-1 ring-[color:var(--sys-sep)]">
+              <span className="block h-full w-full bg-[linear-gradient(#C9875A,#E8B77E_55%,#9C7F63_56%,#6F5A44)]" />
+            </span>
+            <div className="min-w-0 space-y-[4px]">
+              <MacButton className="w-fit !h-[17px] !text-[8.5px]">
+                <Sym name="photo" className="h-[9px] w-[9px]" />
+                Choose Still…
+              </MacButton>
+              <p className={`flex items-center gap-[4px] text-[9px] ${label2}`}>
+                <Sym name="playRectangle" className="h-[10px] w-[10px] shrink-0" />
+                lystra.mp4
+                <Sym name="xmarkCircle" className="h-[9px] w-[9px] shrink-0" />
+              </p>
+            </div>
+          </div>
           <p className={field}>Description</p>
           <BlockText>The road from Iconium to Lystra at evening</BlockText>
+          <p className={field}>Placement</p>
+          {/* Two pictures of where it goes (StudioChoiceTiles), the chosen one outlined in the text's colour. */}
+          <div className="flex gap-[5px]">
+            {[
+              ['Beside the text', true],
+              ['Behind the slide', false],
+            ].map(([place, chosen]) => (
+              <span
+                key={String(place)}
+                className={`flex flex-1 flex-col items-center gap-[3px] rounded-[6px] py-[4px] text-[8px] ${
+                  chosen
+                    ? 'bg-[color-mix(in_srgb,var(--sys-label)_6%,transparent)] ring-[1.5px] ring-[color-mix(in_srgb,var(--sys-label)_55%,transparent)]'
+                    : `ring-1 ring-[color:var(--sys-sep)] ${label2}`
+                }`}
+              >
+                <span className="flex h-[9px] w-[14px] overflow-hidden rounded-[2px] border border-current">
+                  {chosen ? <span className="ml-auto h-full w-1/2 border-l border-current" /> : <span className="m-[1.5px] flex-1 rounded-[1px] bg-current" />}
+                </span>
+                {place}
+              </span>
+            ))}
+          </div>
           <p className={field}>Tint</p>
           <InspectorSegmented items={['None', 'Duotone', 'Muted']} selected={0} />
           <p className={field}>Motion</p>
@@ -2560,7 +2686,7 @@ export function SlideFiguresArt() {
             theme={themeNamed('Linen')}
             title="Made for man"
             figure="chiasm"
-            lines={['The sabbath was made', 'for man,', 'and not man', 'for the sabbath.']}
+            lines={['The Sabbath was made', 'for man,', 'not man', 'for the Sabbath.']}
             citation="Mark 2:27"
           />
         </div>
@@ -2571,9 +2697,9 @@ export function SlideFiguresArt() {
             figure="parallel"
             lines={[
               'The heavens declare the glory of God;',
-              'and the firmament sheweth his handywork.',
-              'Day unto day uttereth speech,',
-              'and night unto night sheweth knowledge.',
+              'the skies proclaim the work of His hands.',
+              'Day after day they pour forth speech;',
+              'night after night they reveal knowledge.',
             ]}
             citation="Psalm 19:1–2"
           />
@@ -2618,13 +2744,14 @@ function MacTabBar({ tabs }: { tabs: Array<{ title: string; open?: boolean }> })
 export function MacAnalysisArt() {
   const most = Math.max(...agapeByBook.map(([, count]) => count))
   const total = agapeByBook.reduce((sum, [, count]) => sum + count, 0)
+  // G26's first verses in 1 John in the BSB, each with the words tagged with it marked.
   const occurrences = [
-    { ref: '1 John 2:5', before: 'But whoso keepeth his word, in him verily is ', word: 'the love', after: ' of God perfected: hereby know we that we are in him.' },
-    { ref: '1 John 2:15', before: '…If any man love the world, ', word: 'the love', after: ' of the Father is not in him.' },
-    { ref: '1 John 3:1', before: 'Behold, what manner of ', word: 'love', after: ' the Father hath bestowed upon us, that we should be called the sons of God…' },
-    { ref: '1 John 3:16', before: 'Hereby perceive we ', word: 'the love', after: ' of God, because he laid down his life for us…' },
-    { ref: '1 John 4:7', before: 'Beloved, let us love one another: for ', word: 'love', after: ' is of God; and every one that loveth is born of God…' },
-    { ref: '1 John 4:8', before: 'He that loveth not knoweth not God; for God is ', word: 'love', after: '.' },
+    { ref: '1 John 2:5', before: 'But if anyone keeps His word, the ', word: 'love', after: ' of God has been truly perfected in him. By this we know that we are in Him:' },
+    { ref: '1 John 2:15', before: '…If anyone loves the world, the ', word: 'love', after: ' of the Father is not in him.' },
+    { ref: '1 John 3:1', before: 'Behold what manner of ', word: 'love', after: ' the Father has given to us, that we should be called children of God…' },
+    { ref: '1 John 3:16', before: 'By this we know what ', word: 'love is', after: ': Jesus laid down His life for us, and we ought to lay down our lives for our brothers.' },
+    { ref: '1 John 4:7', before: 'Beloved, let us love one another, because ', word: 'love', after: ' comes from God. Everyone who loves has been born of God…' },
+    { ref: '1 John 4:8', before: 'Whoever does not love does not know God, because God is ', word: 'love', after: '.' },
   ]
   const fill = (standing?: 'more' | 'fewer') =>
     standing === 'more' ? 'var(--sys-tint)' : standing === 'fewer' ? 'var(--mac-bar-fewer)' : 'var(--mac-bar-expected)'
@@ -2632,7 +2759,7 @@ export function MacAnalysisArt() {
   return (
     <Art
       className="@container"
-      label="Mac Search analysing G26 in the KJV: 117 occurrences in 106 verses across 24 books. The word’s analysis leads on the left, its Spread tab charting occurrences by book; beside it the verses, narrowed to eighteen occurrences in 1 John."
+      label="Mac Search analysing G26 in the BSB: 116 occurrences in 106 verses across 24 books. The word’s analysis leads on the left, its Spread tab charting occurrences by book; beside it the verses, narrowed to eighteen occurrences in 1 John."
     >
       <MacWindow
         title="Search"
@@ -2700,7 +2827,7 @@ export function MacAnalysisArt() {
               </p>
               <div className="mt-[9px] grid grid-cols-3 gap-[9px]">
                 {[
-                  ['Occurrences', '117', ''],
+                  ['Occurrences', '116', ''],
                   ['Verses', '106', ''],
                   ['Books', '24', 'of 27'],
                 ].map(([name, value, unit]) => (
@@ -2744,7 +2871,7 @@ export function MacAnalysisArt() {
                   </span>
                 ))}
               </div>
-              <p className={`mt-[7px] text-[9px] ${label2}`}>0.85 per 1,000 tagged words · KJV</p>
+              <p className={`mt-[7px] text-[9px] ${label2}`}>1.0 per 1,000 tagged words · BSB</p>
             </div>
 
             <div className={`flex items-end gap-[10px] border-b ${sep} px-[10px] pt-[9px] text-[9.5px]`}>
@@ -2815,12 +2942,12 @@ export function MacAnalysisArt() {
 
           <div className={`hidden flex-col border-l ${sep} @xl:flex`}>
             <div className={`flex items-center gap-[5px] border-b ${sep} px-[9px] py-[5px] text-[9px] ${label2}`}>
-              <span className="whitespace-nowrap">18 of 117 occurrences</span>
+              <span className="whitespace-nowrap">18 of 116 occurrences</span>
               <span className="inline-flex items-center gap-[3px] whitespace-nowrap rounded-full bg-[color-mix(in_srgb,var(--sys-tint)_22%,transparent)] px-[6px] py-[1.5px] font-medium text-[color:var(--sys-label)]">
                 in 1 John
                 <Sym name="xmarkCircleFill" className="h-[8px] w-[8px]" />
               </span>
-              <span className="ml-auto text-[8px]">KJV</span>
+              <span className="ml-auto text-[8px]">BSB</span>
             </div>
             <div className={`divide-y divide-[color:var(--sys-sep)] px-[9px]`}>
               {occurrences.map((o) => (
@@ -2987,11 +3114,17 @@ const settingsSidebar: Array<{ section: string; items: Array<{ icon: ReactNode; 
     },
 ]
 
+/**
+ * Settings → AI & Agents → Use Lamp in Other Apps (LampBibleMacApp, externalAppsSetup): the three
+ * permissions, Claude Desktop's bundle, and a snippet to copy for each app in
+ * LampExternalAppSetup.pasteableApps.
+ */
 export function ExternalAppsArt() {
   const pasteable = [
     { name: 'opencode', path: '~/.config/opencode/opencode.json' },
     { name: 'Codex', path: '~/.codex/config.toml' },
     { name: 'Cursor', path: '~/.cursor/mcp.json' },
+    { name: 'Claude Desktop, by hand', path: '~/Library/Application Support/Claude/claude_desktop_config.json' },
   ]
   const note = `text-[8.5px] leading-[1.4] ${label2}`
   const switches = [
@@ -3011,7 +3144,7 @@ export function ExternalAppsArt() {
   return (
     <Art
       className="@container"
-      label="Mac AI settings with external-app permissions for library access, draft edits and reading plans, plus setup controls for Claude Desktop, OpenCode, Codex and Cursor."
+      label="Mac AI settings with external-app permissions for library access, draft edits and reading plans, plus setup controls: a bundle for Claude Desktop, and snippets to copy for opencode, Codex, Cursor and Claude Desktop by hand."
     >
       <MacSettingsWindow>
         <p className="mb-[4px] px-[2px] text-[10px] font-semibold">Use Lamp in Other Apps</p>
@@ -3025,12 +3158,18 @@ export function ExternalAppsArt() {
               <p className={`mt-[2px] ${note}`}>{s.note}</p>
             </div>
           ))}
-          <div className="flex items-center justify-between gap-2">
-            Claude Desktop
-            <MacButton>
-              <Sym name="squareAndArrowDown" className="h-[9px] w-[9px]" />
-              Add to Claude Desktop…
-            </MacButton>
+          <div>
+            <div className="flex items-center justify-between gap-2">
+              Claude Desktop
+              <MacButton>
+                <Sym name="squareAndArrowDown" className="h-[9px] w-[9px]" />
+                Add to Claude Desktop…
+              </MacButton>
+            </div>
+            <p className={`mt-[2px] ${note}`}>
+              Opens a bundle for Claude Desktop to install. Claude asks before adding it; Lamp does not change another
+              app’s settings.
+            </p>
           </div>
           {pasteable.map((app) => (
             <div key={app.name} className="flex items-center justify-between gap-2">

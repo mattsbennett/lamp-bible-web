@@ -55,7 +55,7 @@ site is served, with `noindex`, on every other host (the vercel.app address and 
 - **Draw the apps; never use screenshots.** Site visuals of the apps are HTML and CSS drawings
   in `components/home/` (`art.tsx`, `sf.tsx`, `slides.tsx`), using the `.app-ui` tokens in
   `app/globals.css`. Take labels, symbols, colours and layout from the SwiftUI source. Take any
-  Bible text shown from the bundled translations (the drawings use the KJV), never from the
+  Bible text shown from the bundled translations (the drawings use the BSB), never from the
   owner's own modules.
   When an app's UI changes, update its drawing.
 - **iPhone and iPad are on the App Store, never a beta.** The Mac app is "the Mac beta" while

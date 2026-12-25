@@ -273,7 +273,7 @@ export default function Page() {
         three of nine figures or change or hide the chart. Options include the number of renderings
         and frequency per 1,000 tagged words, scaled to 10,000 or more for rare words.
       </p>
-      <Figure caption="The analysis of G26, ἀγάπη, in the KJV: its counts, its distribution by book, and how it is translated.">
+      <Figure caption="The analysis of G26, ἀγάπη, in the BSB: its counts, its distribution by book, and how it is translated.">
         <AnalysisArt />
       </Figure>
       <p>

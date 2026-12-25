@@ -308,7 +308,8 @@ function AnalysisCard() {
           <p className="mt-2.5 text-sm leading-relaxed text-muted sm:text-base">
             Open word analysis from a lexicon entry or Strong’s search to see how often a word
             occurs, how it is translated and which words occur alongside it. For example, the
-            King James Version translates ἀγάπη as “love” 86 times and “charity” 27 times.
+            Berean Standard Bible translates ἀγάπη as “love” 112 of its 116 times, and as “beloved”
+            and “love feasts” once each.
           </p>
           <Link
             href="/docs/search#analysis"
