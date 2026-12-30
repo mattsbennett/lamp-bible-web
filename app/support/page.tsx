@@ -41,9 +41,10 @@ export default function Support() {
           </ul>
           <p>
             On a Mac, <strong>Help → Report a Problem</strong> starts a report for you. If you use
-            GitHub, you can also{' '}
-            <a href={site.issuesUrl} target="_blank" rel="noopener noreferrer">open an issue</a>.
-            Issues are public, so leave out anything private.
+            GitHub, you can also open an issue for{' '}
+            <a href={site.issuesUrl} target="_blank" rel="noopener noreferrer">iPhone and iPad</a> or{' '}
+            <a href={site.macIssuesUrl} target="_blank" rel="noopener noreferrer">Mac</a>. Issues are
+            public, so leave out anything private.
           </p>
 
           <h2>Privacy</h2>

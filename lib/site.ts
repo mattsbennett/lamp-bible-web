@@ -5,7 +5,10 @@ export const site = {
     'A free offline Bible reader with reading plans, notes, writing, highlights, lexicons and cross-references. No account required.',
   url: 'https://lampbible.com',
   appStoreUrl: 'https://apps.apple.com/us/app/lamp-bible/id6476050185',
+  /** The iPhone and iPad app's issues, and the site's own. */
   issuesUrl: 'https://github.com/mattsbennett/lamp-bible-ios/issues',
+  /** Where the Mac app's Help → Report a Problem goes too. */
+  macIssuesUrl: 'https://github.com/mattsbennett/lamp-bible-macos/issues',
   appPrivacyUrl: 'https://lampbible.com/privacy/apps',
   websitePrivacyUrl: 'https://lampbible.com/privacy/website',
   contentLicencesUrl: 'https://lampbible.com/content-licences',

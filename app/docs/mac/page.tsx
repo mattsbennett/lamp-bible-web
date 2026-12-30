@@ -32,7 +32,7 @@ export default function Page() {
           <p>
             The Mac beta may contain bugs. It checks for
             updates if you allow it, and <strong>Lamp Bible → Check for Updates…</strong> checks immediately. If something goes wrong,{' '}
-            <a href={site.issuesUrl} target="_blank" rel="noopener noreferrer">
+            <a href={site.macIssuesUrl} target="_blank" rel="noopener noreferrer">
               open an issue
             </a>{' '}
             or email <EmailLink />.

@@ -71,7 +71,7 @@ export default function MacDownloadPage() {
               <p className="mt-4 text-sm leading-relaxed text-muted">
                 {site.name} for Mac is in beta and may contain bugs. Allow automatic update checks or
                 choose <strong>{site.name} → Check for Updates…</strong> to check manually. To report a problem,{' '}
-                <a href={site.issuesUrl} target="_blank" rel="noopener noreferrer">open an issue</a>{' '}
+                <a href={site.macIssuesUrl} target="_blank" rel="noopener noreferrer">open an issue</a>{' '}
                 or email <EmailLink />.
               </p>
             </div>
@@ -95,8 +95,8 @@ export default function MacDownloadPage() {
               ))}
             </ol>
             <p className="mt-10 rounded-xl border border-line bg-sunken px-5 py-4 text-sm leading-relaxed text-muted">
-              {site.name} is signed with a Developer ID and notarised by Apple, so macOS opens it
-              without warnings. If macOS ever says the app is damaged or from an unidentified
+              {site.name} is signed with a Developer ID and notarised by Apple. The first time you
+              open it, macOS may ask you to confirm, because it came from the internet. If macOS ever says the app is damaged or from an unidentified
               developer, delete it and download it again from this page.
             </p>
           </div>
