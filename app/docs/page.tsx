@@ -172,14 +172,12 @@ export default function DocsIndex() {
           >
             Read the FAQ
           </Link>
-          <a
-            href={site.issuesUrl}
-            target="_blank"
-            rel="noopener noreferrer"
+          <Link
+            href="/support"
             className="rounded-full bg-accent px-4 py-2 text-sm font-medium text-white transition-opacity hover:opacity-90"
           >
-            Report an issue
-          </a>
+            Report a problem
+          </Link>
         </div>
       </section>
     </div>

@@ -119,11 +119,8 @@ export default function Page() {
 
       <h2>How do I report a bug or ask for a feature?</h2>
       <p>
-        Open an issue on the{' '}
-        <a href={site.issuesUrl} target="_blank" rel="noopener noreferrer">
-          issue tracker
-        </a>
-        , or email <EmailLink />.
+        Email <EmailLink />, or see <Link href="/support">Support</Link>{' '}for what to include and
+        where to open an issue.
       </p>
     </DocPage>
   )

@@ -738,15 +738,10 @@ function Download() {
         </p>
 
         <p className="mt-10 text-[0.95rem] text-muted">
-          Questions or a feature request?{' '}
-          <a
-            href={site.issuesUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-accent hover:underline"
-          >
-            Open an issue
-          </a>{' '}
+          Questions or a feature request? See{' '}
+          <Link href="/support" className="text-accent hover:underline">
+            Support
+          </Link>{' '}
           or email <EmailLink className="text-accent hover:underline" />.
         </p>
       </div>

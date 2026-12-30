@@ -37,10 +37,7 @@ export function SiteFooter() {
         </FooterColumn>
 
         <FooterColumn title="Support">
-          <FooterLink href="/support">Get help</FooterLink>
-          <FooterLink href={site.issuesUrl} external>
-            Report an issue
-          </FooterLink>
+          <FooterLink href="/support">Get help or report a problem</FooterLink>
           <FooterLink href="/docs/modules/downloads">Module downloads</FooterLink>
           <FooterLink href="/privacy/apps">App privacy</FooterLink>
           <FooterLink href="/privacy/website">Website privacy</FooterLink>
