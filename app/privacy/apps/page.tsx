@@ -18,6 +18,7 @@ const sections = [
   { id: 'presentation-remote', title: 'Presentation remote' },
   { id: 'videos-from-youtube-and-vimeo', title: 'Videos from YouTube and Vimeo' },
   { id: 'the-king-james-version-download', title: 'The King James Version download' },
+  { id: 'handbook-picture-downloads', title: 'Handbook picture downloads' },
   { id: 'links-and-external-bible-apps', title: 'Links and external Bible apps' },
   { id: 'apple-intelligence', title: 'Apple Intelligence' },
   { id: 'the-ai-features-switch', title: 'The AI features switch' },
@@ -39,7 +40,7 @@ export default function AppPrivacy() {
           <h1 className="mt-3 font-serif text-3xl tracking-tight sm:text-4xl">
             Lamp Bible app privacy
           </h1>
-          <p className="mt-3 text-muted">Last updated December 24, 2026.</p>
+          <p className="mt-3 text-muted">Last updated December 29, 2026.</p>
         </header>
 
         <section aria-labelledby="at-a-glance" className="mt-8 rounded-2xl border border-line bg-sunken p-6">
@@ -50,7 +51,7 @@ export default function AppPrivacy() {
               'Your library stays on your device. Sync is off unless you choose iCloud Drive or your own WebDAV server, and Lamp Bible runs neither.',
               'AI features are optional and off by default. They run on your device or through an AI provider you sign in to yourself; nothing goes to Lamp Bible.',
               'On a Mac, update checks fetch a small feed from lampbible.com, and the app asks before checking automatically.',
-              'The King James Version is downloaded from lampbible.com only when you ask for it.',
+              'The King James Version is downloaded from lampbible.com, and handbook pictures from GitHub, only when you ask for them.',
             ].map((point) => (
               <li key={point} className="flex gap-3">
                 <svg viewBox="0 0 16 16" className="mt-1 h-4 w-4 shrink-0 text-accent" aria-hidden="true">
@@ -150,6 +151,15 @@ export default function AppPrivacy() {
             checks your App Store country or region, on the device, before offering the download.
             Vercel processes these requests as described in the{' '}
             <Link href="/privacy/website">website privacy declaration</Link>.
+          </p>
+
+          <h2 id="handbook-picture-downloads">Handbook picture downloads</h2>
+          <p>
+            The pictures for the three United Bible Societies handbooks are downloads you start
+            yourself, with <strong>Download Pictures</strong>. The app then requests the file from
+            GitHub, revealing your IP address, the app&apos;s name and build number and your system
+            version, but no library or usage data, and it keeps no cookies from the request. GitHub
+            processes these requests under its own privacy statement.
           </p>
 
           <h2 id="links-and-external-bible-apps">Links and external Bible apps</h2>

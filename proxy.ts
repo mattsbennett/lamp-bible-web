@@ -3,10 +3,11 @@ import { isKjvFile, isKjvPath, kjvHeaders, kjvRefusal } from '@/lib/kjv-download
 import { site } from '@/lib/site'
 
 /*
- * Until launch, lampbible.com shows only the coming-soon page. The pages the released apps
- * link to stay open: the privacy policy, the content and software licences, and the Mac's
- * update feed. The whole site is served on every other host (the project's vercel.app
- * address, a preview subdomain, a branch preview), where it is kept out of search engines.
+ * Until launch, lampbible.com shows only the coming-soon page. The pages the released apps and
+ * the App Store listing link to stay open: support, the privacy policy, the content and software
+ * licences, and the Mac's update feed. The whole site is served on every other host (the
+ * project's vercel.app address, a preview subdomain, a branch preview), where it is kept out of
+ * search engines.
  *
  * To launch, set LAMP_LAUNCHED=1 in the Vercel project and redeploy. Don't delete this file: it
  * also refuses the KJV download where Lamp doesn't offer it.
@@ -17,6 +18,7 @@ const publicHosts = new Set([publicHost, `www.${publicHost}`])
 
 const openOnPublicHost = [
   /^\/coming-soon$/,
+  /^\/support$/,
   /^\/privacy(\/.*)?$/,
   /^\/content-licences$/,
   /^\/software-licences$/,

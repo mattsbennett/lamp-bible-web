@@ -17,6 +17,7 @@ Open [http://localhost:3000](http://localhost:3000).
 app/
   page.tsx            Landing page
   privacy/            Privacy policy
+  support/            Contact and problem reports, the App Store listing's support page
   docs/               Documentation, one directory per page
     layout.tsx        Sidebar + content shell
 components/

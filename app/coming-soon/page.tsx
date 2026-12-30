@@ -35,6 +35,9 @@ export default function ComingSoon() {
         </div>
       </div>
       <footer className="mx-auto flex w-full max-w-2xl flex-wrap gap-x-6 gap-y-2 px-5 pb-10 text-sm text-muted sm:px-8">
+        <Link href="/support" className="hover:text-ink">
+          Support
+        </Link>
         <Link href="/privacy" className="hover:text-ink">
           Privacy
         </Link>

@@ -40,9 +40,9 @@ The site documents the apps. It never defines how they behave.
 Until launch, `proxy.ts` shows only the coming-soon page on lampbible.com and www. The full
 site is served, with `noindex`, on every other host (the vercel.app address and previews).
 
-- The released apps link to a few pages, so those stay open on the public host: privacy, the
-  content and software licences, and `/appcast.xml` (the Mac app's Sparkle feed). A new page
-  that the apps link to must be added to `openOnPublicHost`.
+- The released apps and the App Store listing link to a few pages, so those stay open on the
+  public host: support, privacy, the content and software licences, and `/appcast.xml` (the Mac
+  app's Sparkle feed). A new page that they link to must be added to `openOnPublicHost`.
 - The matcher skips static images by extension. A new kind of static file served from `public/`
   must be added there, or it will redirect to `/`.
 - Never add `lamp` to that list, and keep the KJV check first in `proxy()`: Lamp doesn't offer the
