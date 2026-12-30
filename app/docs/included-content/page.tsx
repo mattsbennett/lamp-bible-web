@@ -226,7 +226,7 @@ export default function Page() {
           </tr>
           <tr>
             <td>Bible Teaching</td>
-            <td>50 articles on what the Bible teaches, written for Lamp Bible</td>
+            <td>50 articles on what the Bible teaches, and a summary of them, written for Lamp Bible</td>
             <td>CC BY-SA 4.0</td>
           </tr>
           <tr>

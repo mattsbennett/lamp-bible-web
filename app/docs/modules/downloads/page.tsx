@@ -109,7 +109,7 @@ export default function Page() {
       </p>
       <p>
         <strong>Bible dictionaries:</strong>{' '}the Open Bible Dictionary (Lamp edition), adapted from
-        Tyndale&apos;s; Bible Teaching, 50 articles written for Lamp; and three UBS handbooks,
+        Tyndale&apos;s; Bible Teaching, 50 articles written for Lamp and a summary of them; and three UBS handbooks,
         Animals, Plants and Trees, and Human-made Things in the Bible, adapted. Their content tables
         are those in <code>dictionary.sql</code>, articles included. Some Open Bible
         Dictionary entries point to Bible Teaching, so import the two together.
@@ -129,7 +129,7 @@ export default function Page() {
           {
             label: 'bible_teaching.lamp',
             href: 'https://github.com/mattsbennett/lamp-bible-web/releases/download/tske-1.2/bible_teaching.lamp',
-            size: '758 KB',
+            size: '783 KB',
           },
           {
             label: 'ubs_fauna.lamp',

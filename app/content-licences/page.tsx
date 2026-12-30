@@ -721,11 +721,11 @@ export default function ContentLicences() {
             ). Scripture is quoted from the Berean Standard Bible, which is in the public domain.
           </p>
           <p>
-            Its 50 articles are on what the Bible teaches. Download it as{' '}
+            Its 50 articles are on what the Bible teaches, and a summary of them comes first. Download it as{' '}
             <a href="https://github.com/mattsbennett/lamp-bible-web/releases/download/tske-1.2/bible_teaching.lamp">
               bible_teaching.lamp
             </a>{' '}
-            (758 KB).
+            (783 KB).
           </p>
 
           <h3>UBS handbooks: Animals, Plants and Trees, and Human-made Things</h3>
