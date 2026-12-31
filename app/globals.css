@@ -511,6 +511,18 @@
     font-style: italic;
   }
 
+  /* A quotation's source, on its own line beneath it. */
+  .doc blockquote footer {
+    margin-top: 0.35rem;
+    font-size: 0.875rem;
+    font-style: normal;
+    color: var(--text-faint);
+  }
+
+  .doc blockquote footer em {
+    font-style: italic;
+  }
+
   .doc hr {
     border-color: var(--line);
     margin-top: 2.5rem;
