@@ -133,14 +133,17 @@ export default function About() {
             </ul>
             <p>
               And Lamp Bible is free. It always will be, and it will never have paid content or paid
-              features. I’ve tried to follow the instruction Jesus gave the twelve when he sent them
-              out:
+              features. Paul explained to the Corinthians why he took nothing for his preaching,
+              though he had every right to, and his reasoning is mine too:
             </p>
             <figure className="quote">
               <blockquote>
-                <p>“Freely you have received; freely give.”</p>
+                <p>
+                  “What then is my reward? That in preaching the gospel I may offer it free of charge,
+                  and so not use up my rights in preaching it.”
+                </p>
               </blockquote>
-              <figcaption>Matthew 10:8</figcaption>
+              <figcaption>1 Corinthians 9:18</figcaption>
             </figure>
 
             <h2 id="ai-as-a-tool">AI as a tool</h2>
