@@ -19,6 +19,7 @@ const sections = [
   { id: 'videos-from-youtube-and-vimeo', title: 'Videos from YouTube and Vimeo' },
   { id: 'the-king-james-version-download', title: 'The King James Version download' },
   { id: 'handbook-picture-downloads', title: 'Handbook picture downloads' },
+  { id: 'pictures-and-recordings-from-the-web', title: 'Pictures and recordings from the web' },
   { id: 'links-and-external-bible-apps', title: 'Links and external Bible apps' },
   { id: 'apple-intelligence', title: 'Apple Intelligence' },
   { id: 'the-ai-features-switch', title: 'The AI features switch' },
@@ -40,7 +41,7 @@ export default function AppPrivacy() {
           <h1 className="mt-3 font-serif text-3xl tracking-tight sm:text-4xl">
             Lamp Bible app privacy
           </h1>
-          <p className="mt-3 text-muted">Last updated December 29, 2026.</p>
+          <p className="mt-3 text-muted">Last updated December 31, 2026.</p>
         </header>
 
         <section aria-labelledby="at-a-glance" className="mt-8 rounded-2xl border border-line bg-sunken p-6">
@@ -48,10 +49,11 @@ export default function AppPrivacy() {
           <ul className="mt-4 space-y-3 text-[0.95rem] leading-relaxed">
             {[
               'No account, advertising, tracking, crash reporting or analytics. Lamp Bible receives nothing about your reading, your library or your notes.',
-              'Your library stays on your device. Sync is off unless you choose iCloud Drive or your own WebDAV server, and Lamp Bible runs neither.',
+              'Your library is kept on your device. On a new installation, sync is off until you choose iCloud Drive, your own WebDAV server or, on a Mac, a folder of your own; Lamp Bible runs none of them. An iPhone or iPad updated from an early version may already be using iCloud Drive.',
               'AI features are optional and off by default. They run on your device or through an AI provider you sign in to yourself; nothing goes to Lamp Bible.',
               'On a Mac, update checks fetch a small feed from lampbible.com, and the app asks before checking automatically.',
               'The King James Version is downloaded from lampbible.com, and handbook pictures from GitHub, only when you ask for them.',
+              'If a book links to pictures on the web, Lamp can fetch them from that site. On a Mac, it can also fetch recordings, and pictures and recordings linked in your notes and writing.',
             ].map((point) => (
               <li key={point} className="flex gap-3">
                 <svg viewBox="0 0 16 16" className="mt-1 h-4 w-4 shrink-0 text-accent" aria-hidden="true">
@@ -86,34 +88,57 @@ export default function AppPrivacy() {
 
           <h2 id="information-stored-on-your-device">Information stored on your device</h2>
           <p>
-            The apps store modules, reading progress, notes, writing, highlights and settings locally.
-            They access photos, the camera and recordings when you add media; the camera also scans
-            pairing codes from your Mac. WebDAV passwords and pairings with your Mac, for presenting
-            and for chats, are stored only in the device’s Keychain. SWORD unlock keys are used once and not stored. You can delete
-            individual content in the app and remove local app data by deleting the app.
+            The apps store modules, reading progress, notes, writing, highlights and settings
+            locally, with your reading history, your place and your recent searches. On a Mac they
+            also keep your AI chats and messages waiting to be sent, and on iPhone and iPad the
+            reading-plan widget has its own copy of your plans. The apps access photos, the camera
+            and recordings when you add media; the camera also scans pairing codes from your Mac.
+            WebDAV passwords, and the keys that pair an iPhone or iPad with your Mac, are stored in
+            the device’s Keychain. SWORD unlock keys are used once and not stored.
+          </p>
+          <p>
+            You can delete individual content in the app. Deleting the app from an iPhone or iPad
+            removes its library and settings, but a password and pairings can stay in the Keychain.
+            Deleting it from a Mac leaves your library, settings, password and pairings on the Mac.
+            Copies in iCloud, on your server or in a backup stay where they are.
+          </p>
+          <p>
+            You can remove <Link href="/docs/sync#removing-server-details">server details</Link> and{' '}
+            <Link href="/docs/ai#forgetting-a-pairing">pairings</Link> in the app: on a Mac with{' '}
+            <strong>Forget Sync Details</strong> and{' '}
+            <strong>Forget</strong> beside a device, and on iPhone or iPad in the sync settings and with{' '}
+            <strong>Forget This Mac</strong>. Some details, such as a server’s address or username or the
+            other device’s name, can remain afterwards.
           </p>
 
           <h2 id="optional-sync">Optional sync</h2>
           <p>
-            Sync is off unless you choose a backend. With iCloud Drive, imported and user-created
-            modules and settings are stored in the Lamp Bible folder in your own iCloud Drive and
-            are processed by Apple under your Apple account. With WebDAV, the app connects directly
-            to the server address you provide and transfers the same data using the credentials you
-            enter. Lamp Bible does not operate or proxy either service and cannot read those stores.
-            Your chosen provider&apos;s privacy policy and retention practices apply.
+            On a new installation, sync is off until you choose a method. An iPhone or iPad updated
+            from an early version of Lamp Bible may already be using iCloud Drive, even if you never
+            chose it. Settings → Sync shows the method in use, and you can change it there.
+          </p>
+          <p>
+            With iCloud Drive, modules you import, your own content and your settings are stored in
+            the Lamp Bible folder in your own iCloud Drive and are processed by Apple under your Apple
+            account. With WebDAV, the app connects directly to the server address you provide and
+            transfers the same data using the credentials you enter. On a Mac, you can choose another
+            folder instead. Lamp Bible does not operate or proxy any of these and cannot read what is
+            stored there. Your chosen provider&apos;s privacy policy and retention practices apply.
           </p>
           <p>
             Sync includes notes and writing with their media, companion workspace documents and review
-            marks, highlights, reading progress, settings, slide decks, Mac writing workspaces
-            and agent conversations, and imported modules (including imported Bibles). Lamp Bible
-            compresses these files without encrypting them; protection depends on your storage
-            provider.
+            marks, highlights, reading progress, places and bookmarks in books, settings, slide decks,
+            Mac writing workspaces and their agent conversations, and imported modules (including
+            imported Bibles). Lamp Bible does not encrypt these files; protection depends on your
+            storage provider.
           </p>
           <p>
-            You can stop future syncing by choosing Local Only.
-            {' '}On a Mac, turning sync off keeps the server details and the password in the
-            Keychain until you choose Forget Sync Details in Settings → Sync.{' '}
-            Removing cloud copies is done in iCloud Drive or on your WebDAV server.
+            The server address, username and password you enter are kept on that device, and can be saved
+            even if you only test a connection. Turning sync off, or choosing Local Only, stops future syncing
+            but keeps them until you{' '}
+            <Link href="/docs/sync#removing-server-details">remove them</Link>. Copies already
+            synced stay in iCloud Drive, on your server or in your folder. Your device’s own backups
+            can also include your library, whichever method you use.
           </p>
 
           <h2 id="presentation-remote">Presentation remote</h2>
@@ -125,9 +150,10 @@ export default function AppPrivacy() {
           </p>
           <p>
             The Mac sends deck titles, current and next slides, and speaker notes. The remote sends
-            commands and its device name. No data is sent to Lamp Bible. During presentation, the Mac
-            advertises “Lamp Bible on” followed by its computer name on the local network. This
-            continues until you quit the app.
+            commands and its device name. No data is sent to Lamp Bible. From when you present
+            or open <strong>Remote</strong> in Slide Studio, the Mac advertises “Lamp Bible on” followed by
+            its computer name on the local network, and a paired remote can connect and see the slides
+            last presented. This continues until you quit Lamp on the Mac.
           </p>
 
           <h2 id="videos-from-youtube-and-vimeo">Videos from YouTube and Vimeo</h2>
@@ -160,6 +186,15 @@ export default function AppPrivacy() {
             GitHub, revealing your IP address, the app&apos;s name and build number and your system
             version, but no library or usage data, and it keeps no cookies from the request. GitHub
             processes these requests under its own privacy statement.
+          </p>
+
+          <h2 id="pictures-and-recordings-from-the-web">Pictures and recordings from the web</h2>
+          <p>
+            A book can link to pictures by web address. Lamp fetches them from that address when it
+            shows them, which for a cover can be before you open the book. On a Mac, Lamp can also
+            fetch recordings a book links to, and pictures and recordings linked from a note or from
+            a writing you present. The site receives your IP address and the address requested, which
+            comes from the book, note or writing itself. Its privacy policy applies.
           </p>
 
           <h2 id="links-and-external-bible-apps">Links and external Bible apps</h2>
@@ -205,40 +240,45 @@ export default function AppPrivacy() {
             Mac AI features use a provider’s command-line tool that you install and sign in to:
             OpenAI Codex, Claude Code, OpenCode or Google Antigravity. Lamp starts the tool but does
             not read or store provider credentials. Messages and module content retrieved by the agent
-            go to that provider under its terms and privacy policy. Lamp Bible does not operate or
-            proxy the service and does not receive conversations.
+            go to that provider under its terms and privacy policy. The tool may also search the web
+            or open web pages as it works. Lamp Bible does not operate or proxy the service and does
+            not receive conversations.
           </p>
           <p>
-            To show how much of your plan you have used, Lamp asks the Claude Code, Codex or OpenCode
-            CLI, which queries its provider. This happens when Settings or an empty chat opens and
-            the last check is more than five minutes old, or when you choose Refresh; it does not
-            poll in the background. For Antigravity, Lamp reads the tool’s local settings file on
-            your Mac to verify that it asks before acting, and makes no network request to check its
-            sign-in.
+            With AI features on, Lamp runs the tools you have installed to check whether they are
+            signed in, their version, the models they offer and, for some, how much of your plan you
+            have used. This can happen when you open Settings or a chat, or use a chat from a paired
+            iPhone or iPad. A tool may contact its provider to answer; Lamp adds nothing you have
+            written or read to these checks. For Antigravity, Lamp also reads the tool’s settings file on your
+            Mac, and won’t use it for Reader Chat if it finds a setting there that lets the tool make
+            changes without asking.
           </p>
           <p>
-            Settings → AI &amp; Agents checks whether a newer version of each provider’s CLI is
+            Settings → AI &amp; Agents can check whether a newer version of a provider’s CLI is
             available by querying its public package source: the npm registry, GitHub’s release list
-            for Codex, or Homebrew’s formula list. This runs when those settings open and the last
-            check is more than six hours old, or when you ask. Requests carry no cookies and send
-            only “LampBible” as the user agent. Updating runs the tool’s own update command.
+            for Codex, or Homebrew’s formula list. This runs when those settings open,
+            usually no more than once every six hours, or when you ask. Requests carry no cookies and send
+            only “LampBible” as the user agent. Updating runs the tool’s own update command, or Homebrew’s.
           </p>
           <p>
             Reader Chat messages include the current chapter, translation, selected verse and selected
             text. Writing agents receive the active file and selected text. Both use the modules
-            allowed by <strong>Module Access</strong>. Personal notes, highlights and other documents
-            are shared only if enabled in Settings → AI &amp; Agents. When enabled, Reader Chat also
-            sends notes and highlights for the current chapter, and agents can read your other Reader
-            Chat and writing chats. A writing agent always has access to its document and workspace
+            allowed by <strong>Module Access</strong>. Lamp shares your personal notes, highlights and
+            other documents only if you enable this in Settings → AI &amp; Agents. When enabled,
+            Reader Chat also sends notes and highlights for the current chapter, and agents can read
+            your other Reader Chat and writing chats. A writing agent always has access to its document and workspace
             files, and sees which of its changes you have not yet reviewed, regardless of that
-            setting.
+            setting. If you turn on{' '}
+            <Link href="/docs/ai#full-access">Full Access</Link> for a writing chat, its agent can
+            open any file your Mac account can, including all your notes and writing, whatever these
+            settings say.
           </p>
           <p>
             A writing workspace’s companion documents and review marks sync with your library. Sources,
             chats, revision history and custom skills sync between Macs only while{' '}
             <strong>Sync writing workspaces from this Mac</strong> is on (off by default for a new
-            library). Reader Chat conversations stay on the Mac. Starting a document from Reader Chat
-            copies the conversation into that document’s workspace, where it syncs.
+            library). Reader Chat conversations do not sync. Starting a document from Reader Chat
+            copies the conversation into that document’s workspace, which can sync.
           </p>
           <p>
             If you connect another AI app, content it reads through Lamp’s tools—including your chats
@@ -260,16 +300,22 @@ export default function AppPrivacy() {
             use Tailscale, Tailscale’s terms apply to the traffic it carries. The Mac reads its
             tailnet addresses from its own network interfaces and does not contact Tailscale. Pairing
             uses a one-time code shown on the Mac (scanned or typed), which can also carry those
-            addresses; each connection is encrypted with keys unique to the pairing. The phone stores
-            known addresses and their pairing IDs locally, and never stores the Mac’s secret key.
+            addresses; each connection is encrypted with keys unique to the pairing.
           </p>
           <p>
-            The phone sends its device name, your message, the current passage and translation, your
-            chosen provider, model and effort level, and (for writing) the active document and
-            selected text. It receives chat titles, messages, available models and each provider’s
-            sign-in status. While the setting is on, the Mac advertises “Lamp Bible on” followed by
-            its computer name on the local network and listens on port 47381 (or another system port
-            if that one is in use). Nothing is sent to Lamp Bible.
+            The iPhone or iPad keeps the Mac’s name, address and pairing key, and the Mac keeps each
+            paired device’s name and key. Lamp doesn’t sync the keys. You can{' '}
+            <Link href="/docs/ai#forgetting-a-pairing">forget a pairing</Link> on either device.
+          </p>
+          <p>
+            The phone sends its device name, your message, your choice of provider, model and effort
+            level, and the passage and translation you are reading or, for a writing, which writing
+            it is and any text you selected. The Mac sends back chat titles and messages, the
+            providers and models you can use, and requests for approval, which can show the command
+            waiting to run; the phone returns your answer. While the setting is on, the Mac
+            advertises “Lamp Bible on” followed by its computer name on the local network and listens
+            on port 47381 (or another system port if that one is in use). Nothing is sent to Lamp
+            Bible.
           </p>
 
           <h3 id="chat-notifications">Chat notifications</h3>
@@ -280,15 +326,24 @@ export default function AppPrivacy() {
             delivered locally.
           </p>
           <p>
-            For each turn started from a paired iPhone or iPad, a Mac signed in to iCloud writes a
-            small record to your iCloud private database so the phone can be notified even when Lamp
-            is closed. The record includes the pairing ID, chat ID, chat title, how the turn ended
-            and—only while the Mac’s <strong>Show the start of the reply</strong> setting is on—the
-            reply’s opening words. When a turn pauses for approval, the record names only the waiting
-            provider, without the command or prompt details. Each new record for a chat replaces the
-            previous one, and the Mac deletes records older than a day. They are stored by Apple
-            under iCloud’s terms, may appear on other devices signed in to the same Apple account,
-            and cannot be read by Lamp Bible.
+            To reach an iPhone or iPad where Lamp is closed, a Mac signed in to iCloud saves a short
+            record in your private iCloud database when a turn started from that device ends or waits
+            for approval. <strong>It does this whether or not notifications are on.</strong> The
+            record identifies the chat and the device, and holds the title of the chat or writing and
+            how the turn ended, including any error or stop message.{' '}
+            <strong>A Reader Chat’s title can be the start of your own question.</strong> The reply’s
+            opening words are included too, unless you turn off{' '}
+            <strong>Show the start of the reply</strong> in the Mac’s settings, which can be changed
+            only while notifications are on there. Turning it off doesn’t leave out the title or an
+            error message. A record of a turn waiting for approval doesn’t include the command.
+          </p>
+          <p>
+            An iPhone or iPad with notifications on also saves a request there, asking Apple to alert
+            it. Apple stores all of this under iCloud’s terms, and Lamp Bible cannot read it. An
+            alert can appear on your other devices signed in to the same Apple account. Lamp clears
+            older records from time to time, but some may remain. To stop new ones, turn off{' '}
+            <strong>Allow chats from paired devices</strong> on the Mac, which also stops chats from
+            your iPhone and iPad.
           </p>
 
           <h2 id="children">Children</h2>
