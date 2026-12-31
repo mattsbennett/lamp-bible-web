@@ -41,8 +41,8 @@ export default function About() {
           <div className="doc mt-12">
             <h2 id="who-i-am">Who I am</h2>
             <p>
-              I’m Matthew Bennett, and I make Lamp Bible. I started it for my own reading, study and
-              speaking. This page says what I believe, why the app exists, and how I think AI should be
+              I’m Matthew Bennett, a software developer and Bible student, and I make Lamp Bible. I
+              started it for my own reading, study and speaking. This page says what I believe, why the app exists, and how I think AI should be
               used in Bible study.
             </p>
 
@@ -55,14 +55,11 @@ export default function About() {
             </p>
             <p>
               A statement of faith can read like a set of positions an organisation has adopted, to be
-              revised as the times change. I don’t read this one that way. It isn’t a record of what
-              Christadelphians have decided. It sets down what the Bible teaches, clause by clause, with
-              the passages behind each clause, and it stands or falls by those passages. The{' '}
-              <a href="https://christadelphia.org/basf.php" target="_blank" rel="noopener noreferrer">
-                editor’s note on christadelphia.org
-              </a>{' '}
-              makes the same point. If a clause is wrong, the way to show it is from scripture, and I’m
-              always glad to talk about it.
+              revised as the times change. The Birmingham Amended Statement of Faith is not that. It
+              isn’t a record of what Christadelphians have decided. It sets down what the Bible
+              teaches, clause by clause, with the passages behind each clause, and it stands or falls
+              by those passages. If a clause is wrong, the way to show it is from scripture, and I’m
+              always glad to discuss it.
             </p>
             <figure className="quote">
               <blockquote>
@@ -141,9 +138,9 @@ export default function About() {
             <h2 id="ai-as-a-tool">AI as a tool</h2>
             <p>
               I see AI as a tool: a powerful one, to be used with the care any tool needs. The worry it
-              raises is an old one. In a talk I gave, “Has Mankind Evolved and Become Smarter?”, I
-              quoted the story Plato told nearly two and a half thousand years ago, of an Egyptian king
-              who was shown the newly invented art of writing. The king was not impressed:
+              raises is an old one. Nearly two and a half thousand years ago, Plato told the story of
+              an Egyptian king who was shown the newly invented art of writing. The king was not
+              impressed:
             </p>
             <figure className="quote">
               <blockquote>
