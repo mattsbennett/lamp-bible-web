@@ -208,10 +208,10 @@ export default function About() {
               to make you wise for salvation through faith in Christ Jesus” (2 Timothy 3:15–16).
             </p>
             <p>
-              For all that AI can do, it can’t give us wisdom. Job 28 opens with mining, showing human
-              ingenuity at its most impressive: “The miner strikes the flint; he overturns mountains at
-              their base” (Job 28:9). Then it asks, “But where can wisdom be found, and where does
-              understanding dwell?” (Job 28:12), and continues the search until it reaches the answer:
+              On the topic of true, Godly wisdom, Job opens chapter 28 with the example of mining: “The
+              miner strikes the flint; he overturns mountains at their base” (Job 28:9). Then he asks,
+              “But where can wisdom be found, and where does understanding dwell?” (Job 28:12), and he
+              continues his search until he reaches the answer, in verse 28:
             </p>
             <figure className="quote">
               <blockquote>
