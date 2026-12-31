@@ -161,7 +161,7 @@ export default function About() {
             <p>
               In May 2026 an unreleased model from OpenAI, working on its own, disproved a conjecture Paul Erdős made
               in 1946 that mathematicians had broadly believed for eighty years.<sup>1</sup> In
-              November, Levent Alpöge, a mathematician at Anthropic, released a proof of the Riemann
+              November 2026, Levent Alpöge, a mathematician at Anthropic, released a proof of the Riemann
               hypothesis, which Bernhard Riemann posed in 1859 and which is one of the most famous
               problems in mathematics. He worked it out with Anthropic’s AI, Claude, and it runs to 17
               million lines of Lean, a language in which a computer checks every step. The next day the
@@ -177,7 +177,7 @@ export default function About() {
             <p>
               At Babel, though, a united people set out to “make a name for ourselves”, and God says,
               “nothing they devise will be beyond them” (Genesis 11:4, 6). It could almost be a
-              sentence from a forecast about AI, and God responds by limiting it. C. S. Lewis made a
+              sentence from a forecast about AI, and God responded by limiting it. C. S. Lewis made a
               related point in 1943:
             </p>
             <figure className="quote">
@@ -190,7 +190,9 @@ export default function About() {
               <figcaption>C. S. Lewis, <em>The Abolition of Man</em>, chapter 3</figcaption>
             </figure>
             <p>
-              We can already see that happening with AI. In a trial published in 2025, nearly a
+              We can already see that happening with AI. Its power is beyond question, as those two
+              proofs show, but it can also leave our own minds weaker. In a trial published in 2025,
+              nearly a
               thousand high-school students practised maths, some of them with an AI tutor built on
               GPT-4. Those who had unrestricted access to it scored 17% lower on the exam, taken
               without it, than students who had practised without AI. Students whose version gave
