@@ -196,7 +196,8 @@ export default function About() {
               <figcaption>Plato, <em>Phaedrus</em> 275a–b, translated by Benjamin Jowett</figcaption>
             </figure>
             <p>
-              Plato’s king states what that trial shows, that our minds weaken when we stop using them.
+              Plato’s king states what that trial suggests, that our minds weaken when we stop using
+              them.
               On writing in particular, though, scripture draws a line between the words of men and the
               word of God. Ecclesiastes ends by describing the anthologies of the masters as “firmly
               embedded nails driven by a single Shepherd”, and then warns, “There is no end to the
@@ -222,7 +223,7 @@ export default function About() {
             <p>
               By that definition, no machine will ever be wise, and no amount of knowledge will make us
               wise either. So I think we can use AI gratefully, and better still use it in God’s
-              service, as Bezalel did, knowing that it’s a gift from God. But it would be a mistake to
+              service, as Bezalel used his skill, knowing that it’s a gift from God. But it would be a mistake to
               confuse capability with wisdom, or to outsource our thinking. What we do with our minds
               shapes them. Paul writes, “be transformed by the renewing of your mind” (Romans 12:2).
               That’s why I’ve tried to build AI into Lamp Bible so that it stays useful without taking
