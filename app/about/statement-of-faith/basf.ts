@@ -1,9 +1,9 @@
 /**
  * The Birmingham Amended Statement of Faith, as the traditional printed booklet gives it ("A
  * Statement of the Doctrines forming the Christadelphian Basis of Fellowship"): its wording,
- * capitals, punctuation, numbering and proof references. A few entries depart from it, by the
- * owner's choice, where a word's meaning has shifted or now offends: clauses XII and XXI, doctrines
- * to be rejected nos. 22 and 35, and commandment 39. Each carries a note giving the printed text.
+ * capitals, punctuation, numbering and proof references. By the owner's choice, five entries use
+ * modern wording instead: clauses XII and XXI, doctrines to be rejected nos. 22 and 35, and
+ * commandment 39. Each carries a note giving the printed text.
  *
  * The booklet joins a clause to its references with a dash ("…all that in them is.—Isaiah
  * 40:13-25; …"). Here `text` is the clause up to that dash and `refs` what follows it. A
