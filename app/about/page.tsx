@@ -175,7 +175,7 @@ export default function About() {
               God to conceal a matter and the glory of kings to search it out” (Proverbs 25:2).
             </p>
             <p>
-              At Babel, though, a united people set out to “make a name for ourselves”, and God says,
+              At Babel, though, a united people set out to “make a name for [themselves]”, and God says,
               “nothing they devise will be beyond them” (Genesis 11:4, 6). It could almost be a
               sentence from a forecast about AI, and God responded by limiting it. C. S. Lewis made a
               related point in 1943:
@@ -291,10 +291,10 @@ export default function About() {
               understand it and follow its teaching. In Malachi’s day, “they that feared the LORD spake
               often one to another: and the LORD hearkened, and heard it” (Malachi 3:16, KJV), and the
               Bereans “examined the Scriptures every day to see if these teachings were true” (Acts
-              17:11). Hebrews says, “Not forsaking the assembling of ourselves together… but exhorting
-              one another” (Hebrews 10:25, KJV). And the first believers, once they were baptised,
+              17:11). Hebrews urges us “[not to forsake] the assembling of ourselves together… but
+              [to exhort] one another” (Hebrews 10:25, KJV). And the first believers, once they were baptised,
               “devoted themselves to the apostles’ teaching and to the fellowship, to the breaking of
-              bread and to prayer” (Acts 2:41–42). AI is no replacement for that. If you’d like to
+              bread and to prayer” (Acts 2:41–42). AI is no replacement for any of that. If you’d like to
               study the Bible with others, you can find a Christadelphian ecclesia near you in this{' '}
               <a href="https://christadelphianchurches.com/church-directory/">directory of ecclesias</a>.
             </p>
