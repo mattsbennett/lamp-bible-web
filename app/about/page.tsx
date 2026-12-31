@@ -133,8 +133,8 @@ export default function About() {
             </ul>
             <p>
               And Lamp Bible is free. It always will be, and it will never have paid content or paid
-              features. Paul explained to the Corinthians why he took nothing for his preaching,
-              though he had every right to, and his reasoning is mine too:
+              features. Paul explained to the Corinthians why he took nothing from them for his
+              preaching, though he had every right to, and his reasoning is mine too:
             </p>
             <figure className="quote">
               <blockquote>
