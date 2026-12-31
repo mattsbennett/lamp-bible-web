@@ -16,6 +16,8 @@ Open [http://localhost:3000](http://localhost:3000).
 ```
 app/
   page.tsx            Landing page
+  sitemap.ts          Lists the pages under app/ by itself, but for the two it names
+  opengraph-image.png The picture shown with a link to the site
   privacy/            Privacy policy
   support/            Contact and problem reports, the App Store listing's support page
   docs/               Documentation, one directory per page
@@ -43,6 +45,15 @@ switch filters them. Set `only` on the navigation entry for pages that cover one
 ### Theming
 
 Colours are CSS custom properties defined in `app/globals.css`, with a `prefers-color-scheme` block for dark mode. Semantic utilities (`text-muted`, `border-line`, `bg-raised`, …) map onto those variables, so there are no `dark:` variants to keep in sync.
+
+### The link preview picture
+
+`app/opengraph-image.png` (1200×630) is what messages and social media show with a link to any page.
+It is a capture of `scripts/preview-picture.tsx`, which uses the site's own drawings. To take it
+again, copy that file to `app/zz-picture/page.tsx`, build and start the site, capture
+`/zz-picture` in a 1200×630 window at 1× scale in dark mode, and delete the copy. Its words for
+screen readers are in `app/opengraph-image.alt.txt`. Both name the Mac beta, so change them when the
+Mac app leaves beta.
 
 ## Module assets
 

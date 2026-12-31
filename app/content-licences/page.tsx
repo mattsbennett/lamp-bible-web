@@ -668,7 +668,7 @@ export default function ContentLicences() {
           <p>
             Adapted from Tyndale Open Bible Dictionary. The original work by Tyndale House Publishers
             is available for free at{' '}
-            <a href="http://www.tyndaleopenresources.com" {...externalProps}>
+            <a href="https://www.tyndaleopenresources.com" {...externalProps}>
               http://www.tyndaleopenresources.com
             </a>
             . This edition is not endorsed by Tyndale House Publishers.

@@ -21,18 +21,9 @@ export const metadata: Metadata = {
     template: `%s · ${site.name}`,
   },
   description: site.description,
-  openGraph: {
-    title: `${site.name} — ${site.tagline}`,
-    description: site.description,
-    url: site.url,
-    siteName: site.name,
-    type: 'website',
-  },
-  twitter: {
-    card: 'summary',
-    title: `${site.name} — ${site.tagline}`,
-    description: site.description,
-  },
+  // Each page's own title, description and address fill these in. The picture is app/opengraph-image.png.
+  openGraph: { siteName: site.name, type: 'website', url: './' },
+  twitter: { card: 'summary_large_image' },
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
