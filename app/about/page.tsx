@@ -53,10 +53,12 @@ export default function About() {
               with the proof passages for each clause.
             </p>
             <p>
-              It’s easy to read a statement of faith as a set of positions an organisation has
-              adopted, to be revised as the times change. The Birmingham Amended Statement of Faith
-              isn’t that kind of document, or a record of what Christadelphians have decided: it states what the Bible teaches, clause by clause, with the passages behind each one, and it
-              stands or falls by those passages. So if a clause is wrong, the way to show it is from
+              Often a statement of faith is a set of doctrinal positions an organisation has adopted,
+              and it goes through revision after revision as societal norms change. The Birmingham Amended Statement of Faith
+              isn’t that kind of document, nor is it a record of what Christadelphians have decided:
+              it states what the Bible teaches, clause by clause, each with its own supporting
+              passages, and it
+              stands or falls by those passages. So if a clause is incorrect, the way to show it is from
               scripture, and I’m always glad to discuss it.
             </p>
             <figure className="quote">
@@ -148,7 +150,14 @@ export default function About() {
             <h2 id="ai-as-a-tool">AI as a tool</h2>
             <p>
               In May 2026 an unreleased model from OpenAI, working on its own, disproved a conjecture Paul Erdős made
-              in 1946 that mathematicians had broadly believed for eighty years.<sup>1</sup> Building
+              in 1946 that mathematicians had broadly believed for eighty years.<sup>1</sup> In
+              November, Levent Alpöge, a mathematician at Anthropic, released a proof of the Riemann
+              hypothesis, which Bernhard Riemann posed in 1859 and which is one of the most famous
+              problems in mathematics. He worked it out with Anthropic’s AI, Claude, and it runs to 17
+              million lines of Lean, a language in which a computer checks every step. The next day the
+              Lean FRO, which develops Lean, and the Mathlib Initiative, which supports its library of
+              mathematics, wrote, “We have full confidence that Alpöge’s proof of the Riemann Hypothesis is
+              correct.”<sup>2</sup> Building
               tools like this is part of what God made us for. He told the first humans to “fill the
               earth and subdue it” (Genesis 1:28). When the tabernacle was built, God filled Bezalel
               “with the Spirit of God, with skill, ability, and knowledge in all kinds of
@@ -177,7 +186,7 @@ export default function About() {
               without it, than students who had practised without AI. Students whose version gave
               hints rather than answers did about as well as those who never had it, which suggests
               the harm came from letting the AI do the work. The researchers’ word for it was a
-              “crutch”.<sup>2</sup>
+              “crutch”.<sup>3</sup>
             </p>
             <p>
               The worry is an old one. Nearly two and a half thousand years ago, Plato told the story
@@ -279,7 +288,11 @@ export default function About() {
               unit distance conjecture,” arXiv:2605.20695 (20 May 2026).
             </p>
             <p className="text-sm text-muted">
-              2. Hamsa Bastani et al., “Generative AI without guardrails can harm learning: Evidence
+              2. Lean FRO and Mathlib Initiative, “Lean verification of the Riemann Hypothesis,”{' '}
+              <em>Lean community blog</em>, 21 November 2026.
+            </p>
+            <p className="text-sm text-muted">
+              3. Hamsa Bastani et al., “Generative AI without guardrails can harm learning: Evidence
               from high school mathematics,” <em>Proceedings of the National Academy of Sciences</em>{' '}
               122, no. 26 (2025), e2422633122.
             </p>
