@@ -206,7 +206,7 @@ export default function About() {
             <p>
               Plato’s king states what that trial suggests, that our minds weaken when we stop using
               them.
-              On writing in particular, though, scripture draws a line between the words of men and the
+              On writing and words in particular, though, scripture draws a line between the words of men and the
               word of God. Ecclesiastes ends by speaking of the words of the wise as “given by one
               Shepherd” (Ecclesiastes 12:11, ESV), and that Shepherd is God, the “Shepherd of Israel”
               (Psalm 80:1). Then the Preacher warns, “My son, beware of anything beyond these. Of making
@@ -232,7 +232,12 @@ export default function About() {
             </figure>
             <p>
               By that definition, no machine will ever be wise, and no amount of knowledge will make us
-              wise either. So I think we can use AI gratefully, and better still use it in God’s
+              wise either. Wisdom is God’s alone (Job 12:13; Romans 16:27), and we only have experience
+              of it insomuch as we learn and keep his commandments (Deuteronomy 4:6; Psalm 111:10) —
+              something we cannot achieve fully by our own effort — only by grace and through faith in
+              Jesus Christ (Ephesians 2:8–10), and ultimately when we are made perfect at his return to
+              this earth (Acts 1:11; 1 John 3:2) to set up his Father’s kingdom on it
+              (Daniel 2:44; Matthew 26:29). So I think we can use AI gratefully, and better still use it in God’s
               service, as Bezalel used his skill, knowing that it’s a gift from God. But it would be a mistake to
               confuse capability with wisdom, or to outsource our thinking. What we do with our minds
               shapes them. Paul writes, “be transformed by the renewing of your mind” (Romans 12:2).
