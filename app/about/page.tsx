@@ -148,7 +148,8 @@ export default function About() {
             </figure>
             <p>
               Releasing an app isn’t preaching in the way Paul’s was, so the comparison is a loose one,
-              though with Bible Teaching bundled, Lamp Bible does carry the gospel as I understand it.
+              though with Bible Teaching and The Bible Companion Quizzes bundled, Lamp Bible does carry
+              the gospel as I understand it.
               But his reason is mine: he would “put up with anything rather than hinder the gospel of
               Christ” (1 Corinthians 9:12), and I don’t want a price to stand between anyone and the
               Bible. Paul also says that “those who preach the gospel should receive their living from
@@ -246,8 +247,14 @@ export default function About() {
               something we cannot achieve fully by our own effort — only by grace and through faith in
               Jesus Christ (Ephesians 2:8–10), and ultimately when we are made perfect at his return to
               this earth (Acts 1:11; 1 John 3:2) to set up his Father’s kingdom on it
-              (Daniel 2:44; Matthew 26:29). So I think we can use AI gratefully, and better still use it in God’s
-              service, as Bezalel used his skill, knowing that it’s a gift from God. But it would be a mistake to
+              (Daniel 2:44; Matthew 26:29). That hope is the gospel the apostles preached, and those
+              who believed it were baptised: “when they believed Philip as he preached the gospel of the
+              kingdom of God and the name of Jesus Christ, they were baptized, both men and women” (Acts
+              8:12; see also Acts 2:38).
+            </p>
+            <p>
+              Coming back to AI, then, I think we can use it gratefully, and better still use it in
+              God’s service, as Bezalel used his skill, knowing that it’s a gift from God. But it would be a mistake to
               confuse this newfound capability with wisdom, or to outsource our thinking to it. What we do with our minds
               shapes them. Paul writes, “be transformed by the renewing of your mind” (Romans 12:2).
               That’s why I’ve tried to build AI into Lamp Bible so that it stays useful without taking
@@ -283,8 +290,10 @@ export default function About() {
               often one to another: and the LORD hearkened, and heard it” (Malachi 3:16, KJV), and the
               Bereans “examined the Scriptures every day to see if these teachings were true” (Acts
               17:11). Hebrews says, “Not forsaking the assembling of ourselves together… but exhorting
-              one another” (Hebrews 10:25, KJV). AI is no replacement for that. If you’d like to study the Bible with others, you can find a
-              Christadelphian ecclesia near you in this{' '}
+              one another” (Hebrews 10:25, KJV). And the first believers, once they were baptised,
+              “devoted themselves to the apostles’ teaching and to the fellowship, to the breaking of
+              bread and to prayer” (Acts 2:41–42). AI is no replacement for that. If you’d like to
+              study the Bible with others, you can find a Christadelphian ecclesia near you in this{' '}
               <a href="https://christadelphianchurches.com/church-directory/">directory of ecclesias</a>.
             </p>
 
