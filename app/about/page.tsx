@@ -147,8 +147,7 @@ export default function About() {
 
             <h2 id="ai-as-a-tool">AI as a tool</h2>
             <p>
-              I think AI needs to be used with care, because it’s a powerful tool. In May 2026 an
-              unreleased model from OpenAI, working on its own, disproved a conjecture Paul Erdős made
+              In May 2026 an unreleased model from OpenAI, working on its own, disproved a conjecture Paul Erdős made
               in 1946 that mathematicians had broadly believed for eighty years.<sup>1</sup> Building
               tools like this is part of what God made us for. He told the first humans to “fill the
               earth and subdue it” (Genesis 1:28). When the tabernacle was built, God filled Bezalel
