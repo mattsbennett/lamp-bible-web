@@ -135,7 +135,7 @@ export default function About() {
             <p>
               And Lamp Bible is free. It always will be, and it will never have paid content or paid
               features. Paul explained to the Corinthians why he took nothing from them for his
-              preaching, though he had every right to, and his reasoning is mine too:
+              preaching, though he had every right to:
             </p>
             <figure className="quote">
               <blockquote>
@@ -146,6 +146,15 @@ export default function About() {
               </blockquote>
               <figcaption>1 Corinthians 9:18</figcaption>
             </figure>
+            <p>
+              Releasing an app isn’t preaching in the way Paul’s was, so the comparison is a loose one,
+              though with Bible Teaching bundled, Lamp Bible does carry the gospel as I understand it.
+              But his reason is mine: he would “put up with anything rather than hinder the gospel of
+              Christ” (1 Corinthians 9:12), and I don’t want a price to stand between anyone and the
+              Bible. Paul also says that “those who preach the gospel should receive their living from
+              the gospel” (1 Corinthians 9:14), so I’m not saying all Bible study software or resources
+              should be free. It’s a decision I’ve made for mine.
+            </p>
 
             <h2 id="ai-as-a-tool">AI as a tool</h2>
             <p>
@@ -263,15 +272,18 @@ export default function About() {
               </li>
               <li>
                 On doctrine, the assistant is told to answer from scripture and from Bible Teaching’s
-                articles, and to show you the passages. That isn’t a guarantee, though.
+                articles, and to show you the passages. But an AI isn’t guaranteed to follow its
+                instructions, and what it says isn’t predictable: ask the same question twice and you
+                may get two different answers.
               </li>
             </ul>
             <p>
               God’s word is meant to be discussed and shared with other people who are searching to
-              understand it and follow its teaching. In Malachi’s day, “those who feared the LORD spoke
-              with one another, and the LORD listened and heard them” (Malachi 3:16), and the Bereans
-              “examined the Scriptures every day to see if these teachings were true” (Acts 17:11). AI
-              is no replacement for that. If you’d like to study the Bible with others, you can find a
+              understand it and follow its teaching. In Malachi’s day, “they that feared the LORD spake
+              often one to another: and the LORD hearkened, and heard it” (Malachi 3:16, KJV), and the
+              Bereans “examined the Scriptures every day to see if these teachings were true” (Acts
+              17:11). Hebrews says, “Not forsaking the assembling of ourselves together… but exhorting
+              one another” (Hebrews 10:25, KJV). AI is no replacement for that. If you’d like to study the Bible with others, you can find a
               Christadelphian ecclesia near you in this{' '}
               <a href="https://christadelphianchurches.com/church-directory/">directory of ecclesias</a>.
             </p>
@@ -295,6 +307,11 @@ export default function About() {
               ESV Text Edition: 2025. The ESV text may not be quoted in any publication made available
               to the public by a Creative Commons license. The ESV may not be translated in whole or in
               part into any other language. Used by permission. All rights reserved.
+            </p>
+            <p className="text-sm text-muted">
+              Scripture quotations marked (KJV) are from the Authorized (King James) Version. Rights in
+              the Authorized Version in the United Kingdom are vested in the Crown. Reproduced by
+              permission of the Crown’s patentee, Cambridge University Press.
             </p>
             <p className="text-sm text-muted">
               1. Kai Williams, “OpenAI’s math breakthrough played to AI’s strengths,”{' '}
