@@ -774,15 +774,14 @@ export function PhoneChatArt() {
   return (
     <Art
       label={
-        'iPhone reader at John 3 in the BSB with Chat covering the study pane, Back to Commentary above it, on a reader chat from the Mac: the question “Does ‘born again’ mean ‘from above’?”, Claude’s answer on ἄνωθεν in John 3:31 and 19:23, and a follow-up on “water” in verse 5 being thought about; a folded row naming Claude, opus and John 3:3, and a field to ask about John 3:3 with a stop button.'
+        'iPhone reader at Job 41 in the BSB with Chat covering the study pane, Back to Commentary above it, on a reader chat from the Mac: the question “What is Leviathan?”, Claude’s answer on the Hebrew word in Psalm 104:26 and Job 41, and a follow-up on Behemoth in chapter 40 being thought about; a folded row naming Claude, opus and Job 41:1, and a field to ask about Job 41:1 with a stop button.'
       }
     >
       <Phone height="h-[500px] lg:h-[560px]">
-        <ReaderHeader translation="BSB" chapter="John 3" />
+        <ReaderHeader translation="BSB" chapter="Job 41" />
         <Scripture className="px-[16px] pt-[2px]">
-          <V n={3} />
-          Jesus replied, “Truly, truly, I tell you, no one can see the kingdom of God unless he is
-          born again.”
+          <V n={1} />
+          “Can you pull in Leviathan with a hook or tie down his tongue with a rope?
         </Scripture>
         <ToolPanel top="top-[154px]">
           <div className="flex h-[calc(100%-6px)] flex-col">
@@ -803,9 +802,7 @@ export function PhoneChatArt() {
                 Chats
               </span>
               <span className="ml-auto min-w-0 text-right leading-tight">
-                <span className="block truncate text-[10.5px] font-semibold">
-                  Does “born again” mean “from above”?
-                </span>
+                <span className="block truncate text-[10.5px] font-semibold">What is Leviathan?</span>
                 <span className={`block text-[8.5px] ${caption}`}>Claude Code</span>
               </span>
             </div>
@@ -815,25 +812,24 @@ export function PhoneChatArt() {
                 <p
                   className={`${serif} rounded-[11.5px] bg-[color-mix(in_srgb,var(--sys-tint)_15%,transparent)] px-[9px] py-[6px] text-[11px] leading-[1.45]`}
                 >
-                  Does “born again” mean “from above”?
+                  What is Leviathan?
                 </p>
               </div>
               <div className={`${serif} space-y-[6px] text-[11px] leading-[1.55]`}>
                 <p>
-                  The word is <em>ἄνωθεν</em> (G509), which can mean either. John uses it of place:
-                  “The One who comes from above is above all” (3:31), and of the tunic “woven in one
-                  piece from top to bottom” (19:23).
+                  The Hebrew is <span lang="he">לִוְיָתָן</span> (H3882), a great sea creature that
+                  God “formed to frolic there” (Psalm 104:26).
                 </p>
                 <p>
-                  Nicodemus hears “again” — “Can he enter his mother’s womb a second time…?” (3:4)
-                  — and Jesus answers with a birth “of the Spirit” (3:5–8): a birth from God.
+                  Job 41 describes its scales and jaws, and the sea seething “like a cauldron” around
+                  it (41:31).
                 </p>
               </div>
               <div className="flex justify-end pl-[29px]">
                 <p
                   className={`${serif} rounded-[11.5px] bg-[color-mix(in_srgb,var(--sys-tint)_15%,transparent)] px-[9px] py-[6px] text-[11px] leading-[1.45]`}
                 >
-                  And “water”, in verse 5?
+                  And Behemoth, in chapter 40?
                 </p>
               </div>
               <p className={`flex items-center gap-[6px] text-[9.5px] ${caption}`}>
@@ -845,13 +841,13 @@ export function PhoneChatArt() {
               <div className="flex min-h-[20px] items-center gap-[6px]">
                 <Sym name="chevronRight" className={`h-[8px] w-[8px] ${caption}`} />
                 <Sym name="sparkles" className={`h-[10px] w-[10px] ${caption}`} />
-                <span className="truncate text-[10.5px] font-medium">Claude · opus · John 3:3</span>
+                <span className="truncate text-[10.5px] font-medium">Claude · opus · Job 41:1</span>
               </div>
               <div className="flex items-end gap-[6px] pb-[10px] pt-[6px]">
                 <span
                   className={`flex h-[27px] flex-1 items-center rounded-[13px] border-[0.5px] ${sep} bg-[var(--sys-cell)] px-[9px] text-[12px] ${label3}`}
                 >
-                  Ask about John 3:3…
+                  Ask about Job 41:1…
                 </span>
                 {/* A reply running: the stop button stands where send does. */}
                 <span className="flex h-[27px] w-[24.5px] items-center justify-center">
