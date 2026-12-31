@@ -216,7 +216,7 @@ export default function About() {
               to make you wise for salvation through faith in Christ Jesus” (2 Timothy 3:15–16).
             </p>
             <p>
-              On the topic of true, Godly wisdom, Job opens chapter 28 with the example of mining: “The
+              Further on the topic of true, Godly wisdom, Job opens chapter 28 with the example of mining: “The
               miner strikes the flint; he overturns mountains at their base” (Job 28:9). Then he asks,
               “But where can wisdom be found, and where does understanding dwell?” (Job 28:12), and he
               continues his search until he reaches the answer, in verse 28:
@@ -239,7 +239,7 @@ export default function About() {
               this earth (Acts 1:11; 1 John 3:2) to set up his Father’s kingdom on it
               (Daniel 2:44; Matthew 26:29). So I think we can use AI gratefully, and better still use it in God’s
               service, as Bezalel used his skill, knowing that it’s a gift from God. But it would be a mistake to
-              confuse capability with wisdom, or to outsource our thinking. What we do with our minds
+              confuse this newfound capability with wisdom, or to outsource our thinking to it. What we do with our minds
               shapes them. Paul writes, “be transformed by the renewing of your mind” (Romans 12:2).
               That’s why I’ve tried to build AI into Lamp Bible so that it stays useful without taking
               over the work:
@@ -263,9 +263,18 @@ export default function About() {
               </li>
               <li>
                 On doctrine, the assistant is told to answer from scripture and from Bible Teaching’s
-                articles, and to show you the passages.
+                articles, and to show you the passages. That isn’t a guarantee, though.
               </li>
             </ul>
+            <p>
+              God’s word is meant to be discussed and shared with other people who are searching to
+              understand it and follow its teaching. In Malachi’s day, “those who feared the LORD spoke
+              with one another, and the LORD listened and heard them” (Malachi 3:16), and the Bereans
+              “examined the Scriptures every day to see if these teachings were true” (Acts 17:11). AI
+              is no replacement for that. If you’d like to study the Bible with others, you can find a
+              Christadelphian ecclesia near you in this{' '}
+              <a href="https://christadelphianchurches.com/church-directory/">directory of ecclesias</a>.
+            </p>
 
             <h2 id="get-in-touch">Get in touch</h2>
             <p>
