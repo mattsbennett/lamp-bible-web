@@ -73,8 +73,8 @@ export default function About() {
             <p>
               One of the modules bundled with Lamp Bible is{' '}
               <Link href="/docs/included-content">Bible Teaching</Link>. It’s a collection of fifty
-              articles, with a summary of them all at the start. Each one shows what scripture
-              teaches on one subject across the whole Bible, with every point backed by passages. It’s
+              articles, with a summary of them all at the start. Each one shows what the whole Bible
+              teaches on a single subject, with every point backed by passages. It’s
               licensed under CC BY-SA, so you’re free to share it.
             </p>
             <p>
@@ -147,16 +147,21 @@ export default function About() {
 
             <h2 id="ai-as-a-tool">AI as a tool</h2>
             <p>
-              I think of AI as a powerful tool, which means it needs to be used with care. And it is
-              powerful. In May 2026 an unreleased model from OpenAI, working on its own, disproved a
-              conjecture Paul Erdős made in 1946, which mathematicians had broadly believed for eighty
-              years.<sup>1</sup> Work like that is part of what God made us for. He told the first
-              humans to “fill the earth and subdue it” (Genesis 1:28). When the tabernacle was built,
-              he filled Bezalel “with the Spirit of God, with skill, ability, and knowledge in all kinds
-              of craftsmanship” (Exodus 31:3), so Bezalel’s skill came from God. And “it is the glory
-              of God to conceal a matter and the glory of kings to search it out” (Proverbs 25:2).
+              I think AI needs to be used with care, because it’s a powerful tool. In May 2026 an
+              unreleased model from OpenAI, working on its own, disproved a conjecture Paul Erdős made
+              in 1946 that mathematicians had broadly believed for eighty years.<sup>1</sup> Building
+              tools like this is part of what God made us for. He told the first humans to “fill the
+              earth and subdue it” (Genesis 1:28). When the tabernacle was built, God filled Bezalel
+              “with the Spirit of God, with skill, ability, and knowledge in all kinds of
+              craftsmanship” (Exodus 31:3), so Bezalel’s skill came from God. And “it is the glory of
+              God to conceal a matter and the glory of kings to search it out” (Proverbs 25:2).
             </p>
-            <p>But every new capability has another side, as C. S. Lewis wrote in 1943:</p>
+            <p>
+              At Babel, though, a united people set out to “make a name for ourselves”, and God says,
+              “nothing they devise will be beyond them” (Genesis 11:4, 6). It could almost be a
+              sentence from a forecast about AI, and God responds by limiting it. C. S. Lewis made a
+              related point in 1943:
+            </p>
             <figure className="quote">
               <blockquote>
                 <p>
@@ -167,14 +172,17 @@ export default function About() {
               <figcaption>C. S. Lewis, <em>The Abolition of Man</em>, chapter 3</figcaption>
             </figure>
             <p>
-              At Babel, a united people set out to “make a name for ourselves”, and God says, “nothing
-              they devise will be beyond them” (Genesis 11:4, 6). It could almost be a line from a
-              forecast about AI, and God responds by limiting it.
+              We can already see that happening with AI. In a trial published in 2025, nearly a
+              thousand high-school students practised maths, some of them with an AI tutor built on
+              GPT-4. Those who had unrestricted access to it scored 17% lower on the exam, taken
+              without it, than students who had practised without AI. Students whose version gave
+              hints rather than answers did about as well as those who never had it, which suggests
+              the harm came from letting the AI do the work. The researchers’ word for it was a
+              “crutch”.<sup>2</sup>
             </p>
             <p>
-              Part of that other side is in our own minds, which rise and fall with how we use them.
-              The worry is an old one. Nearly two and a half thousand years ago, Plato told the
-              story of an Egyptian king who was shown the newly invented art of writing, and wasn’t
+              The worry is an old one. Nearly two and a half thousand years ago, Plato told the story
+              of an Egyptian king who was shown the newly invented art of writing. The king was not
               impressed:
             </p>
             <figure className="quote">
@@ -185,30 +193,22 @@ export default function About() {
                   nothing; they will be tiresome company, having the show of wisdom without the reality.”
                 </p>
               </blockquote>
-              <figcaption>Plato, <em>Phaedrus</em> 275a, translated by Benjamin Jowett</figcaption>
+              <figcaption>Plato, <em>Phaedrus</em> 275a–b, translated by Benjamin Jowett</figcaption>
             </figure>
             <p>
-              The king had a point, I think. In a trial published in 2025, nearly a thousand
-              high-school students practised maths, some of them with an AI tutor built on GPT-4.
-              Those who had unrestricted access to it scored 17% lower on the exam, taken without it,
-              than students who had practised without AI. Students whose version gave hints rather
-              than answers did about as well as those who never had it, which suggests the harm came
-              from letting the AI do the work. The researchers’ word for it was a “crutch”.
-              <sup>2</sup>
-            </p>
-            <p>
+              Plato’s king states what that trial shows, that our minds weaken when we stop using them.
               On writing in particular, though, scripture draws a line between the words of men and the
-              word of God. Ecclesiastes ends with the words of the wise, “driven by a single
-              Shepherd”, and then warns, “There is no end to the making of many books, and much study
-              wearies the body” (Ecclesiastes 12:11–12). Paul tells Timothy that “all Scripture is
-              God-breathed”, and that the Holy Scriptures “are able to make you wise for salvation
-              through faith in Christ Jesus” (2 Timothy 3:15–16).
+              word of God. Ecclesiastes ends by describing the anthologies of the masters as “firmly
+              embedded nails driven by a single Shepherd”, and then warns, “There is no end to the
+              making of many books, and much study wearies the body” (Ecclesiastes 12:11–12). Paul
+              tells Timothy that “all Scripture is God-breathed”, and that the Holy Scriptures “are able
+              to make you wise for salvation through faith in Christ Jesus” (2 Timothy 3:15–16).
             </p>
             <p>
-              And for all its capability, AI can’t give us wisdom. Job 28 opens with mining, human
+              For all that AI can do, it can’t give us wisdom. Job 28 opens with mining, showing human
               ingenuity at its most impressive: “The miner strikes the flint; he overturns mountains at
               their base” (Job 28:9). Then it asks, “But where can wisdom be found, and where does
-              understanding dwell?” (Job 28:12), and searches until it reaches the answer:
+              understanding dwell?” (Job 28:12), and continues the search until it reaches the answer:
             </p>
             <figure className="quote">
               <blockquote>
@@ -221,15 +221,12 @@ export default function About() {
             </figure>
             <p>
               By that definition, no machine will ever be wise, and no amount of knowledge will make us
-              wise either.
-            </p>
-            <p>
-              So I think we can use AI gratefully, and better still use it in God’s service, as
-              Bezalel used his skill, knowing that it’s a gift from God. But it would be a mistake to
-              confuse capability with wisdom, or to outsource our thinking, because what we do with our
-              minds shapes them. Paul writes, “be transformed by the renewing of your mind” (Romans
-              12:2). With that in mind, I’ve tried to build AI into Lamp Bible so that it stays useful
-              without taking over the work:
+              wise either. So I think we can use AI gratefully, and better still use it in God’s
+              service, as Bezalel did, knowing that it’s a gift from God. But it would be a mistake to
+              confuse capability with wisdom, or to outsource our thinking. What we do with our minds
+              shapes them. Paul writes, “be transformed by the renewing of your mind” (Romans 12:2).
+              That’s why I’ve tried to build AI into Lamp Bible so that it stays useful without taking
+              over the work:
             </p>
             <ul>
               <li>
