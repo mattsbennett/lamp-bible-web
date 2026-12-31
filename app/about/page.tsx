@@ -55,8 +55,7 @@ export default function About() {
             <p>
               It’s easy to read a statement of faith as a set of positions an organisation has
               adopted, to be revised as the times change. The Birmingham Amended Statement of Faith
-              isn’t that kind of document, or a record of what Christadelphians have decided: it sets
-              down what the Bible teaches, clause by clause, with the passages behind each one, and it
+              isn’t that kind of document, or a record of what Christadelphians have decided: it states what the Bible teaches, clause by clause, with the passages behind each one, and it
               stands or falls by those passages. So if a clause is wrong, the way to show it is from
               scripture, and I’m always glad to discuss it.
             </p>
@@ -74,7 +73,7 @@ export default function About() {
             <p>
               One of the modules bundled with Lamp Bible is{' '}
               <Link href="/docs/included-content">Bible Teaching</Link>. It’s a collection of fifty
-              articles, with a summary of them all at the start. Each one sets out what scripture
+              articles, with a summary of them all at the start. Each one shows what scripture
               teaches on one subject across the whole Bible, with every point backed by passages. It’s
               licensed under CC BY-SA, so you’re free to share it.
             </p>
@@ -148,9 +147,35 @@ export default function About() {
 
             <h2 id="ai-as-a-tool">AI as a tool</h2>
             <p>
-              I think of AI as a powerful tool, which means it needs to be used with care. That isn’t a
-              new concern, either: nearly two and a half thousand years ago, Plato told the story of
-              an Egyptian king who was shown the newly invented art of writing, and wasn’t impressed:
+              I think of AI as a powerful tool, which means it needs to be used with care. And it is
+              powerful. In May 2026 an unreleased model from OpenAI, working on its own, disproved a
+              conjecture Paul Erdős made in 1946, which mathematicians had broadly believed for eighty
+              years.<sup>1</sup> Work like that is part of what God made us for. He told the first
+              humans to “fill the earth and subdue it” (Genesis 1:28). When the tabernacle was built,
+              he filled Bezalel “with the Spirit of God, with skill, ability, and knowledge in all kinds
+              of craftsmanship” (Exodus 31:3), so Bezalel’s skill came from God. And “it is the glory
+              of God to conceal a matter and the glory of kings to search it out” (Proverbs 25:2).
+            </p>
+            <p>But every new capability has another side, as C. S. Lewis wrote in 1943:</p>
+            <figure className="quote">
+              <blockquote>
+                <p>
+                  “Each new power won by man is a power over man as well. Each advance leaves him weaker as
+                  well as stronger.”
+                </p>
+              </blockquote>
+              <figcaption>C. S. Lewis, <em>The Abolition of Man</em>, chapter 3</figcaption>
+            </figure>
+            <p>
+              At Babel, a united people set out to “make a name for ourselves”, and God says, “nothing
+              they devise will be beyond them” (Genesis 11:4, 6). It could almost be a line from a
+              forecast about AI, and God responds by limiting it.
+            </p>
+            <p>
+              Part of that other side is in our own minds, which rise and fall with how we use them.
+              The worry is an old one. Nearly two and a half thousand years ago, Plato told the
+              story of an Egyptian king who was shown the newly invented art of writing, and wasn’t
+              impressed:
             </p>
             <figure className="quote">
               <blockquote>
@@ -163,28 +188,48 @@ export default function About() {
               <figcaption>Plato, <em>Phaedrus</em> 275a, translated by Benjamin Jowett</figcaption>
             </figure>
             <p>
-              The king had a point, I think, about what happens to our minds when we stop using them.
-              In a trial published in 2025, nearly a thousand high-school students practised maths,
-              some of them with an AI tutor built on GPT-4. Those who had unrestricted access to it
-              scored 17% lower on the exam, taken without it, than students who had practised without
-              AI.
-              Students whose version gave hints rather than answers did about as well as those who
-              never had it, which suggests the harm came from letting the AI do the work.
-              <sup>1</sup>
+              The king had a point, I think. In a trial published in 2025, nearly a thousand
+              high-school students practised maths, some of them with an AI tutor built on GPT-4.
+              Those who had unrestricted access to it scored 17% lower on the exam, taken without it,
+              than students who had practised without AI. Students whose version gave hints rather
+              than answers did about as well as those who never had it, which suggests the harm came
+              from letting the AI do the work. The researchers’ word for it was a “crutch”.
+              <sup>2</sup>
             </p>
-            <p>And in 1943, C. S. Lewis wrote:</p>
+            <p>
+              On writing in particular, though, scripture draws a line between the words of men and the
+              word of God. Ecclesiastes ends with the words of the wise, “driven by a single
+              Shepherd”, and then warns, “There is no end to the making of many books, and much study
+              wearies the body” (Ecclesiastes 12:11–12). Paul tells Timothy that “all Scripture is
+              God-breathed”, and that the Holy Scriptures “are able to make you wise for salvation
+              through faith in Christ Jesus” (2 Timothy 3:15–16).
+            </p>
+            <p>
+              And for all its capability, AI can’t give us wisdom. Job 28 opens with mining, human
+              ingenuity at its most impressive: “The miner strikes the flint; he overturns mountains at
+              their base” (Job 28:9). Then it asks, “But where can wisdom be found, and where does
+              understanding dwell?” (Job 28:12), and searches until it reaches the answer:
+            </p>
             <figure className="quote">
               <blockquote>
                 <p>
-                  “Each new power won by man is a power over man as well. Each advance leaves him weaker as
-                  well as stronger.”
+                  “Behold, the fear of the Lord, that is wisdom, and to turn away from evil is
+                  understanding.”
                 </p>
               </blockquote>
-              <figcaption>C. S. Lewis, <em>The Abolition of Man</em>, chapter 3</figcaption>
+              <figcaption>Job 28:28</figcaption>
             </figure>
             <p>
-              With that in mind, I’ve tried to build AI into Lamp Bible so that it stays useful without
-              taking over the work:
+              By that definition, no machine will ever be wise, and no amount of knowledge will make us
+              wise either.
+            </p>
+            <p>
+              So I think we can use AI gratefully, and better still use it in God’s service, as
+              Bezalel used his skill, knowing that it’s a gift from God. But it would be a mistake to
+              confuse capability with wisdom, or to outsource our thinking, because what we do with our
+              minds shapes them. Paul writes, “be transformed by the renewing of your mind” (Romans
+              12:2). With that in mind, I’ve tried to build AI into Lamp Bible so that it stays useful
+              without taking over the work:
             </p>
             <ul>
               <li>
@@ -208,19 +253,6 @@ export default function About() {
                 articles, and to show you the passages.
               </li>
             </ul>
-            <p>
-              No machine will ever be wise, and no amount of knowledge will make us wise either. Job
-              asks where wisdom is to be found, and gives the answer:
-            </p>
-            <figure className="quote">
-              <blockquote>
-                <p>
-                  “Behold, the fear of the Lord, that is wisdom, and to turn away from evil is
-                  understanding.”
-                </p>
-              </blockquote>
-              <figcaption>Job 28:28</figcaption>
-            </figure>
 
             <h2 id="get-in-touch">Get in touch</h2>
             <p>
@@ -236,7 +268,12 @@ export default function About() {
               Scripture quotations are from the Berean Standard Bible.
             </p>
             <p className="text-sm text-muted">
-              1. Hamsa Bastani et al., “Generative AI without guardrails can harm learning: Evidence
+              1. Kai Williams, “OpenAI’s math breakthrough played to AI’s strengths,”{' '}
+              <em>Understanding AI</em>, 28 May 2026; Noga Alon et al., “Remarks on the disproof of the
+              unit distance conjecture,” arXiv:2605.20695 (20 May 2026).
+            </p>
+            <p className="text-sm text-muted">
+              2. Hamsa Bastani et al., “Generative AI without guardrails can harm learning: Evidence
               from high school mathematics,” <em>Proceedings of the National Academy of Sciences</em>{' '}
               122, no. 26 (2025), e2422633122.
             </p>
