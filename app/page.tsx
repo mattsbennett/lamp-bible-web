@@ -246,7 +246,7 @@ function Study() {
             {[
               {
                 title: 'Reading plans',
-                text: 'Follow one of three Companion plans or make your own, with reminders and a Home Screen widget.',
+                text: 'Follow one of three Companion plans or make your own, with reminders and, on iOS 26.2 or later, a Home Screen widget.',
                 href: '/docs/reading-plans',
                 icon: PlanIcon,
                 art: <PlansArt />,
@@ -594,7 +594,7 @@ function AI() {
         <SectionHeading
           eyebrow="AI"
           title="Bring your own AI"
-          intro="Lamp Bible doesn’t sell AI, and it is off until you turn it on. Apple Intelligence drafts reading plans on-device; on the Mac, connect the plan you already pay for."
+          intro="Lamp Bible doesn’t sell AI, and it is off until you turn it on. Apple Intelligence drafts reading plans on-device; on the Mac, connect an AI account you already have."
         />
         <p className="mt-6 flex flex-wrap gap-x-2 gap-y-1 text-[0.98rem] text-muted">
           {providers.map((name, i) => (
@@ -636,7 +636,7 @@ function AI() {
             How AI works →
           </Link>
           <p className="text-[0.95rem] text-muted">
-            Uses your own plan. Your credentials stay with the provider’s tool.
+            Uses your own account with the provider. Your credentials stay with the provider’s tool.
           </p>
         </div>
       </div>
@@ -677,7 +677,7 @@ function Library() {
         <SectionHeading
           eyebrow="Your library"
           title="Offline, open and yours"
-          intro="Translations, commentaries, notes and writing all use the same documented .lamp module format, and nothing you read needs a connection."
+          intro="Translations, commentaries, notes and writing all use the same documented .lamp module format, and the text you read never needs a connection."
         />
         <ul className="mt-12 grid gap-5 md:grid-cols-3 lg:gap-6">
           {cards.map((card) => (

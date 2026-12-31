@@ -33,7 +33,8 @@ export default function Page() {
       <h2>What data do you collect?</h2>
       <p>
         The app collects no personal information and has no analytics or tracking SDK. Optional
-        sync connects directly to your iCloud Drive or WebDAV provider.
+        sync connects directly to your iCloud Drive or WebDAV provider, or on a Mac uses a folder
+        you choose.
         On the Mac, update checks — made only if you allow them — download a small feed from this
         website, which, like any web request, reveals your IP address to its host. So does the
         King James Version download, which you start yourself; the website also checks your
@@ -46,10 +47,12 @@ export default function Page() {
       <h2>Does it work offline?</h2>
       <p>
         Yes. Bundled and installed content is stored on the device. Optional features use a
-        connection: cloud sync, external links, Mac update checks, the King James Version download
-        and AI chat. The presentation
-        remote uses only the local network, and chats from an iPhone or iPad go only to your Mac,
-        over the local network or Tailscale.
+        connection: cloud sync, external links, Mac update checks, the King James Version and
+        handbook picture downloads, video clips in slides, AI chat, and pictures a book links to on
+        the web (on a Mac, also recordings, and links in notes and writing). The presentation remote
+        uses only the local network. Chats from an iPhone or iPad go to your Mac over the local
+        network or Tailscale, and the Mac uses your own iCloud account to{' '}
+        <Link href="/privacy/apps#chat-notifications">notify your iPhone or iPad</Link>.
       </p>
 
       <h2>Where is the King James Version?</h2>
@@ -80,14 +83,16 @@ export default function Page() {
 
       <h2>Can I get my notes out?</h2>
       <p>
-        Yes. Notes and writing export as Markdown (with attached images and audio for writing), and
-        modules export as <code>.lamp</code> files. See{' '}
+        Yes. Notes and writing export as Markdown text, and modules export as <code>.lamp</code>{' '}
+        files. On iPhone and iPad, writing can also be exported with its images and audio. See{' '}
         <Link href="/docs/import-export">Import &amp; export</Link>.
       </p>
 
       <h2>What happens if I stop using the app?</h2>
       <p>
         Export your notes and writing as Markdown before leaving. The files open in any text editor.
+        Most exports leave out images and audio; see{' '}
+        <Link href="/docs/import-export#media">which ones keep them</Link>.
       </p>
 
       <h2>Which devices does it run on?</h2>
@@ -104,7 +109,8 @@ export default function Page() {
       <p>
         Yes, through your Mac. Pair your iPhone or iPad with Lamp Bible on the Mac so the reader’s
         Chat panel can view, continue and start Mac chats, and choose provider and model—at home or
-        over Tailscale. A writing you can edit has its own chat button for its assistant. Chats run
+        over Tailscale. A writing you can edit has its own chat button for its assistant, which needs
+        both devices to sync the same library. Chats run
         on the Mac using the providers you sign in to there. See{' '}
         <Link href="/docs/ai#paired-devices">Chats from iPhone and iPad</Link>.
       </p>

@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { Platform } from '@/components/docs/Platform'
 import { DocPage, Callout, Figure, Table } from '@/components/docs/DocPage'
-import { PhoneChatArt, SettingsSkillsArt } from '@/components/home/art'
+import { PhoneApprovalArt, SettingsSkillsArt } from '@/components/home/art'
 
 export const metadata: Metadata = {
   title: 'AI features',
@@ -27,7 +27,7 @@ export default function Page() {
 
       <h2 id="turning-on">Turning it on</h2>
       <p>
-        Enable <strong>Show AI Features</strong> in Settings → AI &amp; Agents on Mac (or Settings →{' '}
+        Enable <strong>Show AI Features</strong>{' '}in Settings → AI &amp; Agents on Mac (or Settings →{' '}
         <strong>AI Features</strong> on iPhone and iPad). The toggle syncs across your devices and
         controls plan generation, system Writing Tools in Lamp, review marks on assistant edits,
         Reader Chat, writing agents, <a href="#paired-devices">paired device chats</a> and{' '}
@@ -113,7 +113,7 @@ export default function Page() {
         </p>
         <p>
           When an update is available, click <strong>Update…</strong> to run the tool’s update
-          command in a terminal sheet (or <strong>Check for Update…</strong> if the version cannot
+          command, or Homebrew’s, in a terminal sheet (or <strong>Check for Update…</strong> if the version cannot
           be checked automatically). For Claude Code, Codex and OpenCode, Settings and empty chats
           also show your remaining plan usage, refreshed when opened (at most once every five
           minutes) or on demand via <strong>Refresh</strong>.
@@ -222,7 +222,8 @@ export default function Page() {
           <strong>Send Them</strong>. Stopping an OpenCode reply sends an interrupt signal, though
           OpenCode may still finish its active step. Replies stop automatically if you hit a usage
           limit or receive no response for ten minutes (with warnings as you approach limits), or
-          when you quit Lamp. Chats billed to an API key are labelled accordingly.
+          when you quit Lamp. Claude Code and Codex chats that report using an API key say so, since
+          they’re billed by use rather than to your plan.
         </p>
         <p>
           Each reader tab remembers its chat across launches. Use <strong>Chats</strong> to switch
@@ -259,9 +260,10 @@ export default function Page() {
         </p>
         <p>
           You and the agent edit the same draft, with every change saved in{' '}
-          <strong>Revisions</strong> so you can undo or restore earlier versions (if both edit at
-          once, Lamp asks which version to keep). Messages include the active file name and any
-          selected text, shown in a removable chip above the input field.
+          <strong>Revisions</strong> so you can undo or restore earlier versions. If you both edit at
+          once, your text stays and the agent’s version goes to <strong>Revisions</strong>. Messages
+          include the active file name and any selected text, shown in a removable chip above the
+          input field.
         </p>
 
         <h3>Chat mode</h3>
@@ -287,10 +289,11 @@ export default function Page() {
             that folder.
           </li>
           <li>
-            <strong>Antigravity</strong> also has a <strong>Mode</strong> menu:{' '}
-            <code>default</code> and <code>plan</code> ask before every edit or command;{' '}
-            <code>accept-edits</code> edits workspace files automatically; <code>auto</code> also
-            runs commands automatically. Lamp still marks edits for review after each turn.
+            <strong>Antigravity</strong> also has a <strong>Mode</strong> menu. In{' '}
+            <code>default</code>, <code>plan</code> and <code>accept-edits</code> it can edit files in
+            the document’s workspace without asking you. In <code>auto</code> it can also run some
+            commands, and edit some files elsewhere, without asking. Lamp still marks its changes to
+            your document for review after each turn.
           </li>
         </ul>
         <p>
@@ -329,7 +332,8 @@ export default function Page() {
         <p>
           In Settings → AI &amp; Agents, <strong>Skills</strong> controls whether each built-in
           skill is available in <strong>Writings and reader chats</strong>,{' '}
-          <strong>Writings only</strong> or <strong>Off</strong>. <strong>Your Skills</strong>{' '}
+          <strong>Writings only</strong> or <strong>Off</strong>. Building a slide deck works only in
+          a writing, so that skill is either on for writings or off. <strong>Your Skills</strong>{' '}
           manages your custom skills (synced across your Macs) with <strong>Use in</strong>,{' '}
           <strong>Edit…</strong> and <strong>Remove…</strong>.
         </p>
@@ -445,7 +449,7 @@ export default function Page() {
           </li>
           <li>
             For OpenCode, Codex and Cursor (or manual Claude Desktop setup), click{' '}
-            <strong>Copy</strong> to copy the JSON snippet and paste it into the config file listed.
+            <strong>Copy</strong> to copy the snippet and paste it into the config file listed.
           </li>
         </ul>
         <p>
@@ -503,25 +507,30 @@ export default function Page() {
         </li>
         <li>
           On your iPhone or iPad (with AI features enabled), choose <strong>Chat</strong> from the
-          More menu of the reader’s tool panel and allow Local Network access. Select your Mac, tap{' '}
-          <strong>Scan Pairing Code</strong> (or type the code), and tap <strong>Pair</strong>.
+          More menu of the reader’s tool panel and allow Local Network access. Select your Mac if
+          asked, then tap <strong>Scan Pairing Code</strong>, which pairs as soon as it reads the
+          code. You can also type the code and tap <strong>Pair</strong>.
         </li>
       </ol>
       <p>
         The reader’s Chat panel lists your Mac’s reader chats, or starts a new chat attached to your
         current verse and translation. To chat about a writing you can edit, open it and tap the chat button at the
-        bottom of the screen. Replies stream with full Markdown formatting and a stop button. Chats linked to a read-only module document are read-only. Use{' '}
-        <strong>Choose Another Mac</strong> or <strong>Forget This Mac</strong> to switch pairings
-        (or <strong>Forget</strong> on the Mac).
+        bottom of the screen. The Mac works on its own copy of the writing, so both devices need to{' '}
+        <Link href="/docs/sync">sync</Link> the same library. Replies stream with full Markdown formatting and a stop button. Chats linked to a read-only module document are read-only. Use{' '}
+        <strong>Choose Another Mac</strong> to switch between Macs.
       </p>
 
       <h3>Connecting over Tailscale</h3>
       <p>
         Because local discovery does not cross Tailscale, Settings → AI &amp; Agents displays your
-        Mac’s tailnet address under <strong>Over Tailscale</strong> and embeds it in the pairing QR
-        code—so scanning the code works remotely without typing an address. You can also tap{' '}
-        <strong>Connect by Address…</strong> in the iOS Chat panel to enter it manually (touch and
-        hold a saved address to <strong>Forget Address</strong>).
+        Mac’s tailnet address under <strong>Over Tailscale</strong> and includes it in the pairing QR
+        code. Scan that code and your device remembers the address for when you’re away.
+      </p>
+      <p>
+        If you typed the code instead, or are pairing away from home, tap{' '}
+        <strong>Connect by Address…</strong> in the Chat panel and enter the address, then scan or
+        type a code if asked. If you’re already connected, tap <strong>Choose Another Mac</strong> to
+        see that button. Touch and hold a saved address to <strong>Forget Address</strong>.
       </p>
       <p>
         Your iPhone tries local discovery first, then falls back to saved addresses and verifies the
@@ -531,25 +540,63 @@ export default function Page() {
         <strong>Try Again</strong> and <strong>Choose Another Mac</strong>.
       </p>
 
+      <h3 id="forgetting-a-pairing">Forgetting a pairing</h3>
+      <p>
+        Each device forgets a pairing for itself. To remove it from both, start with the iPhone or
+        iPad while it can still connect.
+      </p>
+      <p>
+        <strong>Forget This Mac</strong> takes effect at once, without asking, and any message there that
+        hasn’t reached the Mac is lost. Copy anything unsent first. Forgetting a device on the Mac can
+        stop a reply that device is waiting for, so let it finish. Chats saved on the Mac are kept.
+      </p>
+      <ul>
+        <li>
+          <strong>Chats, on iPhone or iPad</strong> — connect to the Mac in the reader’s Chat panel
+          and tap <strong>Forget This Mac</strong> below the list of chats.
+        </li>
+        <li>
+          <strong>Chats, on the Mac</strong>{' '}— in Settings → AI &amp; Agents, with{' '}
+          <strong>Allow chats from paired devices</strong> on, click <strong>Forget</strong> beside
+          the device.
+        </li>
+        <li>
+          <strong>Presentation remote, on iPhone or iPad</strong> — in{' '}
+          <strong>Presentation Remote</strong>, swipe the Mac under <strong>Paired Macs</strong> and
+          tap <strong>Forget</strong>.
+        </li>
+        <li>
+          <strong>Presentation remote, on the Mac</strong> — in Slide Studio, click{' '}
+          <strong>Remote</strong>, then <strong>Forget</strong> beside the device under{' '}
+          <strong>Remembered Remotes</strong>. A remote that is connected stays connected until you quit
+          Lamp on the Mac.
+        </li>
+      </ul>
+      <p>
+        The device then needs a new code to connect. Some details, such as the Mac’s name or last
+        address, can remain on the iPhone or iPad.
+      </p>
+
       <h3>Controls and command approvals</h3>
       <p>
         Tap the header row above the message field to change provider, model or effort level, or to
-        see what context each message sends. Changes apply to the Mac chat once any active reply
-        finishes (sign-in itself still happens on the Mac). Inside a document,{' '}
+        see what context each message sends. The choices are the Mac chat’s own, and can’t be changed
+        while a reply is running (sign-in itself still happens on the Mac). Inside a document,{' '}
         <strong>Ask the Assistant</strong> sends your question and selected text to that document’s
-        Mac assistant; your latest edits sync first, and assistant edits return on the next sync.
+        assistant on the Mac. With sync on, your latest edits sync first, and assistant edits return
+        on the next sync.
       </p>
       <p>
-        When a Mac agent requests permission to run a shell command, an approval card appears on
-        your phone showing the monospace command, working folder and agent’s reason (tap{' '}
+        When the assistant working on a writing asks permission to run a shell command, an approval
+        card appears on your phone showing the monospace command, working folder and agent’s reason (tap{' '}
         <strong>Review</strong> if the panel is compact). Scroll to the end of the command to unlock{' '}
         <strong>Allow Once</strong>, or tap <strong>Deny</strong> at any time. Requests that cannot
         be displayed in full (or non-command prompts) can only be approved on the Mac, though you
         can still deny them on your phone. Whichever device responds first takes effect; use{' '}
         <strong>Check Again</strong> if a response may have dropped.
       </p>
-      <Figure whole caption="An approval card on iPhone showing the command with visible spacing so nothing can be misread.">
-        <PhoneChatArt approval />
+      <Figure whole caption="Ask the Assistant on iPhone, waiting for an answer. The command’s spaces are marked so nothing can be misread.">
+        <PhoneApprovalArt />
       </Figure>
 
       <h2 id="notifications">Notifications</h2>
@@ -568,25 +615,34 @@ export default function Page() {
         </li>
         <li>
           <strong>On iPhone and iPad</strong> — alerts cover turns started from that device. Tapping
-          opens the chat or document with its assistant. If Lamp is open, the phone delivers the
-          alert directly; if closed, your Mac sends it via iCloud (so other devices on the same
-          Apple account may also show it).
+          opens the chat or document with its assistant. If Lamp is open, the phone shows the alert
+          itself. To reach a phone where Lamp is closed, a Mac signed in to iCloud also writes a
+          short record to your private iCloud database, whether or not notifications are on. It
+          includes the chat’s title, which can be the start of your own question, and other devices on
+          the same Apple account may show it too. See{' '}
+          <Link href="/privacy/apps#chat-notifications">what the record holds</Link>.
         </li>
       </ul>
       <p>
         You’ll also get a notification when a background turn pauses to wait for command approval
-        (naming only the provider, without the command text; cleared once answered). Turn off{' '}
+        (naming the writing and the provider, never the command). Turn off{' '}
         <strong>Show the start of the reply</strong> to keep reply previews out of Notification
-        Center—and on the Mac, to prevent preview text from being written to iCloud.
+        Center. On the Mac, that also keeps the reply’s words out of the iCloud record, but not the
+        chat’s title or an error message. The Mac’s switch can be changed only while{' '}
+        <strong>Notify when a chat finishes a turn</strong> is on there, but it applies to the record
+        either way. To stop the records, turn off{' '}
+        <strong>Allow chats from paired devices</strong> on the Mac.
       </p>
 
       <h2>Privacy</h2>
       <p>
         Apple Intelligence processes plan descriptions on-device. Mac chats and writing agents send
         messages and retrieved module excerpts directly to your chosen provider (OpenAI, Anthropic,
-        Google or your OpenCode backend) under that provider’s terms. No provider CLI starts until
-        you connect it. Paired iPhones and iPads talk only to your Mac over your local network or
-        Tailscale, using your own iCloud account for closed-app notifications. Content read by
+        Google or your OpenCode backend) under that provider’s terms. With AI features on, Lamp also
+        runs the provider tools you’ve installed to check that they’re signed in, their version and,
+        for some, how much of your plan is used. Lamp adds nothing you’ve written or read to those checks. Paired
+        iPhones and iPads talk to your Mac over your local network or Tailscale, and the Mac uses your
+        own iCloud account to notify them. Content read by
         connected external apps goes to their respective providers.
       </p>
       <p>

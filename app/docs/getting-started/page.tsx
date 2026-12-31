@@ -128,9 +128,10 @@ export default function Page() {
 
       <Callout tone="warn" title="Back up local-only data">
         <p>
-          With sync set to Local Only, nothing leaves the device—including to a backup. If the
-          device is lost, so is your work. Use{' '}
-          <Link href="/docs/import-export">Markdown export</Link> periodically if you stay local.
+          With sync set to Local Only, Lamp doesn’t sync your library. The device’s own backup, if you have one turned on, can include it; without a copy somewhere,
+          losing the device loses your work. If you stay local, export your notes and writing as
+          Markdown from time to time to keep their text.{' '}
+          <Link href="/docs/import-export#media">Most exports leave out images and audio</Link>.
         </p>
       </Callout>
 
@@ -154,11 +155,12 @@ export default function Page() {
         </li>
         <li>
           Choose <strong>Show Tools</strong> from the reader’s menu, switch the panel to{' '}
-          <strong>Notes</strong>, and write a note on the verse you are looking at.
+          <strong>My Notes</strong>, and tap <strong>+</strong> and choose <strong>Note on
+          Verse</strong> to write about the verse you are looking at.
         </li>
         <li>
-          Add the <strong>Today’s Readings</strong> widget to your Home Screen so today’s portion
-          is one tap away.
+          On iOS or iPadOS 26.2 or later, add the <strong>Today’s Readings</strong> widget to your
+          Home Screen so today’s portion is one tap away.
         </li>
       </ol>
     </DocPage>

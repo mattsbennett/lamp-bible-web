@@ -139,8 +139,8 @@ export default function Page() {
           Use the speaker for pronunciation or <strong>Analyse</strong> for{' '}
           <Link href="/docs/search#analysis">word analysis</Link> beside the passage. Where
           several passages share one label in an entry, such as “7:21, 28”, the label opens a
-          preview to choose among them. Lexicon order
-          and visibility sync with iPhone and iPad. See{' '}
+          preview to choose among them. Choose the lexicons a word opens in, and hide any you
+          don’t use, in Settings → Modules; those choices sync between Macs. See{' '}
           <Link href="/docs/reader#on-the-mac">The reader on the Mac</Link>.
         </p>
       </Platform>
@@ -149,7 +149,8 @@ export default function Page() {
       <p>
         Lexicons are dictionary modules. Any dictionary keyed by Strong’s number or by lemma can be
         packaged as a <code>.lamp</code> file and installed alongside the bundled ones; it will then
-        appear in the lookup order and in search. A Strong’s number never opens an entry in a
+        appear in search and, if it is keyed by Strong’s number, among the lexicons a tapped word
+        opens. A Strong’s number never opens an entry in a
         dictionary keyed by headword, such as a Bible dictionary’s articles. The schema, including
         support for senses and
         annotations, is documented in{' '}

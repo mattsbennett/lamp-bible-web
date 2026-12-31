@@ -770,18 +770,11 @@ function Spinner() {
  * header; the folded row over the composer naming who answers (AgentChatSetupBar), and the
  * composer that sends the verse in view with each message.
  */
-/**
- * The iPhone's Chat panel on a reader chat from the Mac. With `approval`, the turn waits on an
- * answer, and the request's card (AgentApprovalCard) stands where the composer does: the command
- * with its spaces marked, the folder, what Claude says, and Deny beside Allow Once.
- */
-export function PhoneChatArt({ approval = false }: { approval?: boolean }) {
+export function PhoneChatArt() {
   return (
     <Art
       label={
-        approval
-          ? 'iPhone reader at John 3 in the BSB with a reader chat from the Mac waiting on an answer: a card titled “Run a command”, 1 of 2, with the command grep -rn "from above" in monospace, the folder it runs in, Claude’s reason for asking, and Deny and Allow Once buttons.'
-          : 'iPhone reader at John 3 in the BSB with Chat covering the study pane, Back to Commentary above it, on a reader chat from the Mac: the question “Does ‘born again’ mean ‘from above’?”, Claude’s answer on ἄνωθεν in John 3:31 and 19:23, and a follow-up on “water” in verse 5 being thought about; a folded row naming Claude, opus and John 3:3, and a field to ask about John 3:3 with a stop button.'
+        'iPhone reader at John 3 in the BSB with Chat covering the study pane, Back to Commentary above it, on a reader chat from the Mac: the question “Does ‘born again’ mean ‘from above’?”, Claude’s answer on ἄνωθεν in John 3:31 and 19:23, and a follow-up on “water” in verse 5 being thought about; a folded row naming Claude, opus and John 3:3, and a field to ask about John 3:3 with a stop button.'
       }
     >
       <Phone height="h-[500px] lg:h-[560px]">
@@ -843,16 +836,11 @@ export function PhoneChatArt({ approval = false }: { approval?: boolean }) {
                   And “water”, in verse 5?
                 </p>
               </div>
-              {!approval && (
-                <p className={`flex items-center gap-[6px] text-[9.5px] ${caption}`}>
-                  <Spinner />
-                  Thinking…
-                </p>
-              )}
+              <p className={`flex items-center gap-[6px] text-[9.5px] ${caption}`}>
+                <Spinner />
+                Thinking…
+              </p>
             </div>
-            {approval ? (
-              <PhoneApprovalCard />
-            ) : (
             <div className="bg-[var(--sys-glass)] px-[11.5px] pt-[6px]">
               <div className="flex min-h-[20px] items-center gap-[6px]">
                 <Sym name="chevronRight" className={`h-[8px] w-[8px] ${caption}`} />
@@ -871,9 +859,67 @@ export function PhoneChatArt({ approval = false }: { approval?: boolean }) {
                 </span>
               </div>
             </div>
-            )}
           </div>
         </ToolPanel>
+      </Phone>
+    </Art>
+  )
+}
+
+/**
+ * Ask the Assistant over a writing on iPhone (AskAssistantSheet), while its turn waits on an answer.
+ * Only a writing's chat can ask to run a command. The request's card (AgentApprovalCard) takes the
+ * chat's place in the sheet until it is answered.
+ */
+export function PhoneApprovalArt() {
+  return (
+    <Art label="iPhone with the writing “Abide in the Vine” behind a sheet titled with its name and Claude Code. The assistant on the Mac is waiting on an answer: a card titled “Run a command”, 1 of 2, with a grep command that searches the writing’s notes for “abide” in monospace, the folder it runs in, Claude Code’s reason, and Deny and Allow Once buttons.">
+      <Phone height="h-[530px]" whole className="!bg-[var(--ed-page)]">
+        <div className="flex items-center gap-[6px] px-[9px] pb-[6px] pt-[8px]">
+          <Glass round>
+            <Sym name="chevronLeft" className="h-[12px] w-[12px]" />
+          </Glass>
+          <div className="flex min-w-0 flex-1 justify-center">
+            <Glass className="min-w-0 !px-[12px]">
+              <span className="truncate text-[11px] font-semibold">Abide in the Vine</span>
+            </Glass>
+          </div>
+          <Glass round>
+            <Sym name="ellipsis" className="h-[12px] w-[12px]" />
+          </Glass>
+        </div>
+        <div className="px-[15px] pt-[4px] text-[color:var(--ed-text)]">
+          <p className={overline}>Devotional · November 7, 2026</p>
+          <p className={`${serif} mt-[4px] text-[23px] font-bold leading-tight text-[color:var(--ed-heading)]`}>
+            Abide in the Vine
+          </p>
+          <p className={`mt-[5px] flex items-center gap-[4px] text-[9px] ${label2}`}>
+            <Sym name="book" className="h-[9px] w-[9px]" />
+            John 15:1–8
+          </p>
+          <div className="mt-[9px] border-t border-[color:var(--ed-rule)]" />
+          <p
+            className={`${serif} mt-[10px] rounded-r-[8px] border-l-[3px] border-[color-mix(in_srgb,var(--sys-tint)_55%,transparent)] bg-[var(--ed-wash)] px-[10px] py-[7px] text-[12.5px] leading-[1.5]`}
+          >
+            I am the vine and you are the branches. The one who remains in Me, and I in him, will bear
+            much fruit.
+          </p>
+        </div>
+        <div className="absolute inset-0 bg-black/25" />
+        <div className="absolute inset-x-0 bottom-0 top-[232px] rounded-t-[22px] bg-[var(--lamp-sheet)] shadow-[0_-6px_24px_rgb(0_0_0/0.18)]">
+          <span className="mx-auto mt-[5px] block h-[4px] w-[26px] rounded-full bg-[var(--sys-gray3)]" />
+          {/* The sheet's own bar: the writing over who is answering, and Close at the end. */}
+          <div className="flex items-center px-[10px] pt-[3px]">
+            <span className="min-w-0 flex-1 pl-[27px] text-center leading-[1.2]">
+              <span className="block truncate text-[12px] font-semibold">Abide in the Vine</span>
+              <span className={`block text-[9px] ${label2}`}>Claude Code</span>
+            </span>
+            <Glass round className="!h-[27px] !w-[27px]">
+              <Sym name="xmark" className="h-[10px] w-[10px]" />
+            </Glass>
+          </div>
+          <PhoneApprovalCard />
+        </div>
       </Phone>
     </Art>
   )
@@ -885,24 +931,26 @@ function PhoneApprovalCard() {
   const marked = (text: string) =>
     text.split(' ').flatMap((part, i) => (i === 0 ? [part] : [<span key={i} className={label3}>·</span>, part]))
   return (
-    <div className="mx-[9px] mb-[10px] space-y-[7px] rounded-[12px] border border-[rgb(255_149_0/0.45)] bg-[var(--sys-cell)] p-[9px]">
+    <div className="mx-[9px] mt-[9px] space-y-[7px] rounded-[12px] border border-[rgb(255_149_0/0.45)] bg-[var(--sys-cell-elev)] p-[9px]">
       <div className="flex items-baseline gap-[6px]">
         <Sym name="handRaisedFill" className="h-[11px] w-[11px] shrink-0 self-center text-[#FF9500]" />
         <span className="text-[11px] font-semibold">Run a command</span>
         <span className={`ml-auto text-[9px] tabular-nums ${caption}`}>1 of 2</span>
         <Sym name="stopCircle" className={`h-[15px] w-[15px] shrink-0 self-center ${tint}`} />
       </div>
-      <p className={`-mt-[4px] truncate text-[9px] ${caption}`}>Does “born again” mean “from above”?</p>
+      <p className={`-mt-[4px] truncate text-[9px] ${caption}`}>Abide in the Vine</p>
       <p className="rounded-[7px] bg-[var(--sys-fill)] px-[7px] py-[6px] font-mono text-[9.5px] leading-[1.4]">
-        {marked('grep -rn "from above" notes/John')}
+        {marked('grep -in "abide" research-notes.md outline.md')}
       </p>
-      <p className={`flex items-center gap-[4px] font-mono text-[8.5px] ${label2}`}>
-        <Sym name="folder" className="h-[9px] w-[9px] shrink-0" />
-        {marked('~/Lamp/Study')}
+      <p className={`flex items-start gap-[4px] font-mono text-[8.5px] leading-[1.35] ${label2}`}>
+        <Sym name="folder" className="mt-[1px] h-[9px] w-[9px] shrink-0" />
+        <span className="min-w-0 break-all">
+          {marked('/Users/anna/Library/Application Support/Lamp Bible/Library/AgentWorkspaces/Writing/abide-in-the-vine')}
+        </span>
       </p>
       <div className="leading-[1.35]">
-        <p className={`text-[8.5px] font-semibold ${caption}`}>Claude says</p>
-        <p className="text-[10px]">Find where your notes already discuss “from above” in John.</p>
+        <p className={`text-[8.5px] font-semibold ${caption}`}>Claude Code says</p>
+        <p className="text-[10px]">Search the notes and outline for “abide”</p>
       </div>
       <div className="flex gap-[7px] pt-[1px] text-[11px] font-medium">
         <span className="flex h-[26px] flex-1 items-center justify-center rounded-full bg-[rgb(255_59_48/0.13)] text-[color:var(--sys-red)]">

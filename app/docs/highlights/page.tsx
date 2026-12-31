@@ -53,8 +53,8 @@ export default function Page() {
 
       <h2>Colours</h2>
       <p>
-        Colours are stored as hex values, so you are not limited to a fixed palette, and your
-        palette syncs with your settings.
+        On iPhone and iPad you can add colours of your own, and your palette syncs between them. The
+        Mac offers six colours, and shows any others your highlights already have.
       </p>
 
       <h2>Precision</h2>

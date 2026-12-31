@@ -136,8 +136,9 @@ export default function Page() {
         Case and accents make no difference, nor does the shape of an apostrophe:{' '}
         <code>Lord&apos;s</code> finds “Lord’s”, and <code>λογος</code> finds λόγος. There are no
         operators:{' '}
-        <code>AND</code>, <code>OR</code> and <code>NOT</code> are searched as ordinary words. Bible
-        searches run when you press Search and need at least two characters.
+        <code>AND</code>, <code>OR</code> and <code>NOT</code> are searched as ordinary words. On
+        iPhone and iPad, a search runs when you tap Search and needs at least two characters; on the
+        Mac, results appear as you type.
       </p>
       <p>
         Enter a reference such as <code>John 3</code> or <code>Ps 23:1-4</code> to see a{' '}

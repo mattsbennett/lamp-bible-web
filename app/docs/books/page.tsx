@@ -84,7 +84,8 @@ export default function Page() {
           <li>Books written right to left are laid out right to left.</li>
         </ul>
         <p>
-          The app remembers the last section you read in each book, on that device.
+          The app remembers your place in each book, and syncs it and your bookmarks with your other
+          devices.
         </p>
       </Platform>
 
@@ -100,8 +101,8 @@ export default function Page() {
         <p>
           Choose a book to read it with its contents beside the page; <strong>All Books</strong>{' '}
           goes back to the shelf. You can search within a book, bookmark sections and set the
-          typeface, size and spacing. Bookmarks and your position within a paragraph sync between
-          Macs. A book’s menu on the shelf offers <strong>Book Information</strong>, and{' '}
+          typeface, size and spacing. Bookmarks and your place in the book sync with your other
+          devices. A book’s menu on the shelf offers <strong>Book Information</strong>, and{' '}
           <strong>Remove Book…</strong> for books you added.
         </p>
         <p>

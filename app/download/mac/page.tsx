@@ -124,8 +124,8 @@ export default function MacDownloadPage() {
         <section>
           <div className="mx-auto max-w-3xl px-5 py-16 text-center text-sm text-muted sm:px-8">
             New to {site.name}?{' '}
-            <Link href="/docs/getting-started" className="text-accent hover:underline">
-              Start with the getting-started guide
+            <Link href="/docs/mac" className="text-accent hover:underline">
+              Start with the Mac guide
             </Link>
             . Other devices are on the{' '}
             <Link href={downloadPaths.page} className="text-accent hover:underline">

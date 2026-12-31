@@ -14,7 +14,7 @@ export default function Page() {
     <DocPage
       href="/docs/import-export"
       title="Import & export"
-      intro="Import and export notes and writing as Markdown. Writing exports can include attached media."
+      intro="Import and export notes and writing as Markdown. On iPhone and iPad, writing can keep its images and audio."
     >
       <Platform only="ios">
         <h2>Where to find it on iPhone and iPad</h2>
@@ -37,7 +37,8 @@ export default function Page() {
               <td>Export writing file by file</td>
               <td>
                 The writing library’s menu → <strong>Export</strong> → <strong>Export All</strong>{' '}
-                (one file each, with media) or <strong>Export to Single File</strong>. Both write to{' '}
+                (one file each, with media) or <strong>Export to Single File</strong> (text only).
+                Both write to{' '}
                 <code>iCloud Drive/Lamp Bible/Export/Writing/</code>, so they need iCloud Drive
                 sync.
               </td>
@@ -46,17 +47,19 @@ export default function Page() {
               <td>Share one piece of writing</td>
               <td>
                 The piece’s share menu → <strong>Share as Markdown</strong>, or{' '}
-                <strong>Share Writing File</strong> for a <code>.lamp</code> that keeps its media.
+                <strong>Share Writing File</strong> for a <code>.lamp</code> that keeps its media,
+                to open on another iPhone or iPad.
               </td>
             </tr>
             <tr>
               <td>Import notes or writing</td>
               <td>
-                Settings → <strong>Module Manager</strong> → <strong>+</strong> → Import Module →{' '}
+                Settings → <strong>Module Manager</strong> → <strong>More</strong> → Import Module →{' '}
                 <strong>Import Notes from Markdown</strong> or{' '}
                 <strong>Import Writing from Markdown</strong>. Choose one file or a folder of
-                files, then the collection it goes into, or a new one. This always adds new pieces;
-                to update pieces imported before, use Import Writing in the writing library.
+                files, then the collection it goes into, or a new one. An imported note replaces one
+                already on the same verse. Imported writing is always added as new pieces; to update
+                pieces imported before, use Import Writing in the writing library.
               </td>
             </tr>
             <tr>
@@ -82,7 +85,8 @@ export default function Page() {
               <td>Import a writing file someone sent</td>
               <td>
                 Open it from Files, Mail or AirDrop, or use the writing library’s menu →{' '}
-                <strong>Import Writing</strong>. You see a preview before anything is added.
+                <strong>Import Writing</strong>. You see a preview before anything is added, and it
+                arrives as a new piece.
               </td>
             </tr>
           </tbody>
@@ -102,14 +106,16 @@ export default function Page() {
             <tr>
               <td>Export a notes, writing or book collection as Markdown</td>
               <td>
-                <strong>Modules</strong> in the sidebar, then the collection’s menu.
+                <strong>Modules</strong> in the sidebar, then the collection’s menu. One file, with
+                the text only.
               </td>
             </tr>
             <tr>
               <td>Export one document</td>
               <td>
-                Its menu in Writing exports a <code>.lamp</code> file that keeps its media; the
-                preview controls share it as Markdown.
+                For a document in My Writing, its menu in Writing exports a <code>.lamp</code> file
+                with its text, without its images and audio. Documents in other collections are
+                exported with the whole collection, from Modules. See <a href="#media">which exports keep media</a>.
               </td>
             </tr>
             <tr>
@@ -401,10 +407,11 @@ Life brings unexpected storms...`}</code>
         <strong>Undo Last Writing Import</strong> reverses an import.
       </p>
 
-      <h2>Media</h2>
+      <h2 id="media">Media</h2>
       <p>
-        Media referenced by Markdown is stored in a <code>media/</code> folder alongside it, and the
-        Markdown links to each file by name.
+        Lamp reads the images and audio for a Markdown file from a <code>media/</code> folder beside
+        it, and the Markdown links to each file by name. <strong>Export All</strong> on iPhone and
+        iPad writes the same layout.
       </p>
 
       <Table>
@@ -426,16 +433,23 @@ Life brings unexpected storms...`}</code>
         </tbody>
       </Table>
 
-      <Callout title="Markdown shared alone carries no media">
+      <Callout tone="warn" title="Most exports of writing leave out images and audio">
         <p>
-          Share as Markdown sends the text without its images and audio, so their links will not
-          resolve elsewhere. Use Share Writing File, or an export with its media folder, to include media.
+          On iPhone and iPad, two keep them: <strong>Export All</strong>, and{' '}
+          <strong>Share Writing File</strong>, which only another iPhone or iPad can open. An image
+          or recording that isn’t on the device is left out. Every other way of sharing or exporting
+          writing there, and every one on the Mac, has the text only.
+        </p>
+        <p>
+          To keep a second copy of your writing with its images and audio, use{' '}
+          <Link href="/docs/sync">sync</Link>, or back up the whole device, for example with Time
+          Machine on a Mac.
         </p>
       </Callout>
 
       <p>
-        For transfer that preserves identifiers and media exactly, use a <code>.lamp</code> package
-        instead — see <Link href="/docs/modules">The module system</Link>.
+        To keep the same piece, with its media, on several devices of your own, use{' '}
+        <Link href="/docs/sync">sync</Link>. A shared file always arrives as a new piece.
       </p>
     </DocPage>
   )

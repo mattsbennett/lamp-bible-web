@@ -71,7 +71,7 @@ export default function ContentLicences() {
             The exact sources and distribution terms for the library bundled with Lamp Bible, and
             for the modules it offers as downloads.
           </p>
-          <p className="mt-3 text-sm text-faint">Last reviewed December 24, 2026.</p>
+          <p className="mt-3 text-sm text-faint">Last reviewed December 30, 2026.</p>
         </header>
 
         <div className="mt-8 xl:hidden">
@@ -250,9 +250,12 @@ export default function ContentLicences() {
           </p>
           <Changes>
             <p>
-              Lamp preserves each word&apos;s inflected form, Strong&apos;s key, dictionary form and
-              morphology tag. It omits edition, variant, gloss, Spanish rendering and sub-meaning columns.
-              Strong&apos;s keys are normalised: <code>H7225G</code> becomes <code>H7225</code>.
+              Lamp preserves each word&apos;s inflected form, Strong&apos;s key, dictionary form,
+              morphology tag and English translation. The translation loses the dataset&apos;s brackets
+              and verse markers, and a Hebrew possessive is moved before its word. Lamp omits the edition, variant, dictionary gloss,
+              Spanish rendering and sub-meaning columns. Strong&apos;s keys are normalised for
+              lookups: <code>H7225G</code> becomes <code>H7225</code>, with the original key kept
+              beside it.
               STEPBible&apos;s <code>H9xxx</code> prefix and suffix codes remain in morphology tags but
               are not used for lexicon lookups. Hebrew morpheme divisions and attached marks are removed
               from displayed words; segmented forms remain in the morphology tags.

@@ -54,11 +54,18 @@ export default function Page() {
       <p>The sidebar holds everything:</p>
       <ul>
         <li>
-          <strong>Study</strong> — Today, Reader, Books, Reading Plans, Writing, Presentations,
-          Quizzes and Search.
+          At the top — Today, Reader and Search.
         </li>
         <li>
-          <strong>Library</strong> — Modules, and <strong>Import or Create…</strong> at the bottom.
+          <strong>Reading &amp; Study</strong>{' '}— Bibles, Books, Dictionaries &amp; Lexicons,
+          Commentaries, Reading Plans and Quizzes.
+        </li>
+        <li>
+          <strong>My Work</strong>{' '}— Writing, Decks, Notes &amp; Highlights, and Chats when AI
+          features are on.
+        </li>
+        <li>
+          Below them — Modules, and <strong>Import or Create…</strong> at the bottom.
         </li>
       </ul>
       <p>
@@ -143,8 +150,7 @@ export default function Page() {
               Build <Link href="/docs/presenting">slides</Link>
             </td>
             <td>
-              Presentations in the sidebar, File → New Presentation Deck, or Build Presentation Deck
-              from a document
+              Decks in the sidebar, File → New Deck, or Build Deck from a document
             </td>
           </tr>
           <tr>

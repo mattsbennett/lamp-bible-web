@@ -26,12 +26,12 @@ export default function Page() {
         <h2>Slide Studio</h2>
         <p>
           Create decks in <strong>Slide Studio</strong> on the Mac. Build a deck from a document
-          with <strong>Build Presentation Deck</strong> in the editor toolbar or the Writing list,
-          or start a standalone deck with <strong>File → New Presentation Deck</strong>. Decks built
+          with <strong>Build Deck</strong> in the editor toolbar or the document’s menu, or start a
+          standalone deck with <strong>File → New Deck</strong>. Decks built
           from a document stay linked to it.
         </p>
         <p>
-          <strong>Presentations</strong> in the sidebar displays your decks as covers or a list.
+          <strong>Decks</strong> in the sidebar displays your decks as covers or a list.
           Filter by <strong>All</strong>, <strong>From Writing</strong> or{' '}
           <strong>Standalone</strong>, search with <strong>Find a deck</strong>, sort by recent
           change or title, or start a new one with <strong>New Deck</strong>. Each deck’s menu
@@ -421,8 +421,8 @@ export default function Page() {
             <strong>Scan QR Code</strong> or enter the code.
           </li>
           <li>
-            Once paired, your device reconnects automatically without re-pairing. Either device can
-            forget the pairing at any time.
+            Once paired, your device reconnects automatically without re-pairing. Either device can{' '}
+            <Link href="/docs/ai#forgetting-a-pairing">forget the pairing</Link>.
           </li>
         </ol>
         <p>

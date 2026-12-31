@@ -49,9 +49,10 @@ export default function Page() {
 
       <Callout title="Writing is a special case">
         <p>
-          A shared piece of writing may instead be a plain JSON document, or a ZIP bundle containing the
-          document plus its images and audio. All three forms use the <code>.lamp</code> extension;
-          the app detects which it is on open and previews the contents before importing.
+          A piece of writing shared from an iPhone or iPad is instead a plain JSON document, or a ZIP
+          bundle containing the document plus its images and audio. All three forms use the{' '}
+          <code>.lamp</code> extension; the iPhone and iPad app detects which it is on open, and
+          previews a shared writing before importing it. The Mac app opens only the compressed database.
         </p>
       </Callout>
 
@@ -771,8 +772,8 @@ export default function Page() {
       <h2>Media</h2>
       <p>
         Notes, writing, books, 2.3 commentaries and 3.1 lexicons list media once in the top-level{' '}
-        <code>media</code> array and reference items by ID. Markdown exports store files in a
-        neighbouring <code>media/</code> folder with UUID-prefixed names. Shared writing packages
+        <code>media</code> array and reference items by ID. <strong>Export All</strong> on iPhone and iPad
+        puts a writing’s files in a neighbouring <code>media/</code> folder. Shared writing packages
         include media in the ZIP. A compiled <code>.lamp</code> holds the references, and the files
         sync separately. A book, commentary or dictionary <code>.lamp</code> being shared may also carry its
         files, in a <code>module_media</code> table: see{' '}

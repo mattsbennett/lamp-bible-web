@@ -314,13 +314,13 @@ export default function Page() {
         <p>
           Press <strong>⌘T</strong> or click <strong>+</strong> below the toolbar to open a new tab
           from a reference, translation picker or <strong>Recently Read</strong>. Drag tabs to
-          reorder them, press ⌃Tab / ⌃⇧Tab to switch, or right-click to{' '}
+          reorder them, press ⇧⌘] / ⇧⌘[ to switch, or right-click to{' '}
           <strong>Rename Tab…</strong> (custom names persist as you navigate), Duplicate or Close.
           Each tab restores its verse, study column state and Reader Chat on relaunch, and{' '}
           <strong>Reading History</strong> keeps your last 100 locations.
         </p>
         <p>
-          Choose <strong>New Reader Window</strong> (⌥⌘N) for an independent window with its own
+          Choose <strong>File → New Window</strong> (⌘N) for an independent window with its own
           tabs and history. Notes and highlights stay synced live across all open windows.
         </p>
 

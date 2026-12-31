@@ -24,22 +24,15 @@ const markdownPackages: Array<{ name: string; version: string; licence: string; 
  * that section of the README too.
  */
 const macPackages: Array<{ name: string; version: string; licence: string; url: string }> = [
-  { name: 'EventSource', version: '1.4.1', licence: 'MIT', url: 'https://github.com/mattt/eventsource' },
   { name: 'GRDB.swift', version: '6.29.3', licence: 'MIT', url: 'https://github.com/groue/GRDB.swift' },
-  { name: 'Kingfisher', version: '8.12.0', licence: 'MIT', url: 'https://github.com/onevcat/Kingfisher' },
-  { name: 'MCP Swift SDK', version: '0.12.1', licence: 'Apache 2.0 and MIT', url: 'https://github.com/modelcontextprotocol/swift-sdk' },
+  { name: 'MCP Swift SDK', version: '1.0.0', licence: 'Apache 2.0 and MIT', url: 'https://github.com/modelcontextprotocol/swift-sdk' },
   { name: 'Sparkle', version: '2.10.0', licence: 'MIT', url: 'https://github.com/sparkle-project/Sparkle' },
-  { name: 'Swift Atomics', version: '1.3.1', licence: 'Apache 2.0', url: 'https://github.com/apple/swift-atomics' },
-  { name: 'Swift Collections', version: '1.6.0', licence: 'Apache 2.0', url: 'https://github.com/apple/swift-collections' },
+  { name: 'Swift Crypto', version: '5.2.0', licence: 'Apache 2.0', url: 'https://github.com/apple/swift-crypto' },
   { name: 'Swift System', version: '1.8.0', licence: 'Apache 2.0', url: 'https://github.com/apple/swift-system' },
   ...markdownPackages,
   { name: 'SwiftLog', version: '1.15.0', licence: 'Apache 2.0', url: 'https://github.com/apple/swift-log' },
-  { name: 'SwiftNIO', version: '2.101.3', licence: 'Apache 2.0', url: 'https://github.com/apple/swift-nio' },
   { name: 'SwiftTerm', version: '1.20.0', licence: 'MIT', url: 'https://github.com/migueldeicaza/SwiftTerm' },
-  // Ships through SwiftyChat by project-owner decision (ACCEPTED_GAPS in the Mac repo's notice
-  // script). Update this row if the author publishes a licence.
-  { name: 'SwiftUIEKtensions', version: '0.4.0', licence: 'No licence published', url: 'https://github.com/EnesKaraosman/SwiftUIEKtensions' },
-  { name: 'SwiftyChat', version: '4.1.1', licence: 'Apache 2.0', url: 'https://github.com/EnesKaraosman/SwiftyChat' },
+  { name: 'Yams (with libYAML 0.2.7)', version: '6.4.1', licence: 'MIT', url: 'https://github.com/jpsim/Yams' },
   // Not a Swift package: the app's AnimationRuntime carries it, with the addons Lamp ships, and
   // lamp-mcp's render_animation loads it.
   { name: 'three.js', version: '0.187.0', licence: 'MIT', url: 'https://github.com/mrdoob/three.js' },
@@ -55,7 +48,7 @@ export default function SoftwareLicences() {
           <p className="mt-3 max-w-3xl text-lg leading-relaxed text-muted">
             Open-source components used by the current Lamp Bible apps.
           </p>
-          <p className="mt-3 text-sm text-faint">Last reviewed December 5, 2026.</p>
+          <p className="mt-3 text-sm text-faint">Last reviewed December 30, 2026.</p>
         </header>
 
         <div className="doc mt-10">

@@ -29,7 +29,9 @@ export default function Page() {
           <tr>
             <td>Local Only</td>
             <td>
-              The default. Nothing leaves your device and no cloud storage is used.
+              The default on a new installation. Lamp doesn’t sync your library. The device’s own
+              backups can include it, if you have those turned on. Copies synced earlier stay where
+              they are.
             </td>
           </tr>
           <tr>
@@ -53,6 +55,13 @@ export default function Page() {
         Choose a method in Settings → <strong>Sync</strong>. Lamp Bible connects directly to your
         chosen storage provider; there is no Lamp Bible sync server or account.
       </p>
+      <Platform only="ios">
+        <p>
+          An iPhone or iPad updated from an early version of Lamp Bible may already be using iCloud
+          Drive, even if you never chose it. Settings → <strong>Sync</strong>{' '}shows the method in
+          use.
+        </p>
+      </Platform>
 
       <h2>What syncs</h2>
       <ul>
@@ -63,11 +72,17 @@ export default function Page() {
         </li>
         <li>Reading plan progress and followed plans.</li>
         <li>
-          Preferences: default translation and text size, hidden translations and lexicons, lexicon
-          order, word hints, highlight palette, reading rate, daily reminder, group reader count,
-          quiz age group, writing text size, default commentary, AI features toggle and assistant
-          review marks.
+          Preferences, across all your devices: default translation, reader text size, word hints,
+          writing text size, daily plan reminder, the AI features switch and whether an assistant’s
+          changes are marked for review.
         </li>
+        <li>
+          Other preferences, between iPhone and iPad: hidden translations and lexicons, lexicon
+          order, highlight palette, reading rate, group reader count, quiz age group and default
+          commentary. Between Macs: typefaces and spacing, hidden modules, default lexicons and
+          commentary, reading speed, quiz age group, and the English read-aloud voice and its speed.
+        </li>
+        <li>Your place and bookmarks in each book.</li>
         <li>
           Modules you imported yourself—translations, dictionaries, commentaries, books, plans and
           quizzes (including <Link href="/docs/modules/import-bible">imported Bibles</Link>)—plus
@@ -94,10 +109,10 @@ export default function Page() {
         <li>Bundled modules (already included with every install).</li>
         <li>Your WebDAV password and chosen sync method.</li>
         <li>
-          Search and navigation history, reading position in each book, active highlight set and
-          style, read-aloud voice and Greek pronunciation mode, tool panel position, word-analysis
-          card customisation and <strong>Cross-Reference Markers</strong>. Reader and tool-panel
-          typeface and line spacing stay per-device on iPhone and iPad, and sync between Macs.
+          Search and navigation history, active highlight set and style, Greek pronunciation mode,
+          tool panel position, word-analysis card customisation and{' '}
+          <strong>Cross-Reference Markers</strong>. The read-aloud voice, and the reader and
+          tool-panel typeface and line spacing, stay per-device on iPhone and iPad.
         </li>
         <li>
           On iPhone and iPad: <strong>Download Large Presentation Files</strong> and per-deck{' '}
@@ -152,18 +167,28 @@ export default function Page() {
       </pre>
       <Callout tone="warn" title="Leave the folder to the app">
         <p>
-          Synced files are compressed (not encrypted), and Lamp Bible tracks the folder contents in
-          its manifest. Always install modules through the app and avoid editing files in this
+          Synced files are not encrypted, and Lamp Bible tracks the folder contents in its manifest. Always install modules through the app and avoid editing files in this
           folder by hand.
         </p>
       </Callout>
 
       <h2>Setting up WebDAV</h2>
       <p>
-        Enter your server URL (pointing to an existing folder), username and password. Click{' '}
-        <strong>Test Connection</strong> before switching; afterwards, Settings shows your
-        connection status. Passwords stay in your device’s Keychain and never sync.
+        Enter your server URL (pointing to an existing folder), username and password. Passwords stay
+        in your device’s Keychain and never sync.
       </p>
+      <Platform only="ios">
+        <p>
+          Tap <strong>Test Connection</strong> before switching; afterwards, Settings shows your
+          connection status.
+        </p>
+      </Platform>
+      <Platform only="mac">
+        <p>
+          Click <strong>Save</strong> beside a new password, then <strong>Sync Now</strong> to connect.
+          Any problem is shown beside it.
+        </p>
+      </Platform>
       <p>
         The server must support standard WebDAV methods—<code>PROPFIND</code>, <code>GET</code>,{' '}
         <code>HEAD</code>, <code>PUT</code>, <code>DELETE</code> and <code>MKCOL</code>—plus
@@ -179,16 +204,61 @@ export default function Page() {
         </p>
       </Callout>
 
+      <h3 id="removing-server-details">Removing server details</h3>
+      <p>
+        Turning sync off keeps your server details on the device, so you can turn it back on. To
+        remove them:
+      </p>
+      <Platform only="ios">
+        <ol>
+          <li>
+            If you are using WebDAV, switch to <strong>Local Only</strong> first and choose{' '}
+            <strong>Migrate</strong>, which keeps your library on the device.
+          </li>
+          <li>
+            Choose WebDAV again, clear the username and password, and tap{' '}
+            <strong>Test Connection</strong>.
+          </li>
+          <li>
+            Tap <strong>Cancel</strong>, whether or not it connects.
+          </li>
+        </ol>
+        <p>
+          “Could not connect to server” is expected. Any other error can mean the password is still
+          saved. To be sure an old password can’t be used, change it on the server. The server’s
+          address can be replaced but not cleared.
+        </p>
+      </Platform>
+      <Platform only="mac">
+        <p>
+          In Settings → Sync, choose <strong>Forget Sync Details…</strong>, then{' '}
+          <strong>Forget Details</strong>. This turns sync off and removes the folder or server
+          address, username and password from Settings. If the button is dimmed, some sources may be
+          only on the server, or a removal may still be waiting to sync. Set sync to that server if it
+          is off, choose <strong>Download All</strong> if it is offered, and let a sync finish first. That
+          is an ordinary sync, so anything deleted on another device is deleted here too.
+        </p>
+        <p>
+          Records of earlier syncs in your library can still name the server. Deleting the app
+          leaves the library too: it is in your home folder, under Library → Application Support →
+          Lamp Bible.
+        </p>
+      </Platform>
+      <p>
+        Copies already synced stay where they are. They can include the only copy of a source that one
+        of your Macs has <strong>put back on the server</strong>.
+      </p>
+
       <Platform only="ios">
         <h2>Switching method</h2>
         <p>When you change sync methods, Lamp asks what to do with your local library:</p>
         <ul>
           <li>
-            <strong>Migrate</strong> — keeps your local notes, writing, highlights, media and
-            settings, and merges them into the new location on the first sync without removing files
-            already on the server. Previously imported third-party modules stay installed on this
-            device, so re-import them if other devices need them. Migrating to Local Only keeps your
-            library on the device.
+            <strong>Migrate</strong> (<strong>Migrate &amp; Switch</strong>{' '}when you switch to
+            WebDAV) — keeps your library on this device, including modules you imported, and merges it
+            into the new location on the first sync. If you have used that location before, things you
+            deleted since can be removed there too. Migrating to
+            Local Only keeps your library on the device.
           </li>
           <li>
             <strong>Switch Only</strong> — starts fresh. After a second confirmation,{' '}
@@ -229,9 +299,15 @@ export default function Page() {
       </p>
       <p>
         Highlight sets merge highlight by highlight (adding missing highlights and honouring
-        recorded deletions), with the latest change winning for set and theme names. Settings,
-        reading completions and followed plans also merge individually, with the latest change
+        recorded deletions), with the latest change winning for set and theme names. Reading
+        completions and followed plans also merge individually, with the latest change
         winning—including unmarking a reading or unfollowing a plan.
+      </p>
+      <p>
+        Settings shared by all your devices, such as the default translation, merge one by one. If
+        you change one to different values on two devices before they sync, each keeps its own until
+        you set them the same. Settings shared only between Macs are taken together, and the newer
+        copy is kept.
       </p>
 
       <h2>Deletions</h2>
@@ -293,8 +369,9 @@ export default function Page() {
         </p>
         <p>
           Setting sync to <strong>Off</strong> pauses syncing while keeping your folder, server
-          address, username and password ready to reconnect. <strong>Forget Sync Details…</strong>{' '}
-          clears those details and turns sync off. Neither deletes files on your Mac or server.
+          address, username and password ready to reconnect. To clear them, see{' '}
+          <a href="#removing-server-details">Removing server details</a>. Neither deletes your
+          library on the Mac or the copy on the server.
         </p>
         <p>
           The Mac syncs slide decks (with their images), workspace companion documents and review
@@ -328,12 +405,16 @@ export default function Page() {
       <ul>
         <li>Use iCloud Drive or WebDAV to keep a copy on another device or server.</li>
         <li>
-          Back up the sync folder itself—iCloud Drive and most WebDAV servers support version
-          history or scheduled snapshots.
+          Back up the sync folder itself. Many WebDAV servers can keep earlier versions or scheduled
+          snapshots.
         </li>
         <li>
-          Periodically export notes and writing to Markdown so they remain readable in any text
-          editor.
+          Turn on the device’s own backup, such as Time Machine on a Mac, which can include Lamp’s
+          library.
+        </li>
+        <li>
+          Periodically export notes and writing to Markdown, so the text remains readable in any text
+          editor. <Link href="/docs/import-export#media">Most exports leave out images and audio</Link>.
         </li>
       </ul>
       <p>

@@ -60,7 +60,8 @@ export default function Page() {
 
       <h2>Import, export and sync</h2>
       <p>
-        Export a notes module as Markdown or import Markdown into any notes module. Exports
+        Export a notes module as Markdown, or import Markdown into a notes module you can edit (on the
+        Mac, into My Notes). An imported note replaces one you already have on the same verse. Exports
         contain text only, without pictures. See <Link href="/docs/import-export">Import &amp; export</Link>{' '}
         for the format.
       </p>
@@ -74,8 +75,8 @@ export default function Page() {
 
         <h3>Writing them</h3>
         <p>
-          Open the <Link href="/docs/reader">tool panel</Link> and switch it to Notes. The panel
-          shows the chapter note followed by verse notes in order. It scrolls with the reader, and{' '}
+          Open the <Link href="/docs/reader">tool panel</Link> and switch it to{' '}
+          <strong>My Notes</strong>, or another notes module you have. The panel shows the chapter note followed by verse notes in order. It scrolls with the reader, and{' '}
           <strong>Reader Tools</strong> in its header switches between notes modules.
         </p>
         <p>

@@ -123,7 +123,7 @@ export default function Page() {
 
         <h3>Importing</h3>
         <p>
-          <strong>+</strong> → <strong>Import Module</strong> accepts four kinds of import:
+          <strong>More</strong> → <strong>Import Module</strong> accepts four kinds of import:
         </p>
         <ul>
           <li>
@@ -155,7 +155,7 @@ export default function Page() {
 
         <h3>Creating</h3>
         <p>
-          <strong>+</strong> → <strong>Create New Module</strong> makes an empty notes module,
+          <strong>More</strong> → <strong>Create New Module</strong> makes an empty notes module,
           writing collection or highlight set. Highlight sets ask which translation they belong
           to, since <Link href="/docs/highlights">highlights are translation-specific</Link>. Modules
           can be renamed and their descriptions edited afterwards.
@@ -229,8 +229,9 @@ export default function Page() {
           </li>
         </ul>
         <p>
-          You can also double-click any <code>.lamp</code> or <code>.lampdeck</code> file in Finder
-          to open it in Lamp Bible.
+          You can also double-click a <code>.lamp</code> module or <code>.lampdeck</code> file in
+          Finder to open it in Lamp Bible. The Mac can’t open a writing file shared from an iPhone or
+          iPad.
         </p>
       </Platform>
 

@@ -61,19 +61,30 @@ export default function Page() {
       <h2>Reading time estimates</h2>
       <p>
         Every reading shows an estimated time: your words-per-minute setting applied to the actual
-        word count of the passage in your chosen translation. The default is 183 wpm, the average
-        adult rate for reading aloud; a <strong>Silent</strong> preset sets 238 wpm, and the slider
-        goes from 70 to 400. The same rate sets the pace of{' '}
-        <Link href="/docs/reader">read aloud</Link>.
+        word count of the passage in your chosen translation.
       </p>
+      <Platform only="ios">
+        <p>
+          The default is 183 wpm, the average adult rate for reading aloud; a <strong>Silent</strong>{' '}
+          preset sets 238 wpm, and the slider goes from 70 to 400. The same rate sets the pace of{' '}
+          <Link href="/docs/reader">read aloud</Link>.
+        </p>
+      </Platform>
+      <Platform only="mac">
+        <p>
+          Set the speed in Settings → Reading Plans, from 80 to 600 wpm. Read aloud has a speed of its
+          own.
+        </p>
+      </Platform>
 
       <h2 id="making-a-plan">Making your own plan</h2>
       <p>
         A new plan starts from the passages you want to read, such as <code>Matthew–John</code> or{' '}
-        <code>Psalms 1–41</code>, with <strong>Read Something Alongside</strong> for parallel
-        readings. Each part is spread over the plan or read at a set number of chapters a day. Set
+        <code>Psalms 1–41</code>. Use <strong>Read Something Alongside</strong> (
+        <strong>Add Another Reading</strong> on the Mac) for parallel readings. Each part is spread over the plan or read at a set number of chapters a day. Set
         the duration, start date and days off; if every part has a daily pace, choose{' '}
-        <strong>Until Read Through</strong> instead of a fixed duration. With Apple Intelligence
+        <strong>Until Read Through</strong> (<strong>Until it has been read once</strong> on the Mac)
+        instead of a fixed duration. With Apple Intelligence
         and <strong>Show AI Features</strong> on, you can describe the plan instead — “the Gospels
         in a month, weekdays only” — and the model on the device fills the form in.
       </p>
@@ -85,16 +96,25 @@ export default function Page() {
       <h2>Quizzes</h2>
       <p>
         Quiz modules add age-graded questions to plan readings. The bundled quiz has five questions
-        per reading for each of five age groups, from young children to adults. Select a group
-        under <strong>Questions For</strong>; Lamp remembers your choice.
+        per reading for each of five age groups, from young children to adults. Choose a group and
+        Lamp remembers it. There is no scoring.
       </p>
-      <p>
-        Each question has a theme and passage cards. Swipe between cards or choose{' '}
-        <strong>Read in Context</strong> to open a passage. <strong>Show Answer</strong> reveals the
-        answer; <strong>Next Question</strong> advances. There is no scoring. The menu offers{' '}
-        <strong>Always Show Answers</strong> and read aloud. If no questions are available for the
-        selected group, Lamp suggests another.
-      </p>
+      <Platform only="ios">
+        <p>
+          Select a group under <strong>Questions For</strong>. Each question has a theme and passage
+          cards. Swipe between cards or choose <strong>Read in Context</strong> to open a passage.{' '}
+          <strong>Show Answer</strong> reveals the answer; <strong>Next Question</strong> advances.
+          The menu offers <strong>Always Show Answers</strong> and read aloud. If no questions are
+          available for the selected group, Lamp suggests another.
+        </p>
+      </Platform>
+      <Platform only="mac">
+        <p>
+          Choose from the <strong>Age Group</strong> menu. The questions are listed together, each
+          with a link to its passage; <strong>Reveal Answer</strong> shows an answer, and{' '}
+          <strong>Show Answers by Default</strong> shows them all. A question can also be read aloud.
+        </p>
+      </Platform>
 
       <Platform only="ios">
         <h2>On iPhone and iPad</h2>

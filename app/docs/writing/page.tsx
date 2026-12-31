@@ -127,8 +127,9 @@ export default function Page() {
         <h3>Asking the assistant</h3>
         <p>
           With AI features enabled and your device{' '}
-          <Link href="/docs/ai#paired-devices">paired with a Mac</Link>, tap the speech-bubble
-          button in the bottom bar to open <strong>Ask the Assistant</strong>. Lamp syncs your
+          <Link href="/docs/ai#paired-devices">paired with a Mac</Link> that syncs the same library,
+          tap the speech-bubble button in the bottom bar to open{' '}
+          <strong>Ask the Assistant</strong>. Lamp syncs your
           latest edits to your Mac, sends your question and selected text to the writing assistant
           (tap the header row to choose provider, model and effort), and brings edits back on the
           next sync.
@@ -247,14 +248,19 @@ export default function Page() {
           <strong>Share Writing File</strong> exports a single document via the share sheet as a{' '}
           <code>.lamp</code> file—automatically packaged as plain JSON if text-only, or a ZIP
           bundle when it includes images or audio. <strong>Share as Markdown</strong> exports text
-          only. Opening a shared <code>.lamp</code> file previews it and lets you choose a target
-          collection.
+          only. Opening a shared <code>.lamp</code> file on an iPhone or iPad previews it and lets
+          you choose a target collection.
+        </p>
+        <p>
+          Lamp Bible on the Mac can’t open a file made with Share Writing File. To work on the same
+          piece there, <Link href="/docs/sync">sync</Link> your library, or share it as Markdown and
+          import the text.
         </p>
 
         <Callout title="Markdown collection export">
           <p>
-            Export entire collections to Markdown (one file per document with a media folder, or one
-            combined file). See <Link href="/docs/import-export">Import &amp; export</Link>.
+            Export entire collections to Markdown: one file per document with a media folder, or one
+            combined file of text. See <Link href="/docs/import-export">Import &amp; export</Link>.
           </p>
         </Callout>
 
@@ -269,11 +275,11 @@ export default function Page() {
       <Platform only="mac">
         <h2>On the Mac</h2>
         <p>
-          Press <strong>Edit</strong> (⇧⌘E) to edit a document in place while the sidebar collapses;
-          click <strong>Done</strong> (or press ⇧⌘E again) to return to the list. The document list
-          stays beside the editor until you open the Assistant, when it collapses behind{' '}
-          <strong>List</strong>. Press ⇧⌘N for a new document. Each document edits in one place at
-          a time, bringing its open editor forward if opened again.
+          Choose a document in the <strong>Writing</strong> list and it opens in the editor, ready to
+          type. The list stays beside it until you open the Assistant or the window is narrow; then{' '}
+          <strong>List</strong> brings it back. Press ⇧⌘N for a new document. A document can also have
+          a window of its own, where <strong>Done</strong> (⇧⌘E) finishes editing. Each document edits
+          in one place at a time.
         </p>
         <p>Beyond the iPhone and iPad features, the Mac editor adds:</p>
         <ul>
@@ -327,19 +333,20 @@ export default function Page() {
           <strong>Sort and Group</strong>, showing an excerpt, date and reading time per row.
         </p>
         <p>
-          The read-only preview renders formatted prose with footnotes, clickable web/email links, a
-          metadata bar and a file menu to read <strong>Main Prose</strong> or any companion file in
-          place (press ⌘F to search). Toolbar controls step between documents, open the editor,
-          share Markdown, adjust text appearance, toggle <strong>Hide Writing List</strong> or enter{' '}
-          <strong>Present</strong> mode full screen.
+          Writing in a read-only module, or a document you are editing in another window, opens in
+          a read-only preview instead. It shows formatted prose with footnotes, clickable web/email
+          links, a metadata bar and a file menu to read <strong>Main Prose</strong> or any companion
+          file in place (press ⌘F to search). Its controls step between documents, pin or share the
+          document, adjust text appearance or enter <strong>Present</strong> mode full screen.
         </p>
         <p>
           If a newer version syncs from another device while a document is open, Lamp updates it
           immediately unless you have unsaved edits—in which case your edits are preserved in a
           separate copy (“<em>title</em> (your edits)”) accessible via{' '}
-          <strong>Open Your Edits</strong> in the status bar. Export individual documents as{' '}
-          <code>.lamp</code> from their menu, or collections as Markdown from Modules. Deleting a
-          document also deletes its linked slide decks (listed before confirmation).
+          <strong>Open Your Edits</strong> in the status bar. Export a document in My Writing as{' '}
+          <code>.lamp</code> from its menu, or any collection as Markdown from Modules. Both have the
+          text only, <Link href="/docs/import-export#media">without images and audio</Link>. Deleting
+          a document also deletes its linked slide decks (listed before confirmation).
         </p>
       </Platform>
     </DocPage>

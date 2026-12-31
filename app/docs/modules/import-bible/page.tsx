@@ -17,7 +17,7 @@ export default function Page() {
     >
       <h2>Where to start</h2>
       <p>
-        Go to Settings → Modules → Manager → <strong>+</strong> → Import Module →{' '}
+        Go to Settings → <strong>Module Manager</strong> → <strong>More</strong> → Import Module →{' '}
         <strong>Import a Bible</strong>, and choose a file, a folder or a zip from Files.
         {' '}On a Mac, open <strong>Import or Create Content</strong> (⇧⌘M) and choose{' '}
         <strong>Import a Bible</strong>.{' '}

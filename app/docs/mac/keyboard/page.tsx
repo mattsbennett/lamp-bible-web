@@ -39,9 +39,9 @@ export default function Page() {
       <h2>Moving through scripture</h2>
       <Keys
         rows={[
-          ['Previous / next chapter (or plan reading)', '⌘[ / ⌘]'],
-          ['Previous / next book', '⇧⌘[ / ⇧⌘]'],
-          ['Back / forward in reading history', '⌥⌘[ / ⌥⌘]'],
+          ['Previous / next chapter (or plan reading)', '⌥⌘← / ⌥⌘→'],
+          ['Previous / next book of the Bible', '⌥⇧⌘← / ⌥⇧⌘→'],
+          ['Back / forward in reading history', '⌘[ / ⌘]'],
           ['Go to a passage, or search', '⌘L'],
           ['Go to Anything', '⌘K'],
           ['Larger / smaller text', '⌘+ / ⌘−'],
@@ -52,8 +52,8 @@ export default function Page() {
       <Keys
         rows={[
           ['New tab, in the reader or Search', '⌘T'],
-          ['Next / previous tab', '⌃Tab / ⌃⇧Tab'],
-          ['New reader window', '⌥⌘N'],
+          ['Next / previous tab', '⇧⌘] / ⇧⌘[, or ⌃Tab / ⌃⇧Tab'],
+          ['New reader window', '⌘N'],
         ]}
       />
 
@@ -75,13 +75,14 @@ export default function Page() {
       <Keys
         rows={[
           ['New writing', '⇧⌘N'],
-          ['Edit the writing / done editing', '⇧⌘E'],
+          ['Open a writing', '⌘O'],
+          ['Done editing, in a writing’s own window', '⇧⌘E'],
           ['Previous / next writing', '⌥⌘← / ⌥⌘→'],
           ['Save now', '⌘S'],
           ['Close the tab, while more than one shows', '⌘W'],
           ['Bold / italic / underline / strikethrough', '⌘B / ⌘I / ⌘U / ⇧⌘X'],
           ['Find / find and replace', '⌘F / ⌥⌘F'],
-          ['New presentation deck', '⌥⇧⌘N'],
+          ['New deck', '⌥⇧⌘N'],
           ['Delete the selected slide, in Slide Studio’s slide list', 'Delete'],
         ]}
       />
@@ -89,7 +90,7 @@ export default function Page() {
       <h2>Library and books</h2>
       <Keys
         rows={[
-          ['Install module / import personal study data', '⌘O / ⌥⌘O'],
+          ['Import personal study data', '⌥⌘O'],
           ['Import or Create Content', '⇧⌘M'],
           ['Previous / next section in a book', '⌥⌘← / ⌥⌘→'],
         ]}
