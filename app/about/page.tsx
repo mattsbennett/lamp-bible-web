@@ -87,8 +87,8 @@ export default function About() {
             </p>
             <p>
               On the Mac, when you ask Reader Chat or a writing agent about a doctrine, or when a
-              writing makes a doctrinal claim, the assistant starts from the matching article’s
-              conclusion. It cites the article by its
+              writing makes a doctrinal claim, the assistant is told to start from the matching
+              article’s conclusion, unless you’ve hidden Bible Teaching from it. It cites the article by its
               title, never as what “Lamp teaches”. To call a conclusion wrong or weak, it has to offer
               a reading that accounts for every passage the article rests on, stays consistent with
               the other articles, contradicts no scripture and answers the article’s own reasons;
@@ -201,8 +201,8 @@ export default function About() {
                 because the marks sync, you can review them on your iPhone or iPad too.
               </li>
               <li>
-                On doctrine, the assistant answers from scripture and from Bible Teaching’s articles,
-                and shows you the passages.
+                On doctrine, the assistant is told to answer from scripture and from Bible Teaching’s
+                articles, and to show you the passages.
               </li>
             </ul>
             <p>
