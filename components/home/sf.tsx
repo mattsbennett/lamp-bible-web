@@ -221,6 +221,13 @@ export const sf: Record<string, (p: P) => ReactNode> = {
       <path d="M18.5 8.5h2a1 1 0 0 1 1 1V16a1 1 0 0 1-1 1H19v3l-3.5-3h-5" />
     </S>
   ),
+  /** plus.bubble: New Chat. */
+  plusBubble: (p) => (
+    <S {...p}>
+      <path d="M5 4h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-7.5L7 20.5V17H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z" />
+      <path d="M12 7.3v6.4M8.8 10.5h6.4" />
+    </S>
+  ),
   /** bubble.left.and.text.bubble.right: the writing's Ask the Assistant. */
   bubblesText: (p) => (
     <S {...p}>

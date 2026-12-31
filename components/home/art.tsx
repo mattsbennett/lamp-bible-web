@@ -1947,7 +1947,7 @@ export function AgentWorkspaceArt() {
               </span>
               {/* Its trailing buttons, as setupHeader has them: Full Access… and New Chat. */}
               <Sym name="lockShield" className={`ml-auto h-[11px] w-[11px] shrink-0 ${label2}`} />
-              <Sym name="squareAndPencil" className={`h-[10px] w-[10px] shrink-0 ${label2}`} />
+              <Sym name="plusBubble" className={`h-[11px] w-[11px] shrink-0 ${label2}`} />
             </div>
             <div className={`space-y-[6px] border-b ${sep} px-[9px] py-[7px] text-[9px]`}>
               <div className="flex items-center gap-[8px]">

@@ -232,6 +232,14 @@ export default function Page() {
           chats are discarded). Reader Chat stays on your Mac and does not sync, though a{' '}
           <a href="#paired-devices">paired iPhone or iPad</a> can view and continue it.
         </p>
+        <p>
+          To see all your chats, choose <strong>Chats</strong> in the sidebar. It lists reader and
+          writing chats together, with a filter for each. Clicking a writing chat opens its writing.
+          To delete several reader chats at once, click <strong>Select</strong>, or hold Command or
+          Shift as you click. While you are selecting, the <strong>Select</strong> menu can also
+          choose every reader chat in the list that hasn’t been used for a set time.
+          Deleted chats go to the Trash.
+        </p>
         <p id="start-writing">
           Click <strong>Start a Writing</strong> in the chat header (or right-click a question and
           choose <strong>Start a Writing from Here…</strong>) to create a new document with the
