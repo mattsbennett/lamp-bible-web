@@ -232,7 +232,7 @@ export default function About() {
             <ul>
               <li>
                 AI is off until you turn it on, and Lamp Bible doesn’t sell AI or run an AI service. On
-                the Mac you connect a plan you already have, and on iPhone and iPad, Apple Intelligence
+                the Mac you connect a plan or account you already have, and on iPhone and iPad, Apple Intelligence
                 drafts reading plans on the device.
               </li>
               <li>
