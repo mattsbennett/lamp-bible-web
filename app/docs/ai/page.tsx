@@ -508,9 +508,9 @@ export default function Page() {
         </li>
       </ol>
       <p>
-        The Chat panel lists your Mac’s reader and writing chats, or starts a new chat attached to
-        your current verse and translation. Replies stream with full Markdown formatting and a stop
-        button. Chats linked to a read-only module document are read-only. Use{' '}
+        The reader’s Chat panel lists your Mac’s reader chats, or starts a new chat attached to your
+        current verse and translation. To chat about a writing you can edit, open it and tap the chat button at the
+        bottom of the screen. Replies stream with full Markdown formatting and a stop button. Chats linked to a read-only module document are read-only. Use{' '}
         <strong>Choose Another Mac</strong> or <strong>Forget This Mac</strong> to switch pairings
         (or <strong>Forget</strong> on the Mac).
       </p>

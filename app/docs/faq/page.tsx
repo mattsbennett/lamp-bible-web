@@ -103,9 +103,9 @@ export default function Page() {
       <h2>Can I use AI chat on iPhone or iPad?</h2>
       <p>
         Yes, through your Mac. Pair your iPhone or iPad with Lamp Bible on the Mac so the reader’s
-        Chat panel can view, continue and start Mac chats, choose provider and model, and ask a
-        document’s writing assistant—at home or over Tailscale. Chats run on the Mac using the
-        providers you sign in to there. See{' '}
+        Chat panel can view, continue and start Mac chats, and choose provider and model—at home or
+        over Tailscale. A writing you can edit has its own chat button for its assistant. Chats run
+        on the Mac using the providers you sign in to there. See{' '}
         <Link href="/docs/ai#paired-devices">Chats from iPhone and iPad</Link>.
       </p>
 
