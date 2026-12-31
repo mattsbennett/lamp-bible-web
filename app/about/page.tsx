@@ -86,9 +86,9 @@ export default function About() {
               it.
             </p>
             <p>
-              On the Mac, when Bible Teaching is installed and the assistant can read your modules, it
-              starts from the matching article’s conclusion when you ask Reader Chat or a writing agent
-              about a doctrine, or when a writing makes a doctrinal claim. It cites the article by its
+              On the Mac, when you ask Reader Chat or a writing agent about a doctrine, or when a
+              writing makes a doctrinal claim, the assistant starts from the matching article’s
+              conclusion. It cites the article by its
               title, never as what “Lamp teaches”. To call a conclusion wrong or weak, it has to offer
               a reading that accounts for every passage the article rests on, stays consistent with
               the other articles, contradicts no scripture and answers the article’s own reasons;
@@ -131,6 +131,17 @@ export default function About() {
                 Markdown.
               </li>
             </ul>
+            <p>
+              And Lamp Bible is free. It always will be, and it will never have paid content or paid
+              features. I’ve tried to follow the instruction Jesus gave the twelve when he sent them
+              out:
+            </p>
+            <figure className="quote">
+              <blockquote>
+                <p>“Freely you have received; freely give.”</p>
+              </blockquote>
+              <figcaption>Matthew 10:8</figcaption>
+            </figure>
 
             <h2 id="ai-as-a-tool">AI as a tool</h2>
             <p>
@@ -150,9 +161,10 @@ export default function About() {
             </figure>
             <p>
               The king had a point, I think, about what happens to our minds when we stop using them.
-              In a trial published in 2025, nearly a thousand high-school students practised maths with
-              an AI tutor built on GPT-4. Those who had unrestricted access to it scored 17% lower once
-              it was taken away for the exam.
+              In a trial published in 2025, nearly a thousand high-school students practised maths,
+              some of them with an AI tutor built on GPT-4. Those who had unrestricted access to it
+              scored 17% lower on the exam, taken without it, than students who had practised without
+              AI.
               Students whose version gave hints rather than answers did about as well as those who
               never had it, which suggests the harm came from letting the AI do the work.
               <sup>1</sup>
@@ -189,8 +201,8 @@ export default function About() {
                 because the marks sync, you can review them on your iPhone or iPad too.
               </li>
               <li>
-                On doctrine, the assistant answers from scripture, and from Bible Teaching’s articles
-                when you have it installed, and shows you the passages.
+                On doctrine, the assistant answers from scripture and from Bible Teaching’s articles,
+                and shows you the passages.
               </li>
             </ul>
             <p>
