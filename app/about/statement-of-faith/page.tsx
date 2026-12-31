@@ -71,6 +71,7 @@ function ClauseItem({ clause, named }: { clause: Clause; named?: boolean }) {
             <References refs={clause.refs} />
           </p>
         )}
+        {clause.note && <p className="mt-1.5 text-[0.8rem] leading-relaxed text-muted">{clause.note}</p>}
       </div>
     </li>
   )
@@ -83,7 +84,7 @@ function ClauseItem({ clause, named }: { clause: Clause; named?: boolean }) {
 function NumberedItem({ item }: { item: Clause }) {
   return (
     <li className="grid grid-cols-[2rem_minmax(0,1fr)] gap-x-3 sm:grid-cols-[4.5rem_minmax(0,1fr)] sm:gap-x-5">
-      <span className="pt-[0.1rem] text-right text-sm tabular-nums text-faint">{item.label}</span>
+      <span className="pt-[0.1rem] text-right text-sm tabular-nums text-muted">{item.label}</span>
       <div className="min-w-0">
         <p className="leading-relaxed">
           <Words text={item.text} />
@@ -129,8 +130,8 @@ export default function StatementOfFaith() {
           </header>
 
           <nav aria-label="Parts of the statement" className="mt-8 rounded-2xl border border-line bg-sunken p-5 sm:p-6">
-            <p className="text-xs font-semibold uppercase tracking-wider text-faint">Contents</p>
-            <ol className="mt-3 space-y-2">
+            <p className="text-xs font-semibold uppercase tracking-wider text-muted">Contents</p>
+            <ol role="list" className="mt-3 space-y-2">
               {parts.map((part) => (
                 <li key={part.id} className="flex flex-wrap items-baseline gap-x-3 gap-y-0.5">
                   <a href={`#${part.id}`} className="font-medium text-accent underline-offset-4 hover:underline">
@@ -144,7 +145,7 @@ export default function StatementOfFaith() {
 
           <section aria-labelledby="truth-to-be-received" className="mt-12">
             <PartHeading id="truth-to-be-received">Truth to be received</PartHeading>
-            <ol className="mt-8 space-y-7">
+            <ol role="list" className="mt-8 space-y-7">
               <ClauseItem clause={foundation} named />
               {truthToBeReceived.map((clause) => (
                 <ClauseItem key={clause.label} clause={clause} />
@@ -154,7 +155,7 @@ export default function StatementOfFaith() {
 
           <section aria-labelledby="doctrines-to-be-rejected" className="mt-16">
             <PartHeading id="doctrines-to-be-rejected">Doctrines to be rejected</PartHeading>
-            <ol className="mt-8 space-y-3">
+            <ol role="list" className="mt-8 space-y-3">
               {doctrinesToBeRejected.map((item) => (
                 <NumberedItem key={item.label} item={item} />
               ))}
@@ -163,7 +164,7 @@ export default function StatementOfFaith() {
 
           <section aria-labelledby="commandments-of-christ" className="mt-16">
             <PartHeading id="commandments-of-christ">The commandments of Christ</PartHeading>
-            <ol className="mt-8 space-y-3">
+            <ol role="list" className="mt-8 space-y-3">
               {commandmentsOfChrist.map((item) => (
                 <NumberedItem key={item.label} item={item} />
               ))}

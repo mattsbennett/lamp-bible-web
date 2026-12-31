@@ -64,13 +64,15 @@ export default function About() {
               makes the same point. If a clause is wrong, the way to show it is from scripture, and I’m
               always glad to talk about it.
             </p>
-            <blockquote>
-              <p>
-                “Make every effort to present yourself approved to God, an unashamed workman who
-                accurately handles the word of truth.”
-              </p>
-              <footer>2 Timothy 2:15</footer>
-            </blockquote>
+            <figure className="quote">
+              <blockquote>
+                <p>
+                  “Make every effort to present yourself approved to God, an unashamed workman who
+                  accurately handles the word of truth.”
+                </p>
+              </blockquote>
+              <figcaption>2 Timothy 2:15</figcaption>
+            </figure>
 
             <h2 id="bible-teaching">Bible Teaching</h2>
             <p>
@@ -89,7 +91,8 @@ export default function About() {
             <p>
               That’s how Lamp Bible’s AI features treat it. On the Mac, when you ask Reader Chat or a
               writing agent about a doctrine, or a writing makes a doctrinal claim, the assistant starts
-              from the matching article’s conclusion. It cites the article by its title, never as what
+              from the matching article’s conclusion, when Bible Teaching is installed and the assistant
+              can read your modules. It cites the article by its title, never as what
               “Lamp teaches”. It may call a conclusion wrong or weak only if it offers a reading that
               accounts for every passage the article rests on, stays consistent with the other
               articles, contradicts no scripture, and answers the article’s own reasons. Without that,
@@ -142,14 +145,16 @@ export default function About() {
               quoted the story Plato told nearly two and a half thousand years ago, of an Egyptian king
               who was shown the newly invented art of writing. The king was not impressed:
             </p>
-            <blockquote>
-              <p>
-                “this discovery of yours will create forgetfulness in the learners’ souls, because they
-                will not use their memories… they will appear to be omniscient and will generally know
-                nothing; they will be tiresome company, having the show of wisdom without the reality.”
-              </p>
-              <footer>Plato, <em>Phaedrus</em> 275a, translated by Benjamin Jowett</footer>
-            </blockquote>
+            <figure className="quote">
+              <blockquote>
+                <p>
+                  “this discovery of yours will create forgetfulness in the learners’ souls, because they
+                  will not use their memories… they will appear to be omniscient and will generally know
+                  nothing; they will be tiresome company, having the show of wisdom without the reality.”
+                </p>
+              </blockquote>
+              <figcaption>Plato, <em>Phaedrus</em> 275a, translated by Benjamin Jowett</figcaption>
+            </figure>
             <p>
               Plato’s king states what recent studies show, that our minds weaken when we stop using
               them. In a 2025 trial with nearly a thousand high-school students, those who practised
@@ -158,13 +163,15 @@ export default function About() {
               who never had it. The harm came from letting the AI do the work.<sup>1</sup>
             </p>
             <p>C. S. Lewis made a deeper point in 1943:</p>
-            <blockquote>
-              <p>
-                “Each new power won by man is a power over man as well. Each advance leaves him weaker as
-                well as stronger.”
-              </p>
-              <footer>C. S. Lewis, <em>The Abolition of Man</em>, chapter 3</footer>
-            </blockquote>
+            <figure className="quote">
+              <blockquote>
+                <p>
+                  “Each new power won by man is a power over man as well. Each advance leaves him weaker as
+                  well as stronger.”
+                </p>
+              </blockquote>
+              <figcaption>C. S. Lewis, <em>The Abolition of Man</em>, chapter 3</figcaption>
+            </figure>
             <p>
               So in Lamp Bible, AI is there to help you study, never to study for you, and you stay in
               charge of it.
@@ -175,7 +182,10 @@ export default function About() {
                 Mac you connect a plan you already have, and on iPhone and iPad, Apple Intelligence
                 drafts reading plans on the device.
               </li>
-              <li>Reader Chat can read your library, but it can’t change anything in it.</li>
+              <li>
+                Reader Chat can read your library but can’t edit anything in it. If you allow it, it can
+                start a new writing from a conversation.
+              </li>
               <li>
                 When an assistant edits your writing, Lamp can mark every passage it changed until
                 you’ve reviewed it. You can step through the changes, compare a passage with its
@@ -192,13 +202,15 @@ export default function About() {
               No machine will ever be wise, and no amount of knowledge will make us wise either.
               Scripture puts wisdom somewhere else:
             </p>
-            <blockquote>
-              <p>
-                “Behold, the fear of the Lord, that is wisdom, and to turn away from evil is
-                understanding.”
-              </p>
-              <footer>Job 28:28</footer>
-            </blockquote>
+            <figure className="quote">
+              <blockquote>
+                <p>
+                  “Behold, the fear of the Lord, that is wisdom, and to turn away from evil is
+                  understanding.”
+                </p>
+              </blockquote>
+              <figcaption>Job 28:28</figcaption>
+            </figure>
 
             <h2 id="get-in-touch">Get in touch</h2>
             <p>

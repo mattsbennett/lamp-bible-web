@@ -1,8 +1,9 @@
 /**
  * The Birmingham Amended Statement of Faith, as the traditional printed booklet gives it ("A
  * Statement of the Doctrines forming the Christadelphian Basis of Fellowship"): its wording,
- * capitals, punctuation, numbering and proof references. One entry departs from it, by the
- * owner's choice: doctrine to be rejected no. 22 is reworded, and its note gives the printed text.
+ * capitals, punctuation, numbering and proof references. A few entries depart from it, by the
+ * owner's choice, where a word's meaning has shifted or now offends: clauses XII and XXI, doctrines
+ * to be rejected nos. 22 and 35, and commandment 39. Each carries a note giving the printed text.
  *
  * The booklet joins a clause to its references with a dash ("…all that in them is.—Isaiah
  * 40:13-25; …"). Here `text` is the clause up to that dash and `refs` what follows it. A
@@ -83,8 +84,9 @@ export const truthToBeReceived: Clause[] = [
   },
   {
     label: 'XII',
-    text: 'That for delivering this message, he was put to death by the Jews and Romans, who were, however, but instruments in the hands of God, for the doing of that which He had determined before to be done, viz., the condemnation of sin in the flesh, through the offering of the body of Jesus once for all, as a propitiation to declare the righteousness of God, as a basis for the remission of sins. All who approach God through this crucified, but risen, representative of Adam’s disobedient race, are forgiven. Therefore, by a figure, his blood cleanseth from sin.',
+    text: 'That for delivering this message, he was put to death by the Jews and Romans, who were, however, but instruments in the hands of God, for the doing of that which He had determined before to be done, namely, the condemnation of sin in the flesh, through the offering of the body of Jesus once for all, as a propitiation to declare the righteousness of God, as a basis for the remission of sins. All who approach God through this crucified, but risen, representative of Adam’s disobedient race, are forgiven. Therefore, by a figure, his blood cleanseth from sin.',
     refs: 'Luke 19:47; 20:1-16; John 11:45-53; Acts 10:38,39; 13:26-29; 4:27,28; Romans 8:3; Hebrews 10:10; Acts 13:38; 1 John 1:7; John 14:6; Acts 4:12; 1 Peter 3:18; 2:24; Hebrews 9:14; 7:27; 9:26-28; Galatians 1:4; Romans 3:25; 15:8; Galatians 3:21,22; 2:21; 4:4,5; Hebrews 9:15; Luke 22:20; 24:26,46,47; Matthew 26:28.',
+    note: 'The printed text has “viz.” where this page has “namely”.',
   },
   {
     label: 'XIII',
@@ -127,8 +129,9 @@ export const truthToBeReceived: Clause[] = [
   },
   {
     label: 'XXI',
-    text: 'That the kingdom which he will establish will be the kingdom of Israel restored, in the territory it formerly occupied, viz., the land bequeathed for an everlasting possession to Abraham and his seed (the Christ) by covenant.',
+    text: 'That the kingdom which he will establish will be the kingdom of Israel restored, in the territory it formerly occupied, namely, the land bequeathed for an everlasting possession to Abraham and his seed (the Christ) by covenant.',
     refs: 'Micah 4:6-8; Amos 9:11,15; Ezekiel 37:21,22; Jeremiah 23:3-8; Genesis 13:14-17; Hebrews 11:8,9; Galatians 3:16; Leviticus 26:42; Micah 7:20.',
+    note: 'The printed text has “viz.” where this page has “namely”.',
   },
   {
     label: 'XXII',
@@ -180,6 +183,7 @@ export const truthToBeReceived: Clause[] = [
 /** Notes on the doctrines to be rejected, by number. */
 const notes: Record<number, string> = {
   22: 'The traditional printed text reads: That “heathens”, idiots, pagans, and very young children will be saved. This page uses a modern rewording of the same doctrine.',
+  35: 'The traditional printed text reads: That we are at liberty to serve in the army, or as police constables, take part in politics, or recover debts by legal coercion. This page uses a modern rewording that names the services meant.',
 }
 
 export const doctrinesToBeRejected: Clause[] = [
@@ -219,8 +223,15 @@ export const doctrinesToBeRejected: Clause[] = [
   'That some meats are to be refused on the score of uncleanness.',
   'That the English are the ten tribes of Israel, whose prosperity is a fulfilment of the promises made concerning Ephraim.',
   'That marriage with an unbeliever is lawful.',
-  'That we are at liberty to serve in the army, or as police constables, take part in politics, or recover debts by legal coercion.',
+  // The owner's choice: christadelphia.org's modern wording of the services, kept as one entry so
+  // the numbering stays the booklet's.
+  'That we are at liberty to serve in the army, navy, police force, or any service whatsoever requiring the oath of allegiance or use of force, take part in politics, or recover debts by legal coercion.',
 ].map((text, index) => ({ label: String(index + 1), text, note: notes[index + 1] }))
+
+/** Notes on the commandments, by number. */
+const commandmentNotes: Record<number, string> = {
+  39: 'The printed text ends “courteous and manly”. This page uses a modern rewording.',
+}
 
 export const commandmentsOfChrist: Clause[] = (
   [
@@ -262,7 +273,8 @@ export const commandmentsOfChrist: Clause[] = (
     ['Be sober, grave, sincere, temperate', 'Titus 2:2; Philippians 4:5; 1 Peter 1:13; 5:8'],
     ['Speak the truth every man with his neighbour: put away all lying', 'Ephesians 4:25'],
     ['Whatsoever ye do, do it heartily as unto the Lord, and not unto men', 'Colossians 3:23'],
-    ['Be watchful, vigilant, brave, joyful, courteous and manly', '1 Corinthians 16:13; Philippians 4:4; 1 Thessalonians 5:6-10'],
+    // The owner's choice: christadelphia.org's modern wording, with a note giving the booklet's.
+    ['Be watchful, vigilant, brave, joyful, courteous, and strong', '1 Corinthians 16:13; Philippians 4:4; 1 Thessalonians 5:6-10'],
     ['Be clothed with humility: be patient toward all', 'Colossians 3:12; Romans 12:12'],
     ['Follow peace with all men', 'Hebrews 12:14'],
     ['Sympathise in the joys and sorrows of others', 'Romans 12:15'],
@@ -278,4 +290,4 @@ export const commandmentsOfChrist: Clause[] = (
     ['Be holy in all manner of conversation', '1 Peter 1:15,16'],
     ['Give no occasion to the adversary to speak reproachfully', '1 Timothy 5:14'],
   ] as const
-).map(([text, refs], index) => ({ label: String(index + 1), text, refs }))
+).map(([text, refs], index) => ({ label: String(index + 1), text, refs, note: commandmentNotes[index + 1] }))
