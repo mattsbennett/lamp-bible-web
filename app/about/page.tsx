@@ -199,9 +199,11 @@ export default function About() {
               Plato’s king states what that trial suggests, that our minds weaken when we stop using
               them.
               On writing in particular, though, scripture draws a line between the words of men and the
-              word of God. Ecclesiastes ends by describing the anthologies of the masters as “firmly
-              embedded nails driven by a single Shepherd”, and then warns, “There is no end to the
-              making of many books, and much study wearies the body” (Ecclesiastes 12:11–12). Paul
+              word of God. Ecclesiastes ends by speaking of the words of the wise as “given by one
+              Shepherd” (Ecclesiastes 12:11, ESV), and that Shepherd is God, the “Shepherd of Israel”
+              (Psalm 80:1). Then the Preacher warns, “My son, beware of anything beyond these. Of making
+              many books there is no end, and much study is a weariness of the flesh” (Ecclesiastes
+              12:12, ESV). Paul
               tells Timothy that “all Scripture is God-breathed”, and that the Holy Scriptures “are able
               to make you wise for salvation through faith in Christ Jesus” (2 Timothy 3:15–16).
             </p>
@@ -263,7 +265,14 @@ export default function About() {
             </p>
 
             <p className="text-sm text-muted">
-              Scripture quotations are from the Berean Standard Bible.
+              Unless otherwise indicated, scripture quotations are from the Berean Standard Bible.
+            </p>
+            <p className="text-sm text-muted">
+              Scripture quotations marked (ESV) are from the ESV® Bible (The Holy Bible, English
+              Standard Version®), © 2001 by Crossway, a publishing ministry of Good News Publishers.
+              ESV Text Edition: 2025. The ESV text may not be quoted in any publication made available
+              to the public by a Creative Commons license. The ESV may not be translated in whole or in
+              part into any other language. Used by permission. All rights reserved.
             </p>
             <p className="text-sm text-muted">
               1. Kai Williams, “OpenAI’s math breakthrough played to AI’s strengths,”{' '}
