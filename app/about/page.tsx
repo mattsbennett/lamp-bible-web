@@ -150,8 +150,9 @@ export default function About() {
             </figure>
             <p>
               The king had a point, I think, about what happens to our minds when we stop using them.
-              In a 2025 trial with nearly a thousand high-school students, those who practised maths with
-              unrestricted access to ChatGPT scored 17% lower once it was taken away for the exam.
+              In a trial published in 2025, nearly a thousand high-school students practised maths with
+              an AI tutor built on GPT-4. Those who had unrestricted access to it scored 17% lower once
+              it was taken away for the exam.
               Students whose version gave hints rather than answers did about as well as those who
               never had it, which suggests the harm came from letting the AI do the work.
               <sup>1</sup>
@@ -188,8 +189,8 @@ export default function About() {
                 because the marks sync, you can review them on your iPhone or iPad too.
               </li>
               <li>
-                On doctrine, the assistant answers from scripture and from Bible Teaching’s articles,
-                and shows you the passages.
+                On doctrine, the assistant answers from scripture, and from Bible Teaching’s articles
+                when you have it installed, and shows you the passages.
               </li>
             </ul>
             <p>
