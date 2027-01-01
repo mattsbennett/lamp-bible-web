@@ -177,7 +177,7 @@ export default function About() {
               the gospel as I understand it.
               But his reason is mine: he would “put up with anything rather than hinder the gospel of
               Christ” (1 Corinthians 9:12), and I don’t want a price to stand between anyone and the
-              Bible. Paul also says that “those who preach the gospel should receive their living from
+              Bible. Paul also writes that “those who preach the gospel should receive their living from
               the gospel” (1 Corinthians 9:14), so I’m not saying all Bible study software or resources
               should be free. It’s a decision I’ve made for mine.
             </p>
