@@ -16,7 +16,7 @@ const sections = [
   { id: 'what-i-believe', title: 'What I believe' },
   { id: 'bible-teaching', title: 'Bible Teaching' },
   { id: 'why-i-made-lamp-bible', title: 'Why I made Lamp Bible' },
-  { id: 'ai-as-a-tool', title: 'AI as a tool' },
+  { id: 'ai-as-a-tool', title: 'AI as a tool for Bible study' },
   { id: 'get-in-touch', title: 'Get in touch' },
 ]
 
@@ -178,7 +178,7 @@ export default function About() {
               should be free. It’s a decision I’ve made for mine.
             </p>
 
-            <h2 id="ai-as-a-tool">AI as a tool</h2>
+            <h2 id="ai-as-a-tool">AI as a tool for Bible study</h2>
             <p>
               In May 2026 an unreleased model from OpenAI, working on its own, disproved a conjecture Paul Erdős made
               in 1946 that mathematicians had broadly believed for eighty years.<sup>1</sup> In
@@ -212,14 +212,16 @@ export default function About() {
             </figure>
             <p>
               We can already see that happening with AI. Its power is beyond question, as those two
-              proofs show, but it can also leave our own minds weaker. In a trial published in 2025,
-              nearly a
-              thousand high-school students practised maths, some of them with an AI tutor built on
+              proofs (and a rapidly growing body of others) show, and mathematics is just one small
+              field. A 2025 study, mostly of software tasks, found that the length of task AI could
+              complete had been growing exponentially for six years, doubling about every seven
+              months.<sup>3</sup> But AI can also leave our own minds weaker. In a trial published in
+              2025, nearly a thousand high-school students practised maths, some of them with an AI tutor built on
               GPT-4. Those who had unrestricted access to it scored 17% lower on the exam, taken
               without it, than students who had practised without AI. Students whose version gave
               hints rather than answers did about as well as those who never had it, which suggests
               the harm came from letting the AI do the work. The researchers’ word for it was a
-              “crutch”.<sup>3</sup>
+              “crutch”.<sup>4</sup>
             </p>
             <p>
               The worry is an old one. Nearly two and a half thousand years ago, Plato told the story
@@ -355,7 +357,10 @@ export default function About() {
               <em>Lean community blog</em>, 21 November 2026.
             </p>
             <p className="text-sm text-muted">
-              3. Hamsa Bastani et al., “Generative AI without guardrails can harm learning: Evidence
+              3. METR, “Measuring AI Ability to Complete Long Software Tasks,” 19 March 2025.
+            </p>
+            <p className="text-sm text-muted">
+              4. Hamsa Bastani et al., “Generative AI without guardrails can harm learning: Evidence
               from high school mathematics,” <em>Proceedings of the National Academy of Sciences</em>{' '}
               122, no. 26 (2025), e2422633122.
             </p>
