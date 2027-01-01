@@ -111,7 +111,10 @@ export default function About() {
               prayer too. The psalmist asked God, “Open my eyes that I may see wondrous things from Your
               law” (Psalm 119:18), and James tells anyone who lacks wisdom to “ask God, who gives
               generously to all without finding fault”, and to “ask in faith, without doubting” (James
-              1:5–6). No app can supply faith or prayer. It’s the
+              1:5–6). Daniel’s example shows study and prayer together. He understood from Jeremiah’s
+              writings that the desolation of Jerusalem would last seventy years, so he turned to God in
+              prayer (Daniel 9:2–3), and while he was still praying, Gabriel came to give him “insight
+              and understanding” (Daniel 9:21–22). No app can supply faith or prayer. It’s the
               synthesis that the Bible Teaching articles are there to help with.
             </p>
             <p>
