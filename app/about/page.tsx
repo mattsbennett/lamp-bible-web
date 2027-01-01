@@ -341,6 +341,14 @@ export default function About() {
               </li>
             </ul>
             <p>
+              In the end, each of us will always be personally responsible for what we believe, teach
+              and do, whatever help we’ve used. Paul writes that “each of us will give an account of
+              himself to God” (Romans 14:12), and we can’t hand that responsibility
+              over to an AI, or to anyone else.
+              He also urges Timothy, “Make every effort to present yourself approved to God, an
+              unashamed workman who accurately handles the word of truth” (2 Timothy 2:15).
+            </p>
+            <p>
               God’s word is meant to be discussed and shared with other people who are searching to
               understand it and follow its teaching. In Malachi’s day, “they that feared the LORD spake
               often one to another: and the LORD hearkened, and heard it” (Malachi 3:16, KJV), and the
