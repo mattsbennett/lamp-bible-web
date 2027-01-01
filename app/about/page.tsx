@@ -116,8 +116,8 @@ export default function About() {
             <h2 id="why-i-made-lamp-bible">Why I made Lamp Bible</h2>
             <p>
               Lamp Bible started in 2023 as a simple companion to my Bible reading. It tracked my
-              progress through the year in The Bible Companion, the reading plan Robert Roberts created
-              in the early 1850s, and opened each reading in another Bible app. It’s now grown into a hub
+              progress through the year in The Bible Companion, the reading plan Robert Roberts (a
+              Christadelphian) created in the early 1850s, and opened each reading in another Bible app. It’s now grown into a hub
               for all my own reading and study.
             </p>
             <p>There were five things I wanted that no app I could find gave me together:</p>
