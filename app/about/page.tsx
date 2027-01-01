@@ -140,11 +140,6 @@ export default function About() {
                 from the Mac, with an iPhone or iPad as the remote.
               </li>
               <li>
-                <Link href="/docs/ai">AI</Link> that can work with everything in my library — my
-                translations, lexicons, notes and writing — for research, writing and presentations,
-                through the AI plan I already pay for.
-              </li>
-              <li>
                 The Bibles I own, imported as USFM, OSIS, Zefania, XML or SWORD{' '}
                 <Link href="/docs/modules">modules</Link>, and anything else built into the documented{' '}
                 <code>.lamp</code> format, all read together, rather than having to buy restrictively
@@ -157,6 +152,11 @@ export default function About() {
                 WebDAV server, and you can{' '}
                 <Link href="/docs/import-export">export your notes and writing</Link> to plain
                 Markdown.
+              </li>
+              <li>
+                <Link href="/docs/ai">AI</Link> that can work with everything in my library — my
+                translations, lexicons, notes and writing — for research, writing and presentations,
+                through the AI plan I already pay for.
               </li>
             </ul>
             <p>
