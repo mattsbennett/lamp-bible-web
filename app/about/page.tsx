@@ -303,9 +303,9 @@ export default function About() {
             </p>
             <ul>
               <li>
-                AI is off until you turn it on, and Lamp Bible doesn’t sell AI or run an AI service. On
-                the Mac you connect a plan or account you already have, and on iPhone and iPad, Apple Intelligence
-                drafts reading plans on the device.
+                AI is off until you turn it on, and Lamp Bible doesn’t sell AI or run an AI service.
+                Apple Intelligence can draft reading plans on the device, on iPhone, iPad and Mac. For
+                everything else, you connect an AI plan or account you already have on the Mac.
               </li>
               <li>
                 Reader Chat can read your library but can’t edit anything in it. If you allow it, it can
