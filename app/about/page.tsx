@@ -64,7 +64,7 @@ export default function About() {
               2 Peter 2:1; Matthew 24:10–11), it’s there to briefly reiterate the core truths of God’s inspired word,
               and to form the basis of our community’s common scriptural understanding and of our
               fellowship: sharing together in the knowledge (and its outworking) and blessings of God’s promises to the
-              faithful. So if a clause is incorrect, the way to show it is from scripture alone, and
+              faithful (Colossians 1:9–12; Ephesians 3:6). So if a clause is incorrect, the way to show it is from scripture alone, and
               I’m always glad to discuss it.
             </p>
             <figure className="quote">
