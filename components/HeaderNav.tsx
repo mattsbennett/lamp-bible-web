@@ -15,7 +15,7 @@ function isCurrent(pathname: string, href: string) {
 export function HeaderNav({ items }: { items: NavItem[] }) {
   const pathname = usePathname()
   return (
-    <nav className="ml-auto hidden items-center gap-7 text-sm sm:flex">
+    <nav className="ml-auto hidden items-center gap-7 text-sm md:flex">
       {items.map((item) => {
         const current = isCurrent(pathname, item.href)
         return (
@@ -53,7 +53,7 @@ export function DownloadLink() {
   )
 }
 
-/** The header's links on a phone, behind one button, so the header keeps to a single row. */
+/** The header's links on a phone or narrow window, behind one button, so the header keeps to a single row. */
 export function MobileMenu({ items }: { items: NavItem[] }) {
   const pathname = usePathname()
   const menu = useRef<HTMLDetailsElement>(null)
@@ -71,7 +71,7 @@ export function MobileMenu({ items }: { items: NavItem[] }) {
   }, [])
 
   return (
-    <details ref={menu} className="group relative sm:hidden">
+    <details ref={menu} className="group relative md:hidden">
       <summary
         aria-label="Menu"
         className="grid h-9 w-9 cursor-pointer list-none place-items-center rounded-full text-ink transition-colors hover:bg-sunken [&::-webkit-details-marker]:hidden"

@@ -29,8 +29,7 @@ export default function About() {
       <main className="mx-auto max-w-6xl px-5 py-12 sm:px-8 sm:py-20 xl:grid xl:grid-cols-[minmax(0,1fr)_12rem] xl:gap-14">
         <div className="min-w-0 max-w-3xl">
           <header className="border-b border-line pb-8">
-            <p className="text-sm font-medium text-accent">About</p>
-            <h1 className="mt-3 font-serif text-3xl tracking-tight sm:text-4xl">About the author</h1>
+            <h1 className="font-serif text-3xl tracking-tight sm:text-4xl">About the author</h1>
             <p className="mt-3 text-muted">Matthew Bennett</p>
           </header>
 

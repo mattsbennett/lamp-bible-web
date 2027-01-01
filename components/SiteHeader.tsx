@@ -8,6 +8,7 @@ const nav: NavItem[] = [
   { href: '/#ai', label: 'AI' },
   { href: '/#modules', label: 'Modules' },
   { href: '/docs', label: 'Docs' },
+  { href: '/about', label: 'About' },
   { href: '/privacy', label: 'Privacy' },
 ]
 
@@ -20,7 +21,7 @@ export function SiteHeader() {
           <span className="font-serif text-lg tracking-tight">{site.name}</span>
         </Link>
         <HeaderNav items={nav} />
-        <div className="ml-auto flex items-center gap-3 sm:ml-0">
+        <div className="ml-auto flex items-center gap-3 md:ml-0">
           <DownloadLink />
           <MobileMenu items={nav} />
         </div>

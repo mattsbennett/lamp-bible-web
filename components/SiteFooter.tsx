@@ -38,7 +38,7 @@ export function SiteFooter() {
 
         <FooterColumn title="Support">
           <FooterLink href="/support">Get help or report a problem</FooterLink>
-          <FooterLink href="/about">About the author</FooterLink>
+          <FooterLink href="/about">About</FooterLink>
           <FooterLink href="/docs/modules/downloads">Module downloads</FooterLink>
           <FooterLink href="/privacy/apps">App privacy</FooterLink>
           <FooterLink href="/privacy/website">Website privacy</FooterLink>
