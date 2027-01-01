@@ -115,17 +115,16 @@ export default function About() {
 
             <h2 id="why-i-made-lamp-bible">Why I made Lamp Bible</h2>
             <p>
-              Lamp Bible started in 2023 as a simple companion to my Bible reading. It tracked my
-              progress through the year in The Bible Companion, the reading plan Robert Roberts (a
-              Christadelphian) created in the early 1850s, and opened each reading in another Bible app. It’s now grown into a hub
-              for all my own reading and study.
+              Lamp Bible started in 2023 as a simple companion to my Bible reading. It listed each
+              day’s readings from The Bible Companion, the reading plan Robert Roberts (a
+              Christadelphian) created in the early 1850s, and opened them in another Bible app. It’s
+              now grown into a hub for all my own reading and study.
             </p>
             <p>There were six things I wanted that no app I could find gave me together:</p>
             <ul>
               <li>
                 Daily reading from The Bible Companion, which was my first goal: the day’s{' '}
-                <Link href="/docs/reading-plans">readings</Link> listed in one place, each ticked off
-                as I finish it, and my progress kept through the year.
+                <Link href="/docs/reading-plans">readings</Link> listed in one place, ready to open.
               </li>
               <li>
                 Tools for working closely with the Bible’s own words: tapping a word in a tagged
