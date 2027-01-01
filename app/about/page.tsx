@@ -181,6 +181,16 @@ export default function About() {
               the gospel” (1 Corinthians 9:14), so I’m not saying all Bible study software or resources
               should be free. It’s a decision I’ve made for mine.
             </p>
+            <p>
+              That decision does come with a limitation. Most modern translations, and many of the best
+              known commentaries and dictionaries, are under copyright, and because Lamp Bible has
+              nothing for sale, you won’t find them in the app. You can still add content that you own
+              and are licensed to use this way. A Bible in one of the common formats can be{' '}
+              <Link href="/docs/modules/import-bible">imported directly</Link>, and other works can be{' '}
+              <Link href="/docs/modules/authoring">built into modules</Link> in the{' '}
+              <code>.lamp</code> format. That takes some technical know-how, but an AI agent can help
+              you with it, or do most of the work for you.
+            </p>
 
             <h2 id="ai-as-a-tool">AI as a tool for Bible study</h2>
             <p>
