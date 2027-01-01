@@ -120,8 +120,13 @@ export default function About() {
               Christadelphian) created in the early 1850s, and opened each reading in another Bible app. It’s now grown into a hub
               for all my own reading and study.
             </p>
-            <p>There were five things I wanted that no app I could find gave me together:</p>
+            <p>There were six things I wanted that no app I could find gave me together:</p>
             <ul>
+              <li>
+                Daily reading from The Bible Companion, which was my first goal: the day’s{' '}
+                <Link href="/docs/reading-plans">readings</Link> listed in one place, each ticked off
+                as I finish it, and my progress kept through the year.
+              </li>
               <li>
                 Tools for working closely with the Bible’s own words: tapping a word in a tagged
                 translation to open its entry in the <Link href="/docs/lexicons">lexicons</Link>, and
