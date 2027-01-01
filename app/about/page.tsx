@@ -41,8 +41,8 @@ export default function About() {
           <div className="doc mt-12">
             <h2 id="who-i-am">Who I am</h2>
             <p>
-              I’m Matthew Bennett. I’m a software developer and a Bible student, and I make Lamp
-              Bible, which I started for my own reading and study.
+              I’m Matthew Bennett. I’m a software developer and a Bible student, and I created
+              Lamp Bible for my own reading and study.
             </p>
 
             <h2 id="what-i-believe">What I believe</h2>
