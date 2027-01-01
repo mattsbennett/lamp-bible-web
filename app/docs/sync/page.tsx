@@ -414,7 +414,7 @@ export default function Page() {
         </li>
         <li>
           Periodically export notes and writing to Markdown, so the text remains readable in any text
-          editor. <Link href="/docs/import-export#media">Most exports leave out images and audio</Link>.
+          editor. <Link href="/docs/import-export#media">Some exports leave out images and audio</Link>.
         </li>
       </ul>
       <p>

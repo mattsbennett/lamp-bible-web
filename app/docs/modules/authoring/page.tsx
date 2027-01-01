@@ -49,10 +49,10 @@ export default function Page() {
 
       <Callout title="Writing is a special case">
         <p>
-          A piece of writing shared from an iPhone or iPad is instead a plain JSON document, or a ZIP
+          A piece of writing shared from Lamp is instead a plain JSON document, or a ZIP
           bundle containing the document plus its images and audio. All three forms use the{' '}
-          <code>.lamp</code> extension; the iPhone and iPad app detects which it is on open, and
-          previews a shared writing before importing it. The Mac app opens only the compressed database.
+          <code>.lamp</code> extension, and the apps detect which it is on open. The iPhone and iPad app
+          previews a shared writing before importing it; the Mac app adds it to My Writing.
         </p>
       </Callout>
 

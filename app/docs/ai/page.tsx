@@ -567,9 +567,9 @@ export default function Page() {
         </li>
         <li>
           <strong>Presentation remote, on the Mac</strong> — in Slide Studio, click{' '}
-          <strong>Remote</strong>, then <strong>Forget</strong> beside the device under{' '}
-          <strong>Remembered Remotes</strong>. A remote that is connected stays connected until you quit
-          Lamp on the Mac.
+          <strong>Remote</strong> (<strong>Remote Connected</strong> while one is), then{' '}
+          <strong>Forget</strong> beside the device under{' '}
+          <strong>Remembered Remotes</strong>. A remote that is connected is cut off at once.
         </li>
       </ul>
       <p>
@@ -617,9 +617,8 @@ export default function Page() {
           <strong>On iPhone and iPad</strong> — alerts cover turns started from that device. Tapping
           opens the chat or document with its assistant. If Lamp is open, the phone shows the alert
           itself. To reach a phone where Lamp is closed, a Mac signed in to iCloud also writes a
-          short record to your private iCloud database, whether or not notifications are on. It
-          includes the chat’s title, which can be the start of your own question, and other devices on
-          the same Apple account may show it too. See{' '}
+          short record to your private iCloud database, if <strong>Notify when a chat finishes a turn</strong> is on in Lamp on that phone. Other
+          devices on the same Apple account may show the alert too. See{' '}
           <Link href="/privacy/apps#chat-notifications">what the record holds</Link>.
         </li>
       </ul>
@@ -627,10 +626,8 @@ export default function Page() {
         You’ll also get a notification when a background turn pauses to wait for command approval
         (naming the writing and the provider, never the command). Turn off{' '}
         <strong>Show the start of the reply</strong> to keep reply previews out of Notification
-        Center. On the Mac, that also keeps the reply’s words out of the iCloud record, but not the
-        chat’s title or an error message. The Mac’s switch can be changed only while{' '}
-        <strong>Notify when a chat finishes a turn</strong> is on there, but it applies to the record
-        either way. To stop the records, turn off{' '}
+        Center. On the Mac, that also keeps the reply’s words, any error message and a reader chat’s
+        title out of the iCloud record. To stop the records, turn off{' '}
         <strong>Allow chats from paired devices</strong> on the Mac.
       </p>
 

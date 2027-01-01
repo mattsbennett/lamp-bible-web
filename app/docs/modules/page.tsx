@@ -210,7 +210,8 @@ export default function Page() {
           <li>
             <strong>Install Module</strong> — install one or more <code>.lamp</code> files. Embedded
             book, commentary or dictionary media is extracted without overwriting existing files, and a banner
-            confirms how many files were added.
+            confirms how many files were added. If a different copy of a module is already installed,
+            Lamp asks before replacing it.
           </li>
           <li>
             <strong>Import a Bible</strong> — import a USFM, OSIS, Zefania, plain XML or SWORD
@@ -230,8 +231,8 @@ export default function Page() {
         </ul>
         <p>
           You can also double-click a <code>.lamp</code> module or <code>.lampdeck</code> file in
-          Finder to open it in Lamp Bible. The Mac can’t open a writing file shared from an iPhone or
-          iPad.
+          Finder to open it in Lamp Bible. A writing file someone shared with you is added to My
+          Writing as a new piece.
         </p>
       </Platform>
 

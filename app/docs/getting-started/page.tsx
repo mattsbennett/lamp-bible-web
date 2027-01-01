@@ -131,7 +131,7 @@ export default function Page() {
           With sync set to Local Only, Lamp doesn’t sync your library. The device’s own backup, if you have one turned on, can include it; without a copy somewhere,
           losing the device loses your work. If you stay local, export your notes and writing as
           Markdown from time to time to keep their text.{' '}
-          <Link href="/docs/import-export#media">Most exports leave out images and audio</Link>.
+          <Link href="/docs/import-export#media">Some exports leave out images and audio</Link>.
         </p>
       </Callout>
 

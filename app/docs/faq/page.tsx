@@ -84,14 +84,14 @@ export default function Page() {
       <h2>Can I get my notes out?</h2>
       <p>
         Yes. Notes and writing export as Markdown text, and modules export as <code>.lamp</code>{' '}
-        files. On iPhone and iPad, writing can also be exported with its images and audio. See{' '}
+        files. Writing can also be exported with its images and audio. See{' '}
         <Link href="/docs/import-export">Import &amp; export</Link>.
       </p>
 
       <h2>What happens if I stop using the app?</h2>
       <p>
         Export your notes and writing as Markdown before leaving. The files open in any text editor.
-        Most exports leave out images and audio; see{' '}
+        Some exports leave out images and audio; see{' '}
         <Link href="/docs/import-export#media">which ones keep them</Link>.
       </p>
 

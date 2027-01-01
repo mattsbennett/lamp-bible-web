@@ -49,7 +49,7 @@ export default function Page() {
       </p>
 
       <p>
-        For shared writing files, Lamp on iPhone and iPad also accepts plain JSON or ZIP bundles under the{' '}
+        For shared writing files, Lamp also accepts plain JSON or ZIP bundles under the{' '}
         <code>.lamp</code> extension (see{' '}
         <Link href="/docs/modules/authoring">Authoring modules</Link>), but anything you build
         yourself should use the SQLite format below.
@@ -167,9 +167,9 @@ assert conn.execute('SELECT count(*) FROM verses').fetchone()[0] > 0`}</code>
       <p>
         Move the file onto the device — AirDrop, Files, iCloud Drive, or an email to yourself — and
         open it. You can also import it from the module manager in Settings on iPhone and iPad, or with{' '}
-        <strong>File → Install Module…</strong> on the Mac. If a module with the same
-        identifier is already installed, iPhone and iPad ask whether to overwrite it. The Mac replaces
-        it without asking if it is the same type, unless it is one of your own that you can edit.
+        <strong>File → Install Module…</strong> on the Mac. If a different copy
+        of the module is already installed, Lamp asks before replacing it. The Mac can’t replace one of
+        your own that you can edit, or one of a different type.
       </p>
 
       <h2>Table definitions by type</h2>

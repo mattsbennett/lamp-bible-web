@@ -152,8 +152,9 @@ export default function AppPrivacy() {
             The Mac sends deck titles, current and next slides, and speaker notes. The remote sends
             commands and its device name. No data is sent to Lamp Bible. From when you present
             or open <strong>Remote</strong> in Slide Studio, the Mac advertises “Lamp Bible on” followed by
-            its computer name on the local network, and a paired remote can connect and see the slides
-            last presented. This continues until you quit Lamp on the Mac.
+            its computer name on the local network. The name stays visible there until you quit Lamp. The Mac
+            sends slides and notes to a paired remote only while you are presenting. A connected
+            remote can go on showing the last ones it received until it disconnects.
           </p>
 
           <h2 id="videos-from-youtube-and-vimeo">Videos from YouTube and Vimeo</h2>
@@ -328,22 +329,28 @@ export default function AppPrivacy() {
           <p>
             To reach an iPhone or iPad where Lamp is closed, a Mac signed in to iCloud saves a short
             record in your private iCloud database when a turn started from that device ends or waits
-            for approval. <strong>It does this whether or not notifications are on.</strong> The
-            record identifies the chat and the device, and holds the title of the chat or writing and
-            how the turn ended, including any error or stop message.{' '}
-            <strong>A Reader Chat’s title can be the start of your own question.</strong> The reply’s
-            opening words are included too, unless you turn off{' '}
-            <strong>Show the start of the reply</strong> in the Mac’s settings, which can be changed
-            only while notifications are on there. Turning it off doesn’t leave out the title or an
-            error message. A record of a turn waiting for approval doesn’t include the command.
+            for approval. It does this only while <strong>Notify when a chat finishes a turn</strong> is
+            on in Lamp on that device; turning notifications off in iOS Settings alone doesn’t stop it.
+            If you turn the switch off while the device is offline, this takes effect once it reaches
+            iCloud.
+          </p>
+          <p>
+            The record identifies the chat and the device, and says how the turn ended. For a writing,
+            it includes the title. If <strong>Show the start of the reply</strong> is on in the Mac’s
+            settings, it also includes the reply’s opening words, any error message and a Reader
+            Chat’s title, which can be the start of your own question.
+          </p>
+          <p>
+            Lamp on the Mac deletes a finished turn’s record about a day later, and a waiting one when
+            the wait ends. It deletes a device’s records when you forget that device, and all of them
+            when you turn off AI or <strong>Allow chats from paired devices</strong>. If the Mac is
+            offline or Lamp is closed, Lamp tries again later, and each time it opens. Some records
+            from earlier versions may remain.
           </p>
           <p>
             An iPhone or iPad with notifications on also saves a request there, asking Apple to alert
             it. Apple stores all of this under iCloud’s terms, and Lamp Bible cannot read it. An
-            alert can appear on your other devices signed in to the same Apple account. Lamp clears
-            older records from time to time, but some may remain. To stop new ones, turn off{' '}
-            <strong>Allow chats from paired devices</strong> on the Mac, which also stops chats from
-            your iPhone and iPad.
+            alert can appear on your other devices signed in to the same Apple account.
           </p>
 
           <h2 id="children">Children</h2>

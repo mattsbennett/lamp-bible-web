@@ -48,7 +48,7 @@ export default function Page() {
               <td>
                 The piece’s share menu → <strong>Share as Markdown</strong>, or{' '}
                 <strong>Share Writing File</strong> for a <code>.lamp</code> that keeps its media,
-                to open on another iPhone or iPad.
+                to open on another iPhone or iPad, or on a Mac.
               </td>
             </tr>
             <tr>
@@ -86,7 +86,8 @@ export default function Page() {
               <td>
                 Open it from Files, Mail or AirDrop, or use the writing library’s menu →{' '}
                 <strong>Import Writing</strong>. You see a preview before anything is added, and it
-                arrives as a new piece.
+                arrives as a new piece. If a file with text only won’t open from Files, Mail or
+                AirDrop, use Import Writing.
               </td>
             </tr>
           </tbody>
@@ -106,16 +107,26 @@ export default function Page() {
             <tr>
               <td>Export a notes, writing or book collection as Markdown</td>
               <td>
-                <strong>Modules</strong> in the sidebar, then the collection’s menu. One file, with
-                the text only.
+                <strong>Modules</strong> in the sidebar, then the collection’s export button, or{' '}
+                <strong>Export Module…</strong> in a book’s menu. One file. A writing collection with images or audio becomes a folder holding the file
+                and its <code>media/</code> folder.
               </td>
             </tr>
             <tr>
               <td>Export one document</td>
               <td>
-                For a document in My Writing, its menu in Writing exports a <code>.lamp</code> file
-                with its text, without its images and audio. Documents in other collections are
-                exported with the whole collection, from Modules. See <a href="#media">which exports keep media</a>.
+                For a document in My Writing, its menu in Writing → <strong>Export…</strong> makes a{' '}
+                <code>.lamp</code> file with its images and audio, to open on another Mac, iPhone or
+                iPad. <strong>Share as Markdown…</strong> sends the text only. Documents in other
+                collections are exported with the whole collection, from Modules. See{' '}
+                <a href="#media">which exports keep media</a>.
+              </td>
+            </tr>
+            <tr>
+              <td>Open a writing file someone sent</td>
+              <td>
+                Double-click it in Finder. It is added to My Writing as a new piece, with its images
+                and audio, and never replaces one you have.
               </td>
             </tr>
             <tr>
@@ -410,8 +421,9 @@ Life brings unexpected storms...`}</code>
       <h2 id="media">Media</h2>
       <p>
         Lamp reads the images and audio for a Markdown file from a <code>media/</code> folder beside
-        it, and the Markdown links to each file by name. <strong>Export All</strong> on iPhone and
-        iPad writes the same layout.
+        it, and the Markdown links to each file. <strong>Export All</strong> on iPhone and iPad writes
+        that layout, with a Markdown file for each piece. A writing collection exported from the Mac
+        has one Markdown file, and a folder for each piece inside <code>media/</code>.
       </p>
 
       <Table>
@@ -433,12 +445,13 @@ Life brings unexpected storms...`}</code>
         </tbody>
       </Table>
 
-      <Callout tone="warn" title="Most exports of writing leave out images and audio">
+      <Callout tone="warn" title="Some exports of writing leave out images and audio">
         <p>
-          On iPhone and iPad, two keep them: <strong>Export All</strong>, and{' '}
-          <strong>Share Writing File</strong>, which only another iPhone or iPad can open. An image
+          On iPhone and iPad, two keep them: <strong>Export All</strong> and{' '}
+          <strong>Share Writing File</strong>. On the Mac, two keep them: <strong>Export…</strong> in
+          a document’s menu, and exporting a writing collection as Markdown from Modules. An image
           or recording that isn’t on the device is left out. Every other way of sharing or exporting
-          writing there, and every one on the Mac, has the text only.
+          writing has the text only.
         </p>
         <p>
           To keep a second copy of your writing with its images and audio, use{' '}

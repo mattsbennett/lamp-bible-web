@@ -249,12 +249,11 @@ export default function Page() {
           <code>.lamp</code> file—automatically packaged as plain JSON if text-only, or a ZIP
           bundle when it includes images or audio. <strong>Share as Markdown</strong> exports text
           only. Opening a shared <code>.lamp</code> file on an iPhone or iPad previews it and lets
-          you choose a target collection.
+          you choose a target collection. Opening one on the Mac adds it to My Writing.
         </p>
         <p>
-          Lamp Bible on the Mac can’t open a file made with Share Writing File. To work on the same
-          piece there, <Link href="/docs/sync">sync</Link> your library, or share it as Markdown and
-          import the text.
+          A shared file always arrives as a new piece. To work on the same piece on several devices,{' '}
+          <Link href="/docs/sync">sync</Link> your library.
         </p>
 
         <Callout title="Markdown collection export">
@@ -344,8 +343,8 @@ export default function Page() {
           immediately unless you have unsaved edits—in which case your edits are preserved in a
           separate copy (“<em>title</em> (your edits)”) accessible via{' '}
           <strong>Open Your Edits</strong> in the status bar. Export a document in My Writing as{' '}
-          <code>.lamp</code> from its menu, or any collection as Markdown from Modules. Both have the
-          text only, <Link href="/docs/import-export#media">without images and audio</Link>. Deleting
+          <code>.lamp</code> from its menu, or any collection as Markdown from Modules. Both{' '}
+          <Link href="/docs/import-export#media">include images and audio</Link>. Deleting
           a document also deletes its linked slide decks (listed before confirmation).
         </p>
       </Platform>
