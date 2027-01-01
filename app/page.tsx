@@ -106,8 +106,8 @@ function Hero() {
           <br className="hidden sm:block" /> with Lamp Bible.
         </h1>
         <p className="mx-auto mt-4 max-w-[34rem] text-[1.05rem] leading-relaxed text-muted sm:text-[1.2rem]">
-          Read the Bible alongside lexicons and cross-references. Follow a reading plan, take notes
-          and draft a talk.
+          Read the Bible alongside lexicons and cross-references. Follow a reading plan, take notes,
+          write studies and articles, and make presentations.
         </p>
 
         <div className="mt-7 flex flex-wrap items-center justify-center gap-3 sm:mt-6 sm:gap-4">
