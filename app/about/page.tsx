@@ -89,8 +89,10 @@ export default function About() {
               Its summary follows the{' '}
               <Link href="/about/statement-of-faith">Birmingham Amended Statement of Faith</Link> in
               order, from the inspiration of scripture to the kingdom delivered to the Father, and
-              closes with the Commandments of Christ. The articles then take each teaching further, with the passages for every point, and answer the common
-              misunderstandings of it.
+              closes with the Commandments of Christ. The statement lists the doctrines to be rejected
+              separately, but the summary deals with them alongside the teachings they contradict. The
+              articles then take each teaching further, with the passages for every point, and answer
+              the common misunderstandings of it.
             </p>
             <p>
               Scripture doesn’t give its teaching as a list of points, but across sixty-six books of
