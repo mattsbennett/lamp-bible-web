@@ -42,7 +42,7 @@ export default function About() {
             <h2 id="who-i-am">Who I am</h2>
             <p>
               I’m Matthew Bennett. I’m a software developer and a Bible student, and I make Lamp
-              Bible, which I started for my own reading and study, and to prepare the talks I give.
+              Bible, which I started for my own reading and study.
             </p>
 
             <h2 id="what-i-believe">What I believe</h2>
@@ -54,12 +54,18 @@ export default function About() {
             </p>
             <p>
               Often a statement of faith is a set of doctrinal positions an organisation has adopted,
-              and it goes through revision after revision as societal norms change. The Birmingham Amended Statement of Faith
-              isn’t that kind of document, nor is it a record of what Christadelphians have decided:
-              it states what the Bible teaches, clause by clause, each with its own supporting
-              passages, and it
-              stands or falls by those passages. So if a clause is incorrect, the way to show it is from
-              scripture, and I’m always glad to discuss it.
+              and it goes through revision after revision as societal norms change. The Birmingham
+              Amended Statement of Faith isn’t that kind of document, nor is it a record of what
+              Christadelphians have decided: its purpose is to summarise what the Bible itself
+              teaches (and does not teach), each clause with its own supporting passages. It
+              isn’t meant to be taken as an authority in its own right. Rather, amongst all the doctrinal
+              variation, confusion and apostasy within Christianity, which the prophets, the apostles
+              and Jesus Christ foretold (Daniel 7:25; Acts 20:29–30; 1 Timothy 4:1; 2 Timothy 4:3–4;
+              2 Peter 2:1; Matthew 24:10–11), it’s there to briefly reiterate the core truths of God’s inspired word,
+              and to form the basis of our community’s common scriptural understanding and of our
+              fellowship: sharing together in the knowledge and blessings of God’s promises to the
+              faithful. So if a clause is incorrect, the way to show it is from scripture alone, and
+              I’m always glad to discuss it.
             </p>
             <figure className="quote">
               <blockquote>
@@ -78,6 +84,15 @@ export default function About() {
               articles, with a summary of them all at the start. Each one shows what the whole Bible
               teaches on a single subject, with every point backed by passages. It’s
               licensed under CC BY-SA, so you’re free to share it.
+            </p>
+            <p>
+              Its summary follows the{' '}
+              <Link href="/about/statement-of-faith">Birmingham Amended Statement of Faith</Link> in
+              order, from the inspiration of scripture to the kingdom delivered to the Father, and
+              closes with the Commandments of Christ. Where the statement lists doctrines to be
+              rejected, the summary says what scripture does not teach. The articles then take each
+              teaching further, with the passages for every point, and answer the common
+              misunderstandings of it.
             </p>
             <p>
               Scripture doesn’t give its teaching as a list of points, but across sixty-six books of
