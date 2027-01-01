@@ -279,7 +279,7 @@ export default function About() {
               to make you wise for salvation through faith in Christ Jesus” (2 Timothy 3:15–16).
             </p>
             <p>
-              Further on the topic of true, Godly wisdom, Job opens chapter 28 with the example of mining technology: “The
+              Further on the topic of true wisdom, Job opens chapter 28 with the example of mining technology: “The
               miner strikes the flint; he overturns mountains at their base” (Job 28:9). Then he asks,
               “But where can wisdom be found, and where does understanding dwell?” (Job 28:12), and he
               continues his search until he reaches the answer, in verse 28:
@@ -295,7 +295,7 @@ export default function About() {
             </figure>
             <p>
               By that definition, no machine will ever be wise, and no amount of knowledge will make us
-              wise either. Wisdom is God’s alone (Job 12:13; Romans 16:27), and we only have experience
+              wise either. Wisdom is from God alone (Job 28:21–28), and we only have experience
               of it insomuch as we learn and keep his commandments (Deuteronomy 4:6; Psalm 111:10) —
               something we cannot achieve fully by our own effort — only by grace and through faith in
               Jesus Christ (Ephesians 2:8–10), and ultimately when we are made perfect at his return to
