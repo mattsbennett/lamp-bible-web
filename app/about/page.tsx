@@ -310,8 +310,11 @@ export default function About() {
               God’s service, as Bezalel used his skill, knowing that it’s a gift from God. But it would be a mistake to
               confuse this tool’s newfound capabilities with wisdom, or to outsource our thinking to it. What we do with our minds
               shapes them. Paul writes, “be transformed by the renewing of your mind” (Romans 12:2).
-              That’s why I’ve tried to build AI into Lamp Bible so that it stays useful without taking
-              over the work:
+              That renewal comes from God, through his word. The new self “is being renewed in
+              knowledge in the image of its Creator” (Colossians 3:10), and a few verses later Paul
+              adds, “Let the word of Christ richly dwell within you” (Colossians 3:16).
+              That’s why I’ve tried to build AI into Lamp Bible so that it helps with study
+              without doing our reading and thinking for us:
             </p>
             <ul>
               <li>
