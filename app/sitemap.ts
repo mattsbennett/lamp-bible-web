@@ -21,5 +21,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     .map((file) => address(dirname(file)))
     .filter((path) => !leftOut.has(path))
     .sort()
-    .map((path) => ({ url: new URL(path, site.url).href }))
+    .map((path) => ({ url: new URL(path, site.servedUrl).href }))
 }

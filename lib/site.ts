@@ -4,6 +4,8 @@ export const site = {
   description:
     'A free offline Bible reader with reading plans, notes, writing, highlights, lexicons and cross-references. No account required.',
   url: 'https://lampbible.com',
+  /** Where pages are served: `url` redirects here. For what search engines and link previews read. */
+  servedUrl: 'https://www.lampbible.com',
   appStoreUrl: 'https://apps.apple.com/us/app/lamp-bible/id6476050185',
   /** The iPhone and iPad app's issues, and the site's own. */
   issuesUrl: 'https://github.com/mattsbennett/lamp-bible-ios/issues',
