@@ -102,8 +102,17 @@ export default function About() {
               him protection whatever he did. But Jesus replied, “It is also written: ‘Do not put the
               Lord your God to the test’” (Matthew 4:7, quoting Deuteronomy 6:16). A right
               understanding of scripture requires synthesis: bringing together all that it says on a
-              subject, and reading each passage in the light of the others. That’s the goal of the
-              articles.
+              subject, and reading each passage in the light of the others.
+            </p>
+            <p>
+              But synthesis isn’t enough on its own. It must be accompanied by faith: “without faith it
+              is impossible to please God” (Hebrews 11:6), and the scriptures can make us “wise for
+              salvation through faith in Christ Jesus” (2 Timothy 3:15). It must be accompanied by
+              prayer too. The psalmist asked God, “Open my eyes that I may see wondrous things from Your
+              law” (Psalm 119:18), and James tells anyone who lacks wisdom to “ask God, who gives
+              generously to all without finding fault”, and to “ask in faith, without doubting” (James
+              1:5–6). No app can supply faith or prayer. It’s the
+              synthesis that the Bible Teaching articles are there to help with.
             </p>
             <p>
               On the Mac, when you ask Reader Chat or a writing agent about a doctrine, or when a
