@@ -267,7 +267,7 @@ export default function About() {
               to make you wise for salvation through faith in Christ Jesus” (2 Timothy 3:15–16).
             </p>
             <p>
-              Further on the topic of true, Godly wisdom, Job opens chapter 28 with the example of mining: “The
+              Further on the topic of true, Godly wisdom, Job opens chapter 28 with the example of mining technology: “The
               miner strikes the flint; he overturns mountains at their base” (Job 28:9). Then he asks,
               “But where can wisdom be found, and where does understanding dwell?” (Job 28:12), and he
               continues his search until he reaches the answer, in verse 28:
