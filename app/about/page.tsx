@@ -63,7 +63,7 @@ export default function About() {
               and Jesus Christ foretold (Daniel 7:25; Acts 20:29–30; 1 Timothy 4:1; 2 Timothy 4:3–4;
               2 Peter 2:1; Matthew 24:10–11), it’s there to briefly reiterate the core truths of God’s inspired word,
               and to form the basis of our community’s common scriptural understanding and of our
-              fellowship: sharing together in the knowledge and blessings of God’s promises to the
+              fellowship: sharing together in the knowledge, outworking and blessings of God’s promises to the
               faithful. So if a clause is incorrect, the way to show it is from scripture alone, and
               I’m always glad to discuss it.
             </p>
