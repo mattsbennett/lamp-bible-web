@@ -94,16 +94,19 @@ export default function About() {
             </p>
             <p>
               Scripture doesn’t give its teaching as a list of points, but across sixty-six books of
-              history, law, poetry, prophecy and letters, completed in Jesus. Each article gathers that
-              teaching into one place. And when a case is built from the whole of scripture like
-              that, showing that one of its passages is weaker than the rest isn’t enough to overturn
-              it.
+              history, law, poetry, prophecy and letters, completed in Jesus. When the tempter urged
+              Jesus to throw himself down from the temple, he quoted Psalm 91: “He will command His
+              angels concerning You” (Matthew 4:6). Taken on its own, that verse could seem to promise
+              him protection whatever he did. But Jesus replied, “It is also written: ‘Do not put the
+              Lord your God to the test’” (Matthew 4:7, quoting Deuteronomy 6:16). A right
+              understanding of scripture requires synthesis: bringing together all that it says on a
+              subject, and reading each passage in the light of the others. That’s the goal of the
+              articles.
             </p>
             <p>
               On the Mac, when you ask Reader Chat or a writing agent about a doctrine, or when a
               writing makes a doctrinal claim, the assistant is told to start from the matching
-              article’s conclusion, unless you’ve hidden Bible Teaching from it. It cites the article by its
-              title, never as what “Lamp teaches”. To call a conclusion wrong or weak, it has to offer
+              article’s conclusion, unless you’ve hidden Bible Teaching from it. To call a conclusion wrong or weak, it has to offer
               a reading that accounts for every passage the article rests on, stays consistent with
               the other articles, contradicts no scripture and answers the article’s own reasons;
               otherwise the conclusion stands. Scripture still decides, though: an article
