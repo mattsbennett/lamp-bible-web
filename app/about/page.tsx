@@ -346,8 +346,10 @@ export default function About() {
               [to exhort] one another” (Hebrews 10:25, KJV). And the first believers, once they were baptised,
               “devoted themselves to the apostles’ teaching and to the fellowship, to the breaking of
               bread and to prayer” (Acts 2:41–42). AI is no replacement for any of that. If you’d like to
-              study the Bible with others, you can find a Christadelphian ecclesia near you in this{' '}
-              <a href="https://christadelphianchurches.com/church-directory/">directory of ecclesias</a>.
+              study the Bible with others, you can find a Christadelphian ecclesia in this{' '}
+              <a href="https://christadelphianchurches.com/church-directory/">directory of ecclesias</a>
+              {' '}or, if there isn’t one near you, study online with a personal tutor, free of charge, at{' '}
+              <a href="https://thisisyourbible.com/">thisisyourbible.com</a>.
             </p>
 
             <h2 id="get-in-touch">Get in touch</h2>
