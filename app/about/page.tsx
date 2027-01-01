@@ -106,8 +106,7 @@ export default function About() {
             <p>
               On the Mac, when you ask Reader Chat or a writing agent about a doctrine, or when a
               writing makes a doctrinal claim, the assistant is told to start from the matching
-              article’s conclusion, unless you’ve hidden Bible Teaching from it. To call a conclusion wrong or weak, it has to offer
-              a reading that accounts for every passage the article rests on, stays consistent with
+              article’s conclusion. To call a conclusion wrong or weak, it has to offer a reading that accounts for every passage the article rests on, stays consistent with
               the other articles, contradicts no scripture and answers the article’s own reasons;
               otherwise the conclusion stands. Scripture still decides, though: an article
               only carries weight because of the passages behind it, and any alternative is judged by
