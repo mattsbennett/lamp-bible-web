@@ -89,9 +89,7 @@ export default function About() {
               Its summary follows the{' '}
               <Link href="/about/statement-of-faith">Birmingham Amended Statement of Faith</Link> in
               order, from the inspiration of scripture to the kingdom delivered to the Father, and
-              closes with the Commandments of Christ. Where the statement lists doctrines to be
-              rejected, the summary says what scripture does not teach. The articles then take each
-              teaching further, with the passages for every point, and answer the common
+              closes with the Commandments of Christ. The articles then take each teaching further, with the passages for every point, and answer the common
               misunderstandings of it.
             </p>
             <p>
