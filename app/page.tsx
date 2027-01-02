@@ -96,11 +96,8 @@ export default function Home() {
 function Hero() {
   return (
     <section className="hero-glow relative overflow-hidden">
-      <div className={`${wrap} pt-8 text-center sm:pt-7`}>
-        <p className="hidden text-[0.8rem] font-semibold uppercase tracking-[0.2em] text-accent sm:block">
-          Bible reading companion
-        </p>
-        <h1 className="mx-auto max-w-4xl text-balance font-serif text-[2.6rem] leading-[1.04] tracking-[-0.02em] sm:mt-3.5 sm:text-6xl lg:text-[4.25rem]">
+      <div className={`${wrap} pt-8 text-center sm:pt-12`}>
+        <h1 className="mx-auto max-w-4xl text-balance font-serif text-[2.6rem] leading-[1.04] tracking-[-0.02em] sm:text-6xl lg:text-[4.25rem]">
           Read, study and write
           {/* Broken only where the line is long enough to hold each half whole. */}
           <br className="hidden sm:block" /> with Lamp Bible.
