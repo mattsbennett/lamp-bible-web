@@ -1877,13 +1877,18 @@ function editorToolbar({
   }
 }
 
-/** The Visual editor's formatting bar, one quiet row a pane header high: style, emphasis, lists, blocks, Insert, size. */
+/**
+ * The Visual editor's formatting bar, one quiet row a pane header high: style, emphasis, lists, blocks,
+ * Insert, size. Centred where it fits; where it doesn't it starts at its leading end and scrolls, with
+ * a fade and an arrow over the end that runs on (DevotionalEditorToolbarScrollView).
+ */
 function FormatBar() {
   const rule = <span className="h-[12px] w-px shrink-0 bg-[var(--sys-sep)]" />
   const icon = 'h-[11px] w-[11px] shrink-0'
   const small = `h-[7px] w-[7px] shrink-0 ${label2}`
   return (
-    <div className={`flex h-[30px] shrink-0 items-center justify-center gap-[8px] overflow-hidden whitespace-nowrap border-b ${sep} px-[10px] text-[9.5px]`}>
+    <div className={`@container relative shrink-0 border-b ${sep}`}>
+      <div className="flex h-[29px] items-center gap-[8px] overflow-hidden whitespace-nowrap px-[11px] text-[9.5px] [justify-content:safe_center]">
       <span className="flex items-center gap-[6px]">
         Body <Sym name="chevronDown" className={small} />
       </span>
@@ -1895,12 +1900,12 @@ function FormatBar() {
       {rule}
       <Sym name="listBullet" className={icon} />
       <Sym name="listNumber" className={icon} />
-      <span className="hidden gap-[8px] @sm:flex">
+      <span className="flex gap-[8px]">
         <Sym name="decreaseIndent" className={icon} />
         <Sym name="increaseIndent" className={icon} />
       </span>
       {rule}
-      <span className="hidden gap-[8px] @md:flex">
+      <span className="flex gap-[8px]">
         <Sym name="textQuote" className={icon} />
         <Sym name="minus" className={icon} />
         <Sym name="tablecells" className={icon} />
@@ -1911,7 +1916,7 @@ function FormatBar() {
         Insert
         <Sym name="chevronDown" className={small} />
       </span>
-      <span className="hidden items-center gap-[6px] @lg:flex">
+      <span className="flex items-center gap-[6px]">
         {rule}
         <span className={`text-[8px] ${label2}`}>
           A<span className="text-[10px]">A</span>
@@ -1919,6 +1924,12 @@ function FormatBar() {
         <Sym name="minus" className="h-[9px] w-[9px] shrink-0" />
         15 pt
         <Sym name="plus" className="h-[9px] w-[9px] shrink-0" />
+      </span>
+      </div>
+      <span className="absolute inset-y-0 right-0 flex w-[30px] items-center justify-center bg-gradient-to-r from-transparent to-[var(--mac-control)] @min-[430px]:hidden">
+        <span className="grid h-[15px] w-[15px] place-items-center rounded-full bg-[color-mix(in_srgb,var(--sys-label)_14%,var(--mac-window))]">
+          <Sym name="chevronRight" className={`h-[7px] w-[7px] ${label2}`} />
+        </span>
       </span>
     </div>
   )
@@ -1950,15 +1961,16 @@ export function AgentWorkspaceArt() {
           <div className="flex flex-col">
             <MacTabBar tabs={[{ title: 'Main Prose', open: true }, { title: 'Outline' }, { title: 'Research Notes' }]} />
             <FormatBar />
-            <div className="flex-1 px-[22px] py-[14px] text-[11.5px] leading-[1.6]">
+            <div className="flex-1 px-[40px] py-[14px] text-[11px] leading-[1.6]">
               <p className={`${serif} text-[18px] font-bold leading-tight`}>Abide in the Vine</p>
-              {/* The assistant's rewrite, marked for review as TipTapEditorView draws it: the ✓ hung
-                  in the margin to clear it, ↺ to put the original back, then the washed passage. */}
+              {/* The assistant's rewrite, marked for review as TipTapEditorView draws it: the ✓ to
+                  clear it and ↺ to put the original back, both hung in the page's margin and taking no
+                  room in the line, then the washed passage, level with the rest of the page. */}
               <p className={`${serif} mt-[7px]`}>
-                <span className="-ml-[22px] mr-[6px] inline-flex h-[16px] w-[16px] items-center justify-center align-middle font-sans text-[10px] leading-none text-[color:var(--mac-review-ink)]">
+                <span className="-ml-[40px] mr-[3px] inline-flex h-[16px] w-[16px] items-center justify-center align-middle font-sans text-[10px] leading-none text-[color:var(--mac-review-ink)]">
                   ✓
                 </span>
-                <span className="-ml-[6px] mr-[6px] inline-flex h-[16px] w-[16px] items-center justify-center align-middle font-sans text-[10px] leading-none text-[color:var(--mac-review-ink)]">
+                <span className="mr-[5px] inline-flex h-[16px] w-[16px] items-center justify-center align-middle font-sans text-[10px] leading-none text-[color:var(--mac-review-ink)]">
                   ↺
                 </span>
                 <span className="border-b border-dotted border-[color:var(--mac-review-rule)] bg-[var(--mac-review-wash)]">
